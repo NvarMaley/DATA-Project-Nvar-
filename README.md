@@ -55,7 +55,7 @@ Under executed/, the real date reconciliation is in 01_calendar. The remaining p
 
 ### Replay status
 
-The English preparation checkpoint now covers 31 executed notebooks and 150 code cells, including quote-ledger and curve checks. Run ./python.sh scripts/verify_evidence.py for offline integrity checks. The inventory totals are based on provider date metadata and a separate local calendar. The execution record does not assert any pricing accuracy or hedging performance. See [the calibration ledger protocol](executed/09_calibration.ipynb) and [the cleaning demonstration](executed/02_quotes.ipynb) for further checks.
+The English preparation checkpoint now covers 31 executed notebooks and 156 code cells, including quote-ledger and curve checks. Run ./python.sh scripts/verify_evidence.py for offline integrity checks. The inventory totals are based on provider date metadata and a separate local calendar. The execution record does not assert any pricing accuracy or hedging performance. See [the calibration ledger protocol](executed/09_calibration.ipynb) and [the cleaning demonstration](executed/02_quotes.ipynb) for further checks.
 
 
 ### Quote-screening checkpoint
@@ -63,3 +63,8 @@ The English preparation checkpoint now covers 31 executed notebooks and 150 code
 [02 • Quotes with full worked controls](executed/02_quotes.ipynb) · [clean source](notebooks/02_quotes.ipynb) · [independent reviews](docs/REVIEWS.md). This English run illustrates a tiny constructed side ledger. No vendor attrition or pricing outcome is inferred. Run ./python.sh tests/test_ledger.py and ./python.sh scripts/share_run.py 02_quotes. The next dependency is 04_settlement before 03_forward.
 
 Notebook 02 includes an [additional Claude Desktop review](docs/REVIEWS.md). Run the two regression demonstrations in section 02.7a to inspect the seven-digit decimal trap, market checks and independent two-year discount-factor verification.
+
+
+### Replaying the restricted quote screen
+
+Start with the licensed source packs, the private development environment and the 01 inventory. The archive adapter uses macOS sandbox-exec and bsdtar. Execute ./python.sh scripts/share_run.py 02_quotes for a clean-kernel run. For a forced reconstruction use ./python.sh scripts/quote_census.py and then replay 02. An ordinary verified replay reuses the authorised monthly cache. Preserve the release and evaluation switches. Keep all per-session outputs private. The public notebook reports aggregated input preparation. No Heston fit, price comparison or hedge score is certified by these counts.

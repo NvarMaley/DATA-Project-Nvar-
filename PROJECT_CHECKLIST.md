@@ -1,6 +1,6 @@
 # SPX–Heston 2010–2023 • Master checklist
 
-**Preparation only. Scientific work is pending.** Checkmarks cover documented setup actions only. The 31 preparation notebooks contain no empirical findings. Full study settings in [acceptance.json](config/acceptance.json) are proposals. Record acceptance or an alternative and its reason **before** using any threshold.
+**Preparation only. Scientific work is pending.** Checkmarks cover documented input controls on authorised months. The evaluation year remains sealed. The preparation release includes observed input counts. Pricing and hedging findings are pending. Full study settings in [acceptance.json](config/acceptance.json) are proposals. Record acceptance or an alternative and its reason **before** using any threshold.
 
 ## Stage evidence
 
@@ -8,7 +8,7 @@
 |---|---|---|---|
 | [00](executed/00_protocol.ipynb) | Calendar roles and matched economic choices | Pending access and capacity decisions | [Scope and release controls](docs/REVIEWS.md) |
 | [01](executed/01_calendar.ipynb) | Date reconciliation and full-year ledger on provider indexes | Pending raw reconciliation and investigations | [Two independent reviewers](docs/REVIEWS.md) |
-| [02](executed/02_quotes.ipynb) | 19 constructed pairs, five screens, full typed round trip and carry examples | Real-data evidence D05–D08 pending | [Two implementation and two follow-up reviews](docs/REVIEWS.md) |
+| [02](executed/02_quotes.ipynb) | 156 real monthly partitions, physical arithmetic checks, attrition and retrospective discount factors | D05–D07 accessible population verified. GSW release timestamps unavailable. Reserved months deferred. | [Two implementation and two follow-up reviews](docs/REVIEWS.md) |
 | [04](executed/04_settlement.ipynb) | 127 calendar sessions and 17 synthetic rows | Provider checks D13–D15 pending | [Two Codex reviewers](docs/REVIEWS.md) |
 
 - [x] Reconcile the synthetic settlement example, including source denominators, ambiguous keys and timestamp differences.
@@ -17,6 +17,8 @@
 - [x] Register 35 gaps and quarantine 12 extra dates in 01.2a. Provider explanations remain pending.
 - [x] Date-only reconciliation: 3,522 scheduled = 3,487 matched + 35 gaps. 3,499 inventory dates = 3,487 matched + 12 quarantined dates.
 - [x] Two independent calendar review passes, correction of the release gate and rejection of counterexamples.
+- [x] D04 restricted quote adapter • Reject 2023 month names, changed manifests, symlinks and out-of-month dates at staging. Keep feature and scoring readers restricted separately.
+- [x] D08 retrospective reconstruction • Preserve unknown release times, verify one-year knots and publish short-end sensitivity. Point-in-time publication remains unverified.
 - [x] D04 calendar reader only • Reject reserved and mixed routing, record attempts and use date metadata only for the sealed year. Verify future pricing readers separately.
 - [x] D03 accessible census • 156 months, 13,547,394 physical rows and 27,094,788 potential sides before filters.
 - [x] Reconcile the 2010–2022 physical date census and keep the 2023 date-only register separate.
@@ -116,11 +118,11 @@
 
 ## [02_quotes](notebooks/02_quotes.ipynb) — Quote exclusions and rate curves
 
-- [ ] **D05** Normalise the two option sides.
+- [x] **D05** Normalise the two option sides.
   - Preserve file, member, line and side. Check schema changes, local timestamps, expiry, strike, spot, volume, identifiers, crossed quotes and malformed numbers. Quarantine unresolved conflicts.
-- [ ] **D06** Validate quotation arithmetic.
+- [x] **D06** Validate quotation arithmetic.
   - Check midpoint, spread divided by midpoint, K/S, calendar days and ACT/365 on liquid, locked, crossed and boundary examples. Retain the original fields and invalid denominators.
-- [ ] **D07** Measure the effects of filtering.
+- [x] **D07** Measure the effects of filtering.
   - Reconcile raw = retained + exclusive first exclusions. Keep overlapping flags. Apply the proposed eligibility rules and vary one filter at a time. Rebuild the monthly Parquet in a clean kernel.
 - [ ] **D08** Construct the as-of discount curve.
   - Record release and observation dates, decimal conversion and interpolation. Verify a one-year GSW rate within 6e−7 in decimal units and test discount factors at knots and boundaries. Flag retrospective vintages.

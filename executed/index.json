@@ -2,217 +2,217 @@
   {
     "notebook": "00_protocol.ipynb",
     "source_sha256": "1b6e8ca473e1534f1f6cef59ed4685f923a36440e2bb0df9053e0e6d23f0cc1b",
-    "public_sha256": "4dcfee49dee3af9cf7bfebdc7e633dda3861bdcd3babac05cc97168247aefc1d",
+    "public_sha256": "3edef845f5216c9ba40ced67e9e17b354fc45f3456c41c7f307ba9f958908144",
     "code_cells": 8,
     "scientific_result": false
   },
   {
     "notebook": "01_calendar.ipynb",
     "source_sha256": "509d289740dd176fcfa65bf545b72500cdb0c32e975c53d16dc2c308e690d83c",
-    "public_sha256": "49005c4ad22325d8e3041d7d1ceca8abcbff68f12283644e6aa3887bbaf0b904",
+    "public_sha256": "5d6cd99d13d3c2ec8e2fd4a5866348d704da54803649c64e1a08202bd50feb22",
     "code_cells": 11,
     "scientific_result": false
   },
   {
     "notebook": "02_quotes.ipynb",
-    "source_sha256": "1cc8aff84f9c1ffb870691a40243ae3d58703209d04da606066021f6f63daaaa",
-    "public_sha256": "481656b93c96db2284fa68ba92feb6b15975dbb37492d2c9416e4d5c46ba8243",
-    "code_cells": 13,
+    "source_sha256": "4e0939c20511da921671b8341b1eeaabfa6cee12d0d37873b82e06e2e1f3972c",
+    "public_sha256": "aeace3ae0a095b91bf425989287b78b610408b32207d5eedb252cab7dac4c068",
+    "code_cells": 19,
     "scientific_result": false
   },
   {
     "notebook": "04_settlement.ipynb",
     "source_sha256": "4c65d03f6f5bd55c13e8af14d0052f873c30540cac6c7ae81a1eb8278367b00a",
-    "public_sha256": "5573229a9b63c22bdfc99bf8fea9b048bb6c0252e3a3e21c2a093783f64ed451",
+    "public_sha256": "4b4abfc5c3788b9b2d762969317b2cfdc0df5d8ccd4b74ae119d6ebe7388fef6",
     "code_cells": 5,
     "scientific_result": false
   },
   {
     "notebook": "03_forward.ipynb",
     "source_sha256": "26532a63e3d76d86fdd8a67fcdc93fa46a1aaab948de8528924097000cfcd87e",
-    "public_sha256": "2cd1ad6cff2e86c6ea1ff1a33b74349159beea0c9465356180425ce9e81fb00d",
+    "public_sha256": "fa51754f1b37ecac324e00ab92cc95e7891673d1789f1996c31aba9241dbfead",
     "code_cells": 5,
     "scientific_result": false
   },
   {
     "notebook": "05_iv.ipynb",
     "source_sha256": "d8479059557e3025f4c5862b23dd187442a5faa8edf53637159ba2681c90faee",
-    "public_sha256": "4c1385ecf3d0bdb231a50bdcf7166b67b4ccb17bba615a7107817c8e0540dfa4",
+    "public_sha256": "8ad05ed627daf31970bd479cc254ed83c7afd207817092e2483cc08e57f9f5fc",
     "code_cells": 4,
     "scientific_result": false
   },
   {
     "notebook": "06_heston.ipynb",
     "source_sha256": "1d040342324cc7c3b23955ce3e12334a8756313b9a22ccae69149ba493c0ab1f",
-    "public_sha256": "652073c180479e659db77de330590d8e2c4ee6e7f2bad6669012641fbefc7935",
+    "public_sha256": "8efdf019a3d18deb01222dbf97c2b75f5fd27ad0d26a190a09320acdcfb2f9f8",
     "code_cells": 4,
     "scientific_result": false
   },
   {
     "notebook": "07_pde.ipynb",
     "source_sha256": "6efdb5680321619721677c635b2aafdc55869323d538d15f58fb9dace844d0e8",
-    "public_sha256": "60d8608519dcafe77efb5c3acaccca507bab6b3ac434c726c1522721d9c392f3",
+    "public_sha256": "4223e7ff256149bfb12f8369eaca2012e0eaa78a8944e0170f833d437ef36755",
     "code_cells": 3,
     "scientific_result": false
   },
   {
     "notebook": "08_mc.ipynb",
     "source_sha256": "4bb8261070293a8dc1acad11ffc144111ff3f60ad17d5b21ae7b519c5515ccf6",
-    "public_sha256": "a84c0cc48b029b548436c9af27d600f9f23cdec85e0161832044b42edb742575",
+    "public_sha256": "d679d01780455f36354debc7d32ff784a96711c929a3f49c7b417c6642eb529c",
     "code_cells": 3,
     "scientific_result": false
   },
   {
     "notebook": "09_calibration.ipynb",
     "source_sha256": "d1143be156faee0c38be9cdc419a6669882a011062aa375f8c5cd24791fbff8b",
-    "public_sha256": "1d5c5d914b491c75e6b5f8b3f218b74420b5b0a5251085edb483cf701a5f2b43",
+    "public_sha256": "7b1505d5dd44809dddd7baa6e27f4d6f4d69f4c95040d8aba7effb53257b5b4c",
     "code_cells": 4,
     "scientific_result": false
   },
   {
     "notebook": "10_synthetic.ipynb",
     "source_sha256": "a7550f1d9926f312e7f205171ed77f653e4bd687fd1e699eb06919c994838335",
-    "public_sha256": "0b436ce8390d52ef0e4748f5bbe0d0c3b0940e5fb4265209e2b54a7e92df6904",
+    "public_sha256": "20f6f6065295397f1d83f290fcb57e24b978746e98ffe353d612be9eabfd0f8c",
     "code_cells": 5,
     "scientific_result": false
   },
   {
     "notebook": "11_mlp.ipynb",
     "source_sha256": "467c72cec3da0c8377e6e145c80a226c57fbf3e66d602b85c696f5485409ff91",
-    "public_sha256": "fc2cd6646c1fd22e88343428000b2c073eb0e0bd9ceb705ae279e9f88da3f052",
+    "public_sha256": "48512fc374a553b917a739bd0f2706e9dd68d9589f61432f5f4f004e86f8b5e8",
     "code_cells": 4,
     "scientific_result": false
   },
   {
     "notebook": "12_gp.ipynb",
     "source_sha256": "4ef15a91227f587fbf1a9aa0fc6fd338bbde11dfef6568dfde921c3b88a08890",
-    "public_sha256": "230ad92802df729fbd5022dd8663c969909fef9744099771d6dd0ab2d05049e7",
+    "public_sha256": "788e84985a1e8fa997452426859962514a904855923c6a8cc6d862d285ff7827",
     "code_cells": 4,
     "scientific_result": false
   },
   {
     "notebook": "13_search.ipynb",
     "source_sha256": "8625c2610f01c1372f858fa32dc73749de515255bcfa7cb799c2039218e33491",
-    "public_sha256": "f04f1c3564c46670a4b3526e353774041671a8f8324c0a688e0fc8cef1c7ad3c",
+    "public_sha256": "b5085f063d68374ec8821ef1f60ea792aeee9c3f44cb9afe623c6947a03166a9",
     "code_cells": 4,
     "scientific_result": false
   },
   {
     "notebook": "16_hedging.ipynb",
     "source_sha256": "fc33c7547b4152c1f74be1467b9edbc72155cacdd928be48e5a2a4d97f2d508a",
-    "public_sha256": "6aab8093e1802a87b0228fed08dc9bfd5362b13fc33609d423f8ad7e4d16e54b",
+    "public_sha256": "8a35cb831cee3214e766114761502e7281a5e1dc3e01cd0c6b1f3d16efb23783",
     "code_cells": 5,
     "scientific_result": false
   },
   {
     "notebook": "17_nested.ipynb",
     "source_sha256": "ca0ef38be2bdd693046b37d2aa51a9ff95ecb38ade89d5cfd5ee1efb0698df0e",
-    "public_sha256": "309fbb364947418bd48b135f0d156f461e22668108981f36796cf0c65c3f5934",
+    "public_sha256": "90951b5ebb3535c75c5696a1ce9a98acbe529d2e4e4664143226bc384db3069a",
     "code_cells": 5,
     "scientific_result": false
   },
   {
     "notebook": "18a_lstm.ipynb",
     "source_sha256": "9efb532bc4bdff496f349c2756c9a859197b778092b930b021c64152501c4b78",
-    "public_sha256": "f0fcccd17c00963e594a89e6d55217574be08a9bc871a718e9324a6b004cc423",
+    "public_sha256": "65bc1d3d764e42c1e56545ae610c3ac11c8688c742e76818ce60b35b53f2f086",
     "code_cells": 4,
     "scientific_result": false
   },
   {
     "notebook": "18b_policy.ipynb",
     "source_sha256": "2698e3bc3f281c5bd5b07c20eeca57267b3f985d8fc224ababce19f8270ea632",
-    "public_sha256": "f637348d9dcc5190a0d93f3bfd09374c04a590d3cb68180bde6046693be713b8",
+    "public_sha256": "e08272209d52b72802920f61bc464f9ea159992cd219e7f928af2672bda4d180",
     "code_cells": 4,
     "scientific_result": false
   },
   {
     "notebook": "19_spy.ipynb",
     "source_sha256": "ef99cdbec7cc45a5f15aa5e7115a35727944df416c8c44475dd18a994070124c",
-    "public_sha256": "21d142ce0231af71c3b8e54a9bc51c4d9be49fc65ff7caeaf8c2dea4a59b566e",
+    "public_sha256": "2be11a122d48c090ed430d54505c27c2e9c14cd6006d90fac22dd49ec8363c16",
     "code_cells": 4,
     "scientific_result": false
   },
   {
     "notebook": "20a_basket.ipynb",
     "source_sha256": "396ad90bc9555cf271c6d8d3ae9cd6297556dfdf0e3d1835f3dacb350d2a0001",
-    "public_sha256": "a18ada68818594362451ee79bc0eaed070c341b700fe26ce1551cd183c122fac",
+    "public_sha256": "9e08c2fc590f0412d03b0fcd998e88a7453640547644a2e18500546d47719cc0",
     "code_cells": 4,
     "scientific_result": false
   },
   {
     "notebook": "20b_regimes.ipynb",
     "source_sha256": "8c1fe7f2c53a22ddf032f5376466abda8fca74b8467f093b26cb7d88fde6613d",
-    "public_sha256": "66a796b1f7858e7cf5d1ebe8f07e69bf59707e94f28ee2d6804148155538cf2b",
+    "public_sha256": "46c70a6d281b220d62bd2d845b9fdbef4f2ce1619b018029f7953e4ebcdd34b9",
     "code_cells": 4,
     "scientific_result": false
   },
   {
     "notebook": "21_shapley.ipynb",
     "source_sha256": "1d11739adeee4d240f23eb715844e5488477e6f6db8f18c0b100f2956e3ed982",
-    "public_sha256": "c58630eaca2c54bb66b47d8ca22e360065a80d74b7c32de4478535b496161122",
+    "public_sha256": "a854dde0e42fd6523aefa4d96a3c77b62b3a3704feaffe1dbd3b2b5f0815ac74",
     "code_cells": 4,
     "scientific_result": false
   },
   {
     "notebook": "ANN01_pinn.ipynb",
     "source_sha256": "dc4fb5c46550a31e2c1d3153ab8db9b693a941d9e408093e18c8b1bf7ba3dfde",
-    "public_sha256": "16d2855a30eff52a5520ef3583fb132ec0b13329e18087b6c7d42b52c049272d",
+    "public_sha256": "4bcce4d7c0a58a90daf40f67f5094850a3b142b289455e1c0d782da4728f25fb",
     "code_cells": 4,
     "scientific_result": false
   },
   {
     "notebook": "14_freeze.ipynb",
     "source_sha256": "06e128739d9ea1aed4070f0e72a9beceb99c7f5b1affdabdb4a26805c27536a0",
-    "public_sha256": "60459e283f0d451b83c93dc356e699b9b1efcba0a4f0154835ddfbb512148cd5",
+    "public_sha256": "cd67147f1faa25edc5fce483d6dcd732ad47f2c23956b629a9365376a0c72b90",
     "code_cells": 6,
     "scientific_result": false
   },
   {
     "notebook": "14_synthetic.ipynb",
     "source_sha256": "8e95024ceba509032ebcdb8b7bbc1e5c3e985385b08de2864bd298eda547b199",
-    "public_sha256": "e80f03faed754b13432d5330162715d5fec399597f4c8c636348db19a108c6c4",
+    "public_sha256": "0f2a939efee80c3305a7ab586b71cb9acfc4e1dafcc9ba97a634e2ce75ec7bc6",
     "code_cells": 4,
     "scientific_result": false
   },
   {
     "notebook": "15_market.ipynb",
     "source_sha256": "0822339235f2221af169dd8486a29bc8dfe3cc4b554bd2794bb79863b28c0e7d",
-    "public_sha256": "14f15c25f832343e1e89f0c18c8becefdb41b375d8e4b6a5ec622b01b1cc98f8",
+    "public_sha256": "9ec330695cc812b61dde1075f200e98a50dc69aee3cbf735ea843d8e64bbd093",
     "code_cells": 6,
     "scientific_result": false
   },
   {
     "notebook": "22_audit.ipynb",
     "source_sha256": "198788370377d1b010cf3d87441a48aa12426327cf5e857f6725de1505827b0a",
-    "public_sha256": "cc331bf386d47568d7ba02d11186e7177dad5e1d454b3fa1276bb43f7b7b814c",
+    "public_sha256": "43074ad4409bd59a2acc3f7a78153cb06d7c2beddb0f73cc089bba1f316d700b",
     "code_cells": 6,
     "scientific_result": false
   },
   {
     "notebook": "23_exhibits.ipynb",
     "source_sha256": "6d541b89a538d81ca6c14b01307247e06ebde0e1411337176aa718e4ab94d5e2",
-    "public_sha256": "683b29968aea3e23018faa531113d8725adaf10a5c542f244fac8cafa494b844",
+    "public_sha256": "814efeb51d36147e44fcb61dd854e8bad64ad96879adaa4b73101cc2540c775c",
     "code_cells": 3,
     "scientific_result": false
   },
   {
     "notebook": "24_paper.ipynb",
     "source_sha256": "d9bfa3323bd7c93c69bf4e847cfd45b55697e2ed1dcf9967d4c1e5814b6e14a4",
-    "public_sha256": "c26071018fdc9d097a57a2bb65e6a0dbecae88b9dd397ad8ac433a66c48e553b",
+    "public_sha256": "816b862caca1331c54fae8dc3617fbbc4d62ecc70fb6c5d9e8b2e5c1c8610e45",
     "code_cells": 3,
     "scientific_result": false
   },
   {
     "notebook": "25_reproduction.ipynb",
     "source_sha256": "3fbf5007dd0d8ca88314c0bc9bc794b00951ca360c0e785c28039a9b0b5fd998",
-    "public_sha256": "cf27864d3fa3f0f31bd16924f58d998340d9ffd1a4460a95cc80898cb026189d",
+    "public_sha256": "b7be5e53e2ce01121bbfcdbb65340b65b902ea19b16ecbe78e72509e1377666b",
     "code_cells": 4,
     "scientific_result": false
   },
   {
     "notebook": "26_delivery.ipynb",
     "source_sha256": "74b61f881b33cce72739e2c4a062395ff7e1c6bbe85078ea9a8e197da90214e9",
-    "public_sha256": "cb39389b041411c9cb6155779a79162932aae777705da314b67fc211f6264381",
+    "public_sha256": "282516bb6f722f23941cc0def123c6bcd8a40ebd7c81655691895bd0da490819",
     "code_cells": 3,
     "scientific_result": false
   }
