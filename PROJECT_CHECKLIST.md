@@ -23,7 +23,7 @@
 
 [Author update and proposed launch decisions](docs/READINESS.md) · Oral approval reported. Formal evidence, technical decisions and workspace feasibility remain separate checks. Current experiments are pending.
 
-1. Read [the decisions](docs/DECISIONS.md) and retain the G07 decision and resolve G06 and G08. Record evidence for V02 before opening G0. Notebook 00 can be rehearsed without data.
+1. Follow the [author decision](docs/DECISIONS.md). Proceed with development preparation under oral approval. Written evidence and full capacity certification are deferred. Keep the evaluation embargo in force.
 2. Follow [the stage order](docs/REPRODUCTION.md). Inspect the [financial protocol](docs/PROTOCOL.md), [cleaning rules](docs/CLEANING.md), [bias register](docs/BIASES.md), [course crosswalk](docs/COURSE.md) and [28 brief entries](docs/BRIEF.md).
 3. The acceptance test below each item is part of its definition. The [evidence register](docs/ACCEPTANCE.md) names the owner. For every task save a machine-readable record plus its primary evidence under runs/<id>/<phase>/<stage>/<task>/. Keep rights and approval records private.
 4. Use the proposed values only after the relevant decision. A failed hypothesis is reportable. A failed integrity control blocks the dependent claim. Never replace an uncontrolled result with a zero.
@@ -33,7 +33,7 @@
 
 | Gate | Required evidence | State |
 |---|---|---|
-| G0 | Email sign-off, agreed scope and resources, named assumptions and prior exposure | Closed |
+| G0 | Email sign-off, agreed scope and resources, named assumptions and prior exposure | Development preparation only (author decision) |
 | G1 | T01, authorisation, signed code, models, parameters, statistical design and input hashes | Closed |
 | G2 | Q06, reconciled evaluation ledgers, numerical accuracy, uncertainty and limitations | Closed |
 | G3 | F10, independently reproduced release, accessible paper, code and recording | Closed |

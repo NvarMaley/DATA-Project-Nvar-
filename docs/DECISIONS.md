@@ -47,3 +47,7 @@ The owner requested application of the recommended primary comparison and full p
 ### G08 local rehearsal
 
 A deterministic local I/O rehearsal processed 122,880,000 invented integer identifiers twice, once in groups of 256 outer states and again in groups of 127. Both produced the same SHA-256. A modified completed checkpoint was rejected, an incomplete temporary partition was rebuilt and a valid completed one was left untouched. The maximum raw block was 8 MiB. This tests the streaming design only. Simulated spot and variance, Monte Carlo convergence, economic loss and workspace peak allocation remain unmeasured. See scripts/stream_check.py. The local preparation commands open no option observations. A complete reader still requires independent access controls.
+
+### Author decision • Preparation priorities
+
+The author requests proceeding on reported oral approval and deferring further capacity assessment. Continue development preparation without waiting for these items. G06, V02 and G08 remain unverified for formal reporting. Retain the entire scope, ordinary runtime safety checks and all reserved-data restrictions. This decision supersedes earlier scheduling instructions only.
