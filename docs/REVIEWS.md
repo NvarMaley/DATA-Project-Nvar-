@@ -87,3 +87,7 @@ Two Codex agents reviewed the numerical and portfolio protocols. The first reque
 ## 07 · Independent PDE controls
 
 Two Codex reviewers checked the mathematical protocol and the checklist against the numerical documentation. The notebook addresses their requests for an endpoint operator test, aligned spacing under domain expansion, a fixed-strike delta bump, startup comparison, local errors and signed convergence orders. The audit covers a single base pair and its constant-variance control. Future Monte Carlo comparisons must retain the finite-grid discrepancy.
+
+## 08 · Sampling and discretisation
+
+Two Codex agents reviewed estimator definitions and reproducibility. They requested coupled refinements, pair-level pilot coefficients and inference, zero-control handling, distinct registered streams, fixed-strike bumps, time costs and unresolved wing samples. The notebook records these checks and an adverse two-pair pilot. Coverage uses four replications conditional on one pilot. Timing varies on replay.

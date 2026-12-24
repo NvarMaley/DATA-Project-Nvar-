@@ -14,6 +14,7 @@
 | [05](executed/05_iv.ipynb) | Numerical European prices, deltas and 15,484,559 verified volatility roots | B01–B03 input audit on accessible dates. No price prediction or Heston comparison. | [Two Codex reviewers](docs/REVIEWS.md) |
 | [06](executed/06_heston.ipynb) | B04–B07 numerical preparation on 838 sides | B08 pilot on 205 scenarios complete. Full synthetic and hedge ledgers pending. | [Two Codex reviewers](docs/REVIEWS.md) |
 | [07](executed/07_pde.ipynb) | B09–B11 independent PDE convergence on 44 synthetic surfaces | Joint refinement improves both quantities. Accuracy outside the tested states remains open. | [Two Codex reviewers](docs/REVIEWS.md) |
+| [08](executed/08_mc.ipynb) | B12–B14 coupled Monte Carlo grid, four streams, pilot and stress controls | Synthetic only. Unresolved wing intervals retained. | [Two Codex reviewers](docs/REVIEWS.md) |
 
 - [x] Reconcile the synthetic settlement example, including source denominators, ambiguous keys and timestamp differences.
 - [x] Independent controls for 02 on 38 constructed sides, with 32 regression tests and a documented audit.
@@ -194,11 +195,11 @@
 
 ## [08_mc](notebooks/08_mc.ipynb) — Monte Carlo confidence intervals
 
-- [ ] **B12** Validate the independent Monte Carlo scheme.
+- [x] **B12** Validate the independent Monte Carlo scheme.
   - Declare Q, time step and correlated innovations. Compare sample moments and discounted spot to theory with standard errors. Count negative raw variances.
-- [ ] **B13** Measure variance reduction.
+- [x] **B13** Measure variance reduction.
   - Compare plain, antithetic, control-variate and combined estimates on paired shocks. Estimate coefficients on a disjoint pilot. Treat each antithetic pair as one independent unit.
-- [ ] **B14** Separate sampling error from discretisation bias.
+- [x] **B14** Separate sampling error from discretisation bias.
   - Cross 32/64/128/256 steps and 4,096/16,384/65,536 paths. Compare price, delta, 95% intervals, variance times runtime and bias against both Heston solvers and the PDE.
 
 ## [09_calibration](notebooks/09_calibration.ipynb) — Session fits and identification
