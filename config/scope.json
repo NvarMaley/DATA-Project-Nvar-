@@ -1,0 +1,40 @@
+{
+  "project": "SPX-Heston-V2",
+  "periods": {
+    "development": [
+      2010,
+      2019
+    ],
+    "validation": [
+      2020,
+      2022
+    ],
+    "test": [
+      2023,
+      2023
+    ]
+  },
+  "methods": [
+    "heston_scalar",
+    "heston_optimized",
+    "mlp"
+  ],
+  "appendix": "ANN01",
+  "market_test_open": false,
+  "prior_exposure": [
+    "2023-01"
+  ],
+  "sources": [
+    "ADA_OptionsDX_SPX_2010_2017.zip",
+    "ADA_OptionsDX_SPX_2018_2023.zip",
+    "ADA_SPY_2008_2025.zip",
+    "ADA_data_complement_2026-12-07.zip",
+    "ADA_data_figees_2026-12-07.zip"
+  ],
+  "local": [
+    "raw/spx_cboe_sessions_through_2026-12-04.csv",
+    "market/gsw_prior_observation.parquet",
+    "market/vix_cboe.parquet",
+    "market/SKEW_History.csv"
+  ]
+}

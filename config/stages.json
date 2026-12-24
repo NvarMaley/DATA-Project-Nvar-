@@ -1,0 +1,362 @@
+{
+  "00_protocol": {
+    "tasks": [
+      "A01",
+      "A02",
+      "A03"
+    ],
+    "requires": [],
+    "output": "Project scope and source inventory"
+  },
+  "01_calendar": {
+    "tasks": [
+      "D01",
+      "D02",
+      "D03",
+      "D04"
+    ],
+    "requires": [
+      "00_protocol"
+    ],
+    "output": "Monthly coverage and session ledger"
+  },
+  "02_quotes": {
+    "tasks": [
+      "D05",
+      "D06",
+      "D07",
+      "D08"
+    ],
+    "requires": [
+      "01_calendar"
+    ],
+    "output": "Quote exclusions and rate curves"
+  },
+  "03_forward": {
+    "tasks": [
+      "D09",
+      "D10",
+      "D11",
+      "D12"
+    ],
+    "requires": [
+      "02_quotes"
+    ],
+    "output": "Fit and score keys, implied forwards"
+  },
+  "04_settlement": {
+    "tasks": [
+      "D13",
+      "D14",
+      "D15"
+    ],
+    "requires": [
+      "03_forward"
+    ],
+    "output": "Settlement matching and ambiguity"
+  },
+  "05_iv": {
+    "tasks": [
+      "B01",
+      "B02",
+      "B03"
+    ],
+    "requires": [
+      "04_settlement"
+    ],
+    "output": "Implied volatility and inversion failures"
+  },
+  "06_heston": {
+    "tasks": [
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08"
+    ],
+    "requires": [
+      "05_iv"
+    ],
+    "output": "Scalar and optimized price and delta fixtures"
+  },
+  "07_pde": {
+    "tasks": [
+      "B09",
+      "B10",
+      "B11"
+    ],
+    "requires": [
+      "06_heston"
+    ],
+    "output": "Finite difference convergence"
+  },
+  "08_mc": {
+    "tasks": [
+      "B12",
+      "B13",
+      "B14"
+    ],
+    "requires": [
+      "06_heston"
+    ],
+    "output": "Monte Carlo confidence intervals"
+  },
+  "09_calibration": {
+    "tasks": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05"
+    ],
+    "requires": [
+      "07_pde",
+      "08_mc"
+    ],
+    "output": "Session fits and identification"
+  },
+  "10_synthetic": {
+    "tasks": [
+      "S01",
+      "S02",
+      "S03",
+      "S04"
+    ],
+    "requires": [
+      "09_calibration"
+    ],
+    "output": "Independent parameter groups"
+  },
+  "11_mlp": {
+    "tasks": [
+      "N01",
+      "N02",
+      "N03",
+      "N04",
+      "N05"
+    ],
+    "requires": [
+      "10_synthetic"
+    ],
+    "output": "Validation selection and delta checks"
+  },
+  "12_gp": {
+    "tasks": [
+      "GPR01",
+      "GPR02"
+    ],
+    "requires": [
+      "10_synthetic"
+    ],
+    "output": "Predictive intervals for prices and Greeks"
+  },
+  "13_search": {
+    "tasks": [
+      "GPR03",
+      "GPR04"
+    ],
+    "requires": [
+      "09_calibration",
+      "12_gp"
+    ],
+    "output": "Calibration under equal evaluation budgets"
+  },
+  "16_hedging": {
+    "tasks": [
+      "H01",
+      "H02",
+      "H03",
+      "H04"
+    ],
+    "requires": [
+      "11_mlp"
+    ],
+    "output": "Matched cash ledgers"
+  },
+  "17_nested": {
+    "tasks": [
+      "R01",
+      "R02",
+      "R03",
+      "R04"
+    ],
+    "requires": [
+      "16_hedging",
+      "12_gp"
+    ],
+    "output": "Nested tail losses and selection costs"
+  },
+  "18a_lstm": {
+    "tasks": [
+      "H05",
+      "H06"
+    ],
+    "requires": [
+      "16_hedging"
+    ],
+    "output": "Sequential hedge positions"
+  },
+  "18b_policy": {
+    "tasks": [
+      "H07",
+      "H08"
+    ],
+    "requires": [
+      "18a_lstm"
+    ],
+    "output": "Policy gradient returns"
+  },
+  "19_spy": {
+    "tasks": [
+      "E01",
+      "E02",
+      "E03"
+    ],
+    "requires": [
+      "00_protocol"
+    ],
+    "output": "American exercise probabilities"
+  },
+  "20a_basket": {
+    "tasks": [
+      "E04",
+      "E05"
+    ],
+    "requires": [
+      "08_mc"
+    ],
+    "output": "Ten asset sensitivity spectrum"
+  },
+  "20b_regimes": {
+    "tasks": [
+      "E06",
+      "E07"
+    ],
+    "requires": [
+      "09_calibration",
+      "16_hedging",
+      "17_nested"
+    ],
+    "output": "Lagged regime probabilities"
+  },
+  "21_shapley": {
+    "tasks": [
+      "Y01",
+      "Y02",
+      "Y03",
+      "Y04"
+    ],
+    "requires": [
+      "13_search",
+      "17_nested"
+    ],
+    "output": "Paired coalitions and attribution residual"
+  },
+  "ANN01_pinn": {
+    "tasks": [
+      "A11",
+      "A12",
+      "A13"
+    ],
+    "requires": [
+      "07_pde",
+      "11_mlp"
+    ],
+    "output": "Scientific appendix • Heston PDE residual, prices and deltas"
+  },
+  "14_freeze": {
+    "tasks": [
+      "T01"
+    ],
+    "requires": [
+      "13_search",
+      "18b_policy",
+      "19_spy",
+      "20a_basket",
+      "20b_regimes",
+      "21_shapley",
+      "ANN01_pinn"
+    ],
+    "output": "Frozen inputs and access record"
+  },
+  "14_synthetic": {
+    "tasks": [
+      "T02",
+      "T03"
+    ],
+    "requires": [
+      "14_freeze"
+    ],
+    "output": "Reserved synthetic accuracy and timing"
+  },
+  "15_market": {
+    "tasks": [
+      "T04",
+      "T05",
+      "T06"
+    ],
+    "requires": [
+      "14_synthetic"
+    ],
+    "output": "Full market comparison and exposure split"
+  },
+  "22_audit": {
+    "tasks": [
+      "Q01",
+      "Q02",
+      "Q03",
+      "Q04",
+      "Q05",
+      "Q06"
+    ],
+    "requires": [
+      "15_market"
+    ],
+    "output": "Bias and numerical reconciliation"
+  },
+  "23_exhibits": {
+    "tasks": [
+      "Q07"
+    ],
+    "requires": [
+      "22_audit"
+    ],
+    "output": "Reproducible exhibits"
+  },
+  "24_paper": {
+    "tasks": [
+      "F01",
+      "F02",
+      "F03",
+      "F04"
+    ],
+    "requires": [
+      "23_exhibits"
+    ],
+    "output": "SIAM manuscript and tool disclosure"
+  },
+  "25_reproduction": {
+    "tasks": [
+      "F05",
+      "F06",
+      "F07",
+      "F08"
+    ],
+    "requires": [
+      "24_paper"
+    ],
+    "output": "Clean checkout verification"
+  },
+  "26_delivery": {
+    "tasks": [
+      "F09",
+      "F10",
+      "F11",
+      "F12"
+    ],
+    "requires": [
+      "25_reproduction"
+    ],
+    "output": "Presentation and submission checks"
+  }
+}
