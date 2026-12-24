@@ -15,6 +15,7 @@
 | [06](executed/06_heston.ipynb) | B04–B07 numerical preparation on 838 sides | B08 pilot on 205 scenarios complete. Full synthetic and hedge ledgers pending. | [Two Codex reviewers](docs/REVIEWS.md) |
 | [07](executed/07_pde.ipynb) | B09–B11 independent PDE convergence on 44 synthetic surfaces | Joint refinement improves both quantities. Accuracy outside the tested states remains open. | [Two Codex reviewers](docs/REVIEWS.md) |
 | [08](executed/08_mc.ipynb) | B12–B14 coupled Monte Carlo grid, four streams, pilot and stress controls | Synthetic only. Unresolved wing intervals retained. | [Two Codex reviewers](docs/REVIEWS.md) |
+| [09](executed/09_calibration.ipynb) | C01 verified. Both engines fitted the first development date. C02–C03 in progress. | Historical ledger incomplete. C04–C05 open. | [Two Codex reviewers](docs/REVIEWS.md) |
 
 - [x] Reconcile the synthetic settlement example, including source denominators, ambiguous keys and timestamp differences.
 - [x] Independent controls for 02 on 38 constructed sides, with 32 regression tests and a documented audit.
@@ -204,7 +205,7 @@
 
 ## [09_calibration](notebooks/09_calibration.ipynb) — Session fits and identification
 
-- [ ] **C01** Define an identical calibration objective.
+- [x] **C01** Define an identical calibration objective.
   - Verify the parameter box and three starts in acceptance.json. Hand-check weighted RMSE using spreads 0.1, 0.5 and 2 index points. Use common bounds, normalisation and stops.
 - [ ] **C02** Fit both numerical engines on every eligible pretest date.
   - Demonstrate one development session then reconcile all 3,272 calendar sessions through 2022. Keep two statuses per date until N05 adds the third.

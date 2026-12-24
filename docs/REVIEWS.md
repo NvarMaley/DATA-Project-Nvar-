@@ -91,3 +91,9 @@ Two Codex reviewers checked the mathematical protocol and the checklist against 
 ## 08 · Sampling and discretisation
 
 Two Codex agents reviewed estimator definitions and reproducibility. They requested coupled refinements, pair-level pilot coefficients and inference, zero-control handling, distinct registered streams, fixed-strike bumps, time costs and unresolved wing samples. The notebook records these checks and an adverse two-pair pilot. Coverage uses four replications conditional on one pilot. Timing varies on replay.
+
+## 09 · Calibration contract and development demonstration
+
+Two Codex agents reviewed the objective and the data route. They requested separate score and fit gates, verified role partitions, independent solver counters, the true calendar denominator, and retention of sessions with unavailable estimates. The first demonstration records all six starts. The full pretest population, sensitivities and validation remain open.
+
+The first date passed the 17-point held-out perturbation test through both optimisers. The strict scalar control repriced all six terminal parameter vectors.
