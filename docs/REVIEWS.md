@@ -83,3 +83,7 @@ The independent member reread initially compared binary numbers directly with de
 ## 06 · Heston numerical preparation
 
 Two Codex agents reviewed the numerical and portfolio protocols. The first requested endpoint checks, contract identity after permutation and quarantine on failed rescue. The second requested tighter repricing of every pilot breach, common entry cash and separate ES differences. See the executed notebook, test_heston_06.py and the local pilot rerun ledger. Full B08 remains open.
+
+## 07 · Independent PDE controls
+
+Two Codex reviewers checked the mathematical protocol and the checklist against the numerical documentation. The notebook addresses their requests for an endpoint operator test, aligned spacing under domain expansion, a fixed-strike delta bump, startup comparison, local errors and signed convergence orders. The audit covers a single base pair and its constant-variance control. Future Monte Carlo comparisons must retain the finite-grid discrepancy.

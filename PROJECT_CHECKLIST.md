@@ -13,6 +13,7 @@
 | [03](executed/03_forward.ipynb) | 13,547,394 pairs, 68,323 supported forwards and 187,480 group ledgers | D09–D12 preparation controls complete on accessible partitions. Model tests pending | [Two Codex reviewers](docs/REVIEWS.md) |
 | [05](executed/05_iv.ipynb) | Numerical European prices, deltas and 15,484,559 verified volatility roots | B01–B03 input audit on accessible dates. No price prediction or Heston comparison. | [Two Codex reviewers](docs/REVIEWS.md) |
 | [06](executed/06_heston.ipynb) | B04–B07 numerical preparation on 838 sides | B08 pilot on 205 scenarios complete. Full synthetic and hedge ledgers pending. | [Two Codex reviewers](docs/REVIEWS.md) |
+| [07](executed/07_pde.ipynb) | B09–B11 independent PDE convergence on 44 synthetic surfaces | Joint refinement improves both quantities. Accuracy outside the tested states remains open. | [Two Codex reviewers](docs/REVIEWS.md) |
 
 - [x] Reconcile the synthetic settlement example, including source denominators, ambiguous keys and timestamp differences.
 - [x] Independent controls for 02 on 38 constructed sides, with 32 regression tests and a documented audit.
@@ -184,11 +185,11 @@
 
 ## [07_pde](notebooks/07_pde.ipynb) — Finite difference convergence
 
-- [ ] **B09** Derive the two-dimensional Heston PDE.
+- [x] **B09** Derive the two-dimensional Heston PDE.
   - Write the log-spot and variance operator in remaining time. Include the mixed derivative, terminal payoff and variance-zero limit. Verify by substitution at constant variance.
-- [ ] **B10** Implement an independent finite-difference solver.
+- [x] **B10** Implement an independent finite-difference solver.
   - Propose Hundsdorfer–Verwer ADI. Check boundaries, degeneracy and the log-to-spot delta conversion. Inspect terminal kinks and domain truncation.
-- [ ] **B11** Establish grid convergence.
+- [x] **B11** Establish grid convergence.
   - Start at 80×40×40 points, double each axis separately and jointly twice, then extend the domain by 50% at fixed spacing. Report observed orders, oscillations and price/delta errors.
 
 ## [08_mc](notebooks/08_mc.ipynb) — Monte Carlo confidence intervals
