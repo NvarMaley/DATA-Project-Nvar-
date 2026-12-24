@@ -51,3 +51,7 @@ Two independent Codex reviewers checked the date register. One confirmed the fiv
 ## 00 • Source drift and recovery
 
 Two independent Codex reviewers examined readiness and the access conditions. The implementation now rechecks metadata across the entire inventory, pins the first manifest digest and returns the digest of the bytes compared. tests/test_readiness.py checks an altered baseline, a same-length replacement after baseline loss and recovery. The notebook records local process RSS for invented IDs only. The original receipt establishes continuity from first inspection. Provider authenticity, deployment capacity and written approval remain open.
+
+## 01 • D01 opaque archive audit
+
+Two independent Codex reviewers examined the archive audit. Both distinguished declared month ownership from actual row coverage. The implementation rejects duplicate receipt keys and creates the local catalogue with owner-read permissions. The ZIP reader streams compressed 7z payloads for hashing only. No inner archive is unpacked. D03 remains separate.

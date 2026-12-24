@@ -17,7 +17,7 @@
 - [x] Register 35 gaps and quarantine 12 extra dates in 01.2a. Provider explanations remain pending.
 - [x] Date-only reconciliation: 3,522 scheduled = 3,487 matched + 35 gaps. 3,499 inventory dates = 3,487 matched + 12 quarantined dates.
 - [x] Two independent calendar review passes, correction of the release gate and rejection of counterexamples.
-- [ ] Perform the independent licensed chain census and resolve all exceptions before D01–D04 close.
+- [ ] Perform the independent licensed chain census and resolve all exceptions before D02–D04 close.
 
 ## Start here
 
@@ -102,7 +102,7 @@
 
 ## [01_calendar](notebooks/01_calendar.ipynb) — Monthly coverage and session ledger
 
-- [ ] **D01** Build the immutable SPX catalogue.
+- [x] **D01** Build the immutable SPX catalogue.
   - Reconcile 22 internal archives and 168 distinct months by source path, size and hash. Flag missing or duplicate partitions. Lock licensed extracts outside Git.
 - [ ] **D02** Reconcile the independent session calendar.
   - Compute both date differences. Investigate 35 expected gaps and 12 off-calendar dates, including 3 January 2023. Retain missing-session records with reasons.
