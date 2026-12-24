@@ -33,3 +33,9 @@ Two separate Codex agents were assigned a numerical review and a software review
 | D · engineering follow-up | A complete pair could disappear, ambiguous clock instants could be misordered and SQL types could drift. | Compare physical keys to the input population, use UTC comparisons for repeated wall clock times and fix column types independently. |
 
 The vendor schema adapter, paid-data processing and empirical curve verification are pending. Tests use invented records exclusively. The review log records findings and interventions without claiming that any method is free of defects.
+
+## 02 • Additional cross-model review
+
+Claude Desktop (Anthropic, temporary chat) reviewed two public excerpts from the 870cb05 implementation using invented cases. This separate session succeeded after the earlier CLI authentication failure. It supplied a textual review only and did not run the project. Codex independently reproduced the ambient-precision failure, added a fixed decimal context, verified the crossed-market and zero-quote rejection already present, and tested a two-year non-flat Svensson case against independent forward integration. The publication log names the tools; private chat transcripts are excluded. The two-year counterexample is deliberately synthetic. Approval of the scientific study is not implied.
+
+A further separate Codex reviewer checked the follow-up implementation. The review requested explicit adjacent valid ticks, a named rejection cause and absent derived spreads for invalid markets. The regression module now checks those counterexamples, the zero-bid distinction and low-precision moneyness. The next empirical gate still needs provider-level source metadata.

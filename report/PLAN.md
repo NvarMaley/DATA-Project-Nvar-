@@ -42,3 +42,6 @@ Target approximately ten pages, at least eight excluding references. Record the 
 ### Independent review usage
 
 The author requested paired independent review after each new stage. OpenAI Codex was used in separate read-only sessions to critique timing, calendar integrity, financial conventions, paired data checks and regression tests. See docs/REVIEWS.md. Claude Code was invoked for a calendar review but failed to authenticate. It supplied no evaluation. Revisit this disclosure for every subsequent stage. Never publish private reviewer transcripts or access credentials.
+
+
+**Anthropic Claude Desktop.** Used in an incognito text chat to critique public code excerpts for strike precision, quote controls, zero-rate units and the maturity dependence of Svensson discounting. The earlier command-line attempt failed separately. OpenAI Codex implemented the fixes, notebook explanations, numeric cross-checks and automated regressions. The student must personally review these contributions before submission.

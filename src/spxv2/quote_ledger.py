@@ -6,7 +6,7 @@ archive reader lives here. Do not merge two close snapshots to manufacture a pai
 import json
 from collections import Counter, defaultdict
 from datetime import date, time
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, InvalidOperation, Context, localcontext
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import re
@@ -56,6 +56,13 @@ def fixture_partition():
 
 def partition(rows, days, market):
     """Use the complete same-date universe across all participating files before assigning roles."""
+    # Claude Desktop flagged sensitivity to the invoking notebook's decimal precision.
+    # OpenAI Codex implemented this guard on the entire transformation, including thresholds.
+    with localcontext(Context(prec=28)):
+        return _partition(rows, days, market)
+
+
+def _partition(rows, days, market):
     rows = list(rows)
     required = set(('archive','member','line','asof','expiry','quote_time','series','strike','spot',
                     'multiplier','cb','ca','pb','pa','cv','pv'))

@@ -6,7 +6,14 @@ from zoneinfo import ZoneInfo
 from math import isfinite, exp, expm1
 
 
-def curve_at(parameters, maturity):
+def curve_at(parameters, maturity, *, convention="continuous_zero_percent"):
+    """Require percentage zero-rate coefficients with continuous compounding, maturity in years.
+
+    Claude Desktop reviewed the financial convention. OpenAI Codex drafted the explicit tag check.
+    An input adapter must separately verify the declaration from the actual source metadata.
+    """
+    if convention != "continuous_zero_percent":
+        raise ValueError("Convert and verify the source before using this curve")
     if len(parameters)!=6 or any(not isfinite(i) for i in [*parameters,maturity]) or maturity<=0:
         raise ValueError('Invalid parameters or maturity')
     level,slope,curvature,second,t1,t2=parameters

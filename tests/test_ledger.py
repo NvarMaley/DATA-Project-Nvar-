@@ -100,6 +100,14 @@ class Ledger(TestCase):
     def test_moneyness_cannot_round_inward(self):
         x,_=self.run_pair(strike='6999999999.999',spot='9999999999.99857143')
         self.assertFalse(x['eligible'])
+        self.assertFalse(x['within_band'])
+        self.assertIn('moneyness',x['flags'])
+        from decimal import localcontext
+        with localcontext() as ctx:
+            ctx.prec=7
+            outside,_=self.run_pair(strike='6999999999.999',spot='9999999999.99857143')
+            self.assertFalse(outside['within_band'])
+            self.assertIn('moneyness',outside['flags'])
         y,_=self.run_pair(strike='7000000000',spot='9999999999.99999999')
         self.assertTrue(y['eligible'])
 
@@ -135,6 +143,54 @@ class Ledger(TestCase):
                 choose_curve(sample,t)
 
 
+
+    def test_external_precision_cannot_merge_strikes(self):
+        from decimal import localcontext, getcontext
+        before=getcontext().prec
+        with localcontext() as ambient:
+            ambient.prec=7
+            good=self.run_pair(strike='5000',spot='5000')
+            bad=self.run_pair(strike='5000.0004',spot='5000')
+            self.assertTrue(good[0]['eligible'])
+            neighbour=self.run_pair(strike='5000.001',spot='5000')
+            self.assertTrue(neighbour[0]['eligible'])
+            self.assertNotEqual(neighbour[0]['pair'],good[0]['pair'])
+            self.assertEqual([r['first'] for r in bad],['invalid_contract']*2)
+            self.assertTrue(all(not r['eligible'] and r['pair'] is None for r in bad))
+            self.assertEqual(getcontext().prec,7)
+        self.assertEqual(getcontext().prec,before)
+
+    def test_rejected_before_spread_check(self):
+        for bid,ask in [('10','9'),('0','0'),('-1','1')]:
+            call,put=self.run_pair(cb=bid,ca=ask)
+            self.assertFalse(call['eligible'])
+            self.assertEqual(call['first'],'invalid_market')
+            self.assertIsNone(call['mid'])
+            self.assertIsNone(call['relative_spread'])
+            self.assertIsNone(call['within_spread'])
+            self.assertNotIn('spread',call['flags'])
+            self.assertTrue(put['eligible'])
+
+        zero,_=self.run_pair(cb='0',ca='1')
+        self.assertEqual(zero['first'],'zero_bid')
+        self.assertEqual(zero['mid'],.5)
+        self.assertEqual(zero['relative_spread'],2.)
+
+    def test_two_year_svensson_nonflat(self):
+        # Claude Desktop proposed the two-year case. Codex rechecked it using an integral.
+        from math import fsum
+        from math import exp
+        params=(4,-2,3,1,1,4)
+        rate,df=curve_at(params,2)
+        forward=lambda u:(4-2*exp(-u)+3*u*exp(-u)+(u/4)*exp(-u/4))/100
+        intervals=512
+        h=2/intervals
+        integral=h/3*fsum((1 if j in (0,intervals) else 4 if j%2 else 2)*forward(j*h)
+                           for j in range(intervals+1))
+        self.assertAlmostEqual(rate,integral/2,places=11)
+        self.assertAlmostEqual(df,exp(-integral),places=11)
+        with self.assertRaises(ValueError):
+            curve_at(params,2,convention='par_yield')
 
     def test_loss_of_a_whole_pair(self):
         from spxv2.quote_ledger import verify_original
