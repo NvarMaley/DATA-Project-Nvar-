@@ -13,6 +13,7 @@
 
 - [x] Reconcile the synthetic settlement example, including source denominators, ambiguous keys and timestamp differences.
 - [x] Independent controls for 02 on 38 constructed sides, with 32 regression tests and a documented audit.
+- [x] 00.4.1 • Verify nine source fingerprints against the initial receipt and replay both identifier streams. G06, V02 and full G08 remain open.
 - [x] Register 35 gaps and quarantine 12 extra dates in 01.2a. Provider explanations remain pending.
 - [x] Date-only reconciliation: 3,522 scheduled = 3,487 matched + 35 gaps. 3,499 inventory dates = 3,487 matched + 12 quarantined dates.
 - [x] Two independent calendar review passes, correction of the release gate and rejection of counterexamples.

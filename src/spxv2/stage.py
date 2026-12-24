@@ -1,6 +1,6 @@
 """Preparation-only stage records. OpenAI Codex drafted the reproducibility helpers."""
 from datetime import datetime, timezone
-from hashlib import sha256
+from hashlib import sha256, file_digest
 from importlib.metadata import version
 import json
 from pathlib import Path
@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def digest(path):
     with path.open('rb') as stream:
-        return sha256(stream.read()).hexdigest()
+        return file_digest(stream, "sha256").hexdigest()
 
 
 def describe(stage):

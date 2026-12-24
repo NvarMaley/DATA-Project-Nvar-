@@ -2,6 +2,8 @@
 import json
 import shutil
 import time
+import resource
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from hashlib import sha256
@@ -71,6 +73,8 @@ def run():
                 block_sizes=[256,127],max_raw_block_mib=256*cols*8/2**20,
                 checksum=measured[1],elapsed_seconds=round(time.monotonic()-start_time,3),
                 modified_cache_rejected=True, interrupted_partition_rebuilt=True)
+    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    result["peak_rss_mib"] = round(peak / (2**20 if sys.platform == "darwin" else 1024), 2)
     (target/'stream-check.json').write_text(json.dumps(result,indent=2))
     print(result)
 

@@ -47,3 +47,7 @@ Two separate Codex reviewers examined the matching function. The first raised on
 ## 01 • Date exceptions
 
 Two independent Codex reviewers checked the date register. One confirmed the five-session run and requested mandatory coverage validation. The other identified substitutions within a month that preserve aggregate totals. Section 01.2a checks the original missing-date fingerprint and retains the date-specific register locally. Closure context does not resolve provider discrepancies. No quote members were opened.
+
+## 00 • Source drift and recovery
+
+Two independent Codex reviewers examined readiness and the access conditions. The implementation now rechecks metadata across the entire inventory, pins the first manifest digest and returns the digest of the bytes compared. tests/test_readiness.py checks an altered baseline, a same-length replacement after baseline loss and recovery. The notebook records local process RSS for invented IDs only. The original receipt establishes continuity from first inspection. Provider authenticity, deployment capacity and written approval remain open.
