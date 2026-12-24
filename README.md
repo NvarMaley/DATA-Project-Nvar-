@@ -1,23 +1,47 @@
-# SPX–Heston 2010–2023 | Base de recherche
+# SPX–Heston • From option quotes to hedge losses, 2010–2023
 
-**État : base technique préparée. Exécution suspendue. Aucune conclusion empirique validée pour cette version.**
+**How much of a pricing speedup survives calibration, and where do approximation errors change tail losses?** The study compares classical scalar Heston, optimised numerical Heston and a supervised MLP. The first two implement the same model. Pricing accuracy, end-to-end cost, held-out quotes, hedging and nested Expected Shortfall are separate outcomes.
 
-Question centrale : à quels endroits de la chaîne prix → calibration → couverture → risque les erreurs d’un modèle d’apprentissage changent-elles matériellement le P&L et l’Expected Shortfall d’un portefeuille d’options SPX ?
+**Current state: preparation.** The 31 English notebooks explain the methods, give reproducible small checks and specify required evidence. The scientific pipeline, approved empirical decisions, acquisition adapters, market experiments, trained models, SIAM paper and recording remain pending. The notebooks do not report experimental results. Research and test access are closed. January 2023 has been seen. No date is described as untouched without a verified access history.
 
-1. [Périmètre du brief et de la proposition, ligne par ligne](docs/MATRICE_BRIEF.md)
-2. [Protocole scientifique proposé et contrôles des biais](docs/PROTOCOLE.md)
-3. [Checklist détaillée avec critères d’acceptation](PROJECT_CHECKLIST.md)
-4. [Décisions à valider avant de commencer](docs/DECISIONS.md)
-5. [Contrôles techniques](docs/CONTROLES.md)
+| Start here | Purpose |
+|---|---|
+| [00 • Study protocol](notebooks/00_protocol.ipynb) | Question, course evidence, controls and preparation check |
+| [Master checklist](PROJECT_CHECKLIST.md) and [acceptance register](docs/ACCEPTANCE.md) | 123 individual tasks, evidence and gate states |
+| [Reproduction guide](docs/REPRODUCTION.md) | Installation, commands, paths, phase order and failures |
+| [Cleaning protocol](docs/CLEANING.md) · [02 • Quote example](notebooks/02_quotes.ipynb) | Pair expansion, filters, duplicate policy and attrition |
+| [Financial protocol](docs/PROTOCOL.md) · [Bias register](docs/BIASES.md) | Model assumptions, sensitivity and interpretation |
+| [Numerical controls](docs/NUMERICS.md) · [Extensions](docs/EXTENSIONS.md) · [PINN appendix](notebooks/ANN01_pinn.ipynb) | Three main engines, independent checks and further experiments |
+| [Research decisions](docs/DECISIONS.md) · [Course](docs/COURSE.md) · [Brief](docs/BRIEF.md) | Outstanding author decisions, official rules, local lecture pages and evidence owners |
+| [Report](report/PLAN.md) · [Exhibits register](report/exhibits.csv) | SIAM order, tool declaration and scientific appendix |
 
-### Démarrage à vide
+## Study design in one example
 
-Depuis la racine, lancer ./check.sh pour contrôler les versions, la structure et la présence des entrées. Voir le [guide de départ](docs/DEPART.md) et le [plan SIAM](report/PLAN.md). Le notebook 00 est le premier point d’entrée. Les cellules scientifiques seront écrites et vérifiées par étape.
+A call and put with the same strike and expiry must enter the fit together or both stay out. If changing a score call changes the fitted carry, the calibration has already seen its target. Notebook 02 demonstrates quote attrition in DuckDB. Notebook 03 changes an invented score price while verifying that the fit-only forward is unchanged. The proposed market pipeline must still pass the full population test.
 
+Read [the worked protocol](docs/WORKED_PROTOCOL.md), [evidence boundaries](docs/REPLAY_RULES.md), [data acquisition](docs/SOURCES.md), [measurement conventions](docs/MEASUREMENT.md), [coverage links](docs/CONTROLS.md) and [the technical review](docs/AUDIT.md) for the remaining design details.
 
+## Preparation replay
 
-### Ressources et accès
+Use Python 3.12.6 and a compatible local virtual environment. For the preparation cells alone, see the lightweight installation in the reproduction guide. For a full local preflight, install the packages in requirements.txt and supply the authorised files named in config/scope.json.
 
-Python 3.12.6, Apple M1, 8 cœurs, 16 Gio de mémoire, 14,9 Gio disponibles sur disque au contrôle initial. Durées et mémoire de pointe de la recherche à mesurer sur le pilote puis à mettre à jour pour Nuvolos. Consigner le coût des trois méthodes, des simulations imbriquées et de chaque extension. La durée du contrôle structurel ne permet pas de prévoir celle de la recherche.
+    ./python.sh -m spxv2.plan_check
+    ./python.sh tests/test_quotes.py
+    ./python.sh scripts/replay.py 02_quotes
+    ./python.sh scripts/replay.py all
 
-La préparation technique est autorisée. Le passage à la recherche reste suspendu au point G0. Aucune publication ni notification automatique.
+A fresh kernel starts for each stage. Source notebooks stay clean. Local receipts and executed copies go to runs/preparation/. The metadata-only command ./check.sh additionally requires the nine private local files and matching installed packages. It checks file presence, not content. No preparation command accepts a scientific run request.
+
+## Resources and scope
+
+Initial machine: Apple M1, 8 cores, 16 GiB memory, roughly 15 GiB free disk at inventory. Allow minutes for the preparation replay, excluding environment installation. No GPU or vendor access is required for the examples. Full empirical runtime, workspace quotas, storage and software portability require a pilot before sign-off. The base calibration budget can reach 3,138,300 surface evaluations before sensitivity analysis. At the largest proposed inner count, one nested replication contains 122,880,000 conditional paths per position. Publish actual runtime, machine and reproduction exceptions before submission. Neither cap nor skip work silently.
+
+The paper and notebooks are in English. Private paths, raw feeds, credentials, questionnaires, correspondence and preliminary trial outputs are outside the public evidence set. The [course requirements](https://unil-ada.github.io/materials/project/project-requirements.pdf) take precedence over lecture examples. OpenAI Codex assisted with the English design, review, preparation code and tests. See the [tool register](report/PLAN.md).
+
+## Recommended launch decision
+
+Review the [recommended comparisons and capacity checklist](docs/READINESS.md) in 00_protocol. Run ./python.sh scripts/capacity.py on the intended workspace. The author reports oral approval. The documented launch gate and the test gate remain separate.
+
+## Executed checkpoints
+
+Open [00 • Protocol with recorded outputs](executed/00_protocol.ipynb) or the [clean source](notebooks/00_protocol.ipynb). Use ./prepare.sh 00_protocol for a fresh private replay or ./python.sh scripts/share_run.py 00_protocol to rebuild the public copy after configuring the interpreter. The latter creates files locally. It cannot push or send a submission. The code comments explain what each check verifies. Only stage-specific earned statuses count as evidence. Preparation is separate from science.

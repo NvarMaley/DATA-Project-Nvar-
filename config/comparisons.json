@@ -1,0 +1,64 @@
+{
+  "revision": "2026-12-24-planning",
+  "decision": "author_requested_application",
+  "methods": [
+    "heston_scalar",
+    "heston_optimized",
+    "mlp"
+  ],
+  "months": 168,
+  "methods_order": "scalar, optimized, supervised",
+  "index": "SPX",
+  "roles": {
+    "control": "heston_scalar",
+    "operational": "heston_optimized",
+    "candidate": "mlp"
+  },
+  "primary": "H4",
+  "contrast": {
+    "candidate": "mlp",
+    "reference": "heston_optimized"
+  },
+  "loss": "minus_terminal_net_pnl_usd",
+  "position": "one short ATM call",
+  "horizon_days": 30,
+  "multiplier": 100,
+  "trade_days": 1,
+  "fee_bps": 1,
+  "common_premium": true,
+  "alpha": 0.95,
+  "simulated_measure": "Q",
+  "block_days": [
+    5,
+    10,
+    20
+  ],
+  "replicates": 2000,
+  "adjustment": "Holm within each H3 and H4 family",
+  "market_metric": "equal-session MAE",
+  "equivalence_margin": null,
+  "equivalence_claims": false,
+  "test_access": false,
+  "reserved_frozen": false,
+  "scope_reduction": false,
+  "pilot": {
+    "mode": "development_only",
+    "years": [
+      2010,
+      2019
+    ],
+    "fit_size_quantiles": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "include_stress": true,
+    "outer": 256,
+    "inner": 256,
+    "calibration_starts": 3,
+    "streaming": true,
+    "all_eligible_contracts_per_selected_day": true,
+    "deadline_as_launch_gate": false,
+    "elapsed_time_in_costs": true
+  }
+}

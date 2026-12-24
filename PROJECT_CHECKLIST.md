@@ -1,221 +1,370 @@
-# Checklist maître • SPX–Heston 2010–2023
+# SPX–Heston 2010–2023 • Master checklist
 
-**Cadrage à valider • STOP G0 • 24 décembre 2026**
+**Preparation only. Scientific work is pending.** Checkmarks cover documented setup actions only. The 31 preparation notebooks contain no empirical findings. Full study settings in [acceptance.json](config/acceptance.json) are proposals. Record acceptance or an alternative and its reason **before** using any threshold.
 
-Cette liste couvre les 168 mois du projet. Elle n’atteste pas une exécution. Elle accompagne le [brief](docs/MATRICE_BRIEF.md), le [protocole de recherche](docs/PROTOCOLE.md) et les [décisions ouvertes](docs/DECISIONS.md). Une case cochée signifie que la preuve du contrôle existe. « Prévu » ou « déjà tenté en développement exploratoire » ne permet pas de cocher une expérience.
+## Start here
 
-**Règle de clôture.** Les [contrôles détaillés](docs/CONTROLES.md) font partie intégrante des cases ci-dessous. Les références BR désignent la [matrice](docs/MATRICE_BRIEF.md). Les numéros des notebooks indiquent le thème. L’ordre d’exécution suit les verrous ci-dessous.
+[Author update and proposed launch decisions](docs/READINESS.md) · Oral approval reported. Formal evidence, technical decisions and workspace feasibility remain separate checks. Current experiments are pending.
 
-- [ ] **V01** Rapprocher chaque exigence du protocole de sa preuve et documenter les écarts.
-- [ ] **V02** Vérifier les 28 correspondances BR et le retour pédagogique avant validation du périmètre.
-- [ ] **V03** Lever les écarts des scripts provisoires listés dans l’audit avant toute production scientifique.
-- [ ] **V04** Avant G1, exécuter uniquement les parties de développement et validation, y compris les politiques, extensions, PINN et pilotes de risque. Séparer les fichiers de préparation et de test.
-- [ ] **V05** Après G1, réconcilier le registre exhaustif à trois méthodes, les échecs et les coûts. Vérifier séparément reproductibilité et confirmation.
+1. Read [the decisions](docs/DECISIONS.md) and retain the G07 decision and resolve G06 and G08. Record evidence for V02 before opening G0. Notebook 00 can be rehearsed without data.
+2. Follow [the stage order](docs/REPRODUCTION.md). Inspect the [financial protocol](docs/PROTOCOL.md), [cleaning rules](docs/CLEANING.md), [bias register](docs/BIASES.md), [course crosswalk](docs/COURSE.md) and [28 brief entries](docs/BRIEF.md).
+3. The acceptance test below each item is part of its definition. The [evidence register](docs/ACCEPTANCE.md) names the owner. For every task save a machine-readable record plus its primary evidence under runs/<id>/<phase>/<stage>/<task>/. Keep rights and approval records private.
+4. Use the proposed values only after the relevant decision. A failed hypothesis is reportable. A failed integrity control blocks the dependent claim. Never replace an uncontrolled result with a zero.
+5. For 16–21 and ANN01 require both validation and reserved evidence. Before G1 use pilots, validation and authorised metadata only. After G1 evaluate without retuning. English is the submission language throughout.
 
-## 0. Prérequis de cadrage
+## Gates
 
-- [x] **G00** Isoler le dossier de recherche et les données privées.
-- [x] **G01** Relire le brief de discussion et la proposition du 9 novembre. Enregistrer leurs différences dans la matrice, y compris les extensions et la condition d’attribution.
-- [x] **G02** Relire les exigences officielles 2026 et rapprocher les méthodes des supports ADA locaux. Conserver les sources et les pages dans la matrice.
-- [x] **G03** Identifier les archives privées couvrant 2010–2023 et les jeux auxiliaires. Distinguer couverture annoncée et observations réellement utilisables.
-- [x] **G04** Consigner l’exposition antérieure à janvier 2023, aux données synthétiques et aux anciens scénarios ; conserver les résultats antérieurs à part.
-- [x] **G05** Mettre en pause les calculs anticipés. Le journal préliminaire signale une préparation 2010–2022, des labels synthétiques, deux calibrations partielles et un entraînement interrompu. Ces éléments ne sont pas homologués.
-- [ ] **G06** Retrouver la preuve de l’accord pédagogique et vérifier l’interprétation du passage de SPY à SPX, du PINN et des extensions.
-- [ ] **G07** Valider avec l’auteur le périmètre, les méthodes, le statut du test déjà consulté, les moyens disponibles et la répartition manuscrit/annexes.
-- [ ] **G08** Confirmer la faisabilité avant la date limite, la place disque et les exigences Nuvolos ; consigner l’éventuel arbitrage de l’auteur. Une difficulté n’autorise aucun retrait automatique.
-
-- [x] **G09** Isoler les essais préliminaires, préparer la configuration, les contrats par notebook et la structure du rapport. Preuve dans [DEPART](docs/DEPART.md).
-- [x] **G10** Tester le démarrage des cellules de préparation en noyaux indépendants, contrôler les versions et la présence des fichiers locaux. Le contrôle des contenus relève de D01–D15.
-
-**POINT G0 BLOQUANT.** Le cadrage ne lance aucun calcul. Attendre une instruction explicite de démarrage après revue des décisions. Les expériences restent ouvertes.
-
-## 1. Principes communs à toutes les étapes futures
-
-- [ ] **P01** Chaque notebook correspond à une étape, avec but, données et méthodes, hypothèses, unités, sorties persistées, contrôles, limites et conclusion. Chaque bloc de code utile doit être expliqué.
-- [ ] **P02** Déclarer les prérequis de chaque notebook depuis le disque, exécuter intégralement dans un nouveau noyau et vérifier les copies exécutées contre leurs sources. Prévoir un accès local direct aux copies avec sorties visibles.
-- [ ] **P03** Importer le code partagé depuis des modules Python. Documenter chaque réutilisation de code, les sources de cours, le code extérieur et l’assistance générative, y compris les fonctions portées en C.
-- [ ] **P04** Manifeste par étape : dates et version du code, tables d’entrée, SHA-256, versions Python, compilateur et bibliothèques, graines, paramètres, nombre de lignes, coût total et motifs d’échecs.
-- [ ] **P05** Prévoir une reprise sur empreintes uniquement, un journal par lancement, une commande intégrale et une commande par étape. Aucun plafond de calcul ou changement de population non déclaré.
-- [ ] **P06** Marquer les données brutes, secrets, environnements, caches et résultats privés comme exclus de la publication. Vérifier les licences applicables aux données et au code. Publier le protocole de reconstruction.
-
-## 2. Carte des notebooks et contrôles à produire
-
-Les numéros sont des identifiants prévisionnels. Ils ne désignent pas des notebooks déjà terminés. Un sous-numéro donne un notebook séparé et reproductible.
-
-### 00 — Protocole, sources, environnement
-
-- [ ] **A01** Définir les hypothèses testables, les comparaisons principales et secondaires, les seuils, tous les stress tests et l’ordre de lecture des résultats. Documenter les limites liées aux données déjà consultées.
-- [ ] **A02** Inventorier Python, GPU/CPU, RAM, espace libre, dépendances compilées, versions, paramètres des threads, temps et profils. Vérifier que le calcul complet reste réalisable sur le périmètre autorisé.
-- [ ] **A03** Produire le catalogue de provenance et les instructions d’acquisition conformes aux droits. Vérifier les deux archives OptionsDX, le calendrier, le VIX, le SKEW, les taux, la référence indépendante de règlement, SPY et les distributions.
-
-### 01 — Inventaire, couverture et période
-
-- [ ] **D01** Vérifier les 22 archives internes et les 168 fichiers mensuels, noms, tailles, empreintes, années et présence de toutes les chaînes. Réconcilier chaque ligne brute et chaque côté.
-- [ ] **D02** Comparer le calendrier Cboe avec les enregistrements par date. Vérifier les 3 522 séances attendues, 3 487 observées, 35 manquantes et 12 hors séance. Enregistrer toute divergence avec l’inventaire initial.
-- [ ] **D03** Reconstituer le bilan par mois, année et période, y compris les séances sans aucun contrat utilisable. Vérifier les 249 dates OptionsDX en 2023 et isoler le 3 janvier manquant.
-- [ ] **D04** Préserver les données de test de prix et les labels réservés jusqu’au verrou de sélection. Le catalogue d’archives et le contrôle des dates ne constituent pas une sélection empirique du modèle.
-
-### 02 — Nettoyage et conventions financières
-
-- [ ] **D05** Extraire calls et puts, standardiser date, échéance, spot, strike, côté, bid, ask, volume, identifiant et unités. Gérer les valeurs invalides, dates hors séance, doubles cotations, spreads croisés et bids nuls. Vérifier que entrées = retenues + rejets.
-- [ ] **D06** Calculer midpoint, spread relatif, jours à échéance, maturité et moneyness ; contrôles manuels de cas acceptés et rejetés. Ne jamais imputer une cotation absente.
-- [ ] **D07** Appliquer les fenêtres de liquidité, maturité et strike validées ; mesurer couverture et effets des exclusions sans plafond de nombre de contrats par strate.
-- [ ] **D08** Ajuster la courbe GSW en taux décimaux continus selon T ; rapprocher les maturités publiées, tracer la date antérieure utilisée et ses limites de disponibilité. Aligner VIX et SKEW par date strictement antérieure.
-
-### 03 — Séparation, forward et absence de fuite
-
-- [ ] **D09** Séparer toutes les paires call/put de façon déterministe avant estimation du carry. Contrôler qu’aucune paire ni aucun doublon économique ne traverse fit et score.
-- [ ] **D10** Estimer le forward par parité sur les paires fit compatibles et synchronisées ; contrôler l’intervalle bid–ask, la dispersion et les expirations sans estimation. Tracer l’effet du rendement implicite et des exceptions.
-- [ ] **D11** Enregistrer les trois périodes complètes et les dates déjà consultées. Prouver que les règles, transformations et normalisations n’utilisent pas le nouveau score réservé.
-- [ ] **D12** Produire les univers de fit, de score compatible, de score intégral et de données non valorisables. Contrôler les dénominateurs communs et la couverture des deux côtés par date, échéance et moneyness.
-
-### 04 — Contrôles des contrats SPX et SPXW
-
-- [ ] **D13** Contrôler les 127 séances annoncées de juillet à décembre 2022 et les racines SPX et SPXW. Séparer règlement AM et PM, conventions de clôture et heure d’expiration.
-- [ ] **D14** Apparier les deux fournisseurs et quantifier correspondances, conflits, écarts de prix, entrées non appariées, côtés ambigus et dates divergentes. Ne jamais ajouter deux fois la même option.
-- [ ] **D15** Construire l’analyse de sensibilité des contrats ambigus : échéances, temps restant, carry, IV et impact sur la calibration. Justifier la limite d’extrapolation aux autres années.
-
-### 05 — Black–Scholes et volatilité implicite
-
-- [ ] **B01** Valider prix et delta des calls et puts, bornes, parité, maturité nulle, taux négatifs, variance constante, cas limites et tests analytiques.
-- [ ] **B02** Inverser toutes les cotations admissibles après validation de la convention d’échéance. Vérifier le repricing et conserver les statuts des échecs d’inversion.
-- [ ] **B03** Générer les sourires, surfaces de volatilité implicite et écarts par maturité/régime. Distinguer l’IV propriétaire du calcul reconstruit.
-
-### 06 — Heston classique et optimisé
-
-- [ ] **B04** Écrire la dynamique risque-neutre, les cinq paramètres, la condition de Feller, la fonction caractéristique, la convention de drift, le changement de numéraire et le contrôle Black–Scholes.
-- [ ] **B05** Valider l’intégration scalaire indépendante par contrat avec quadrature adaptative et sa dérivée. Garder les avertissements, le test de queue et la mesure séparée du coût compilé et du coût Python.
-- [ ] **B06** Vérifier l’optimisation vectorisée et par échéance. Qualifier la précision en prix et delta sur le domaine complet, avec contrôle de queue aux unités du contrat, coûts de préparation et repli tracés.
-- [ ] **B07** Vérifier la convergence de quadrature, la parité, les bornes, les cas critiques, le delta par dérivée et par plusieurs bumps. Retenir les 352 cas numériques comme régressions et ajouter des contrôles indépendants.
-- [ ] **B08** Documenter la précision et les écarts entre solveurs sur la population synthétique et de couverture complète. Conserver les queues, le détail des replis et les échecs explicites.
-
-### 07 — PDE de Heston par différences finies
-
-- [ ] **B09** Établir la PDE en deux dimensions, le temps restant, la condition terminale, les frontières en spot et variance et le terme croisé. Déclarer le schéma, le maillage et la méthode de résolution.
-- [ ] **B10** Implémenter un solveur PDE distinct de l’intégrale de Fourier. Extraire prix et delta de la grille. Contrôler les cas analytiques et les frontières.
-- [ ] **B11** Raffiner indépendamment les deux dimensions, le pas temporel et le domaine tronqué ; publier erreur, ordre empirique, coût et stabilité pour les cas réguliers et extrêmes. Comparer avec les deux Heston et le MLP sur des coordonnées communes.
-
-### 08 — Monte-Carlo indépendant à réduction de variance
-
-- [ ] **B12** Déclarer le schéma de discrétisation Heston sous Q, variance non négative, chocs corrélés, graines et règles de couplage. Contrôler moments analytiques, corrélation et martingale actualisée.
-- [ ] **B13** Calculer prix et delta par MC indépendant avec et sans antithétiques et variable de contrôle à espérance connue. Estimer les coefficients sur pilote séparé ; utiliser la bonne unité statistique.
-- [ ] **B14** Mesurer l’effet du pas et du nombre de scénarios, les intervalles de prix et de delta, le facteur de réduction de variance et le temps. Confronter aux deux solveurs Heston, à la PDE et au MLP.
-
-### 09 — Calibration développement et validation
-
-- [ ] **C01** Exposer les cinq paramètres et leurs bornes, les trois vecteurs initiaux, la pondération des spreads, la normalisation et le budget réel. Les contrats, poids et critères d’arrêt sont communs.
-- [ ] **C02** Calibrer séparément toutes les séances de 2010 à 2022 avec les deux moteurs Heston. N05 complète exactement le même registre avec le MLP avant G1.
-- [ ] **C03** Archiver tous les départs et les évaluations réellement effectuées. Distinguer convergence, budget épuisé, non-identification, paramètres aux bornes, erreurs numériques et échantillon insuffisant.
-- [ ] **C04** Ajouter les sensibilités de pondération, initialisation, filtrage, maturité, OTM, bornes de ξ et règlement. Comparer à paramètres identiques puis après calibration indépendante, sans choisir sur le score.
-- [ ] **C05** Vérifier les observations de score à travers toute la période et les dates de transfert temporel. Restituer erreurs par côté, échéance, moneyness, régime et séance.
-
-### 10 — Génération synthétique
-
-- [ ] **S01** Définir les domaines de paramètres, les bornes économiques, les graines et la distribution des surfaces sur le développement. Vérifier la couverture de la validation et signaler les extrapolations.
-- [ ] **S02** Fixer les groupes d’apprentissage, de validation, de test et de stress ; tenir les deux côtés d’une paire ensemble et empêcher les entrées identiques entre groupes. Garder les anciens groupes à part du nouveau test indépendant.
-- [ ] **S03** Générer au moins le dispositif complet, 4 000 surfaces ordinaires × 32 côtés et 2 048 côtés extrêmes. Vérifier les véritables prix et deltas de chaque côté, les bornes et la parité. Les états simulés pour la couverture ont des graines distinctes.
-- [ ] **S04** Archiver les contrôles d’intégrité et les manifestes. Réserver les prédictions de test et de stress. Auditer toutes les dates de marché hors domaine.
-
-### 11 — Apprentissage du MLP et gradients
-
-- [ ] **N01** Établir les entrées et les cibles, la normalisation fit sur train uniquement, la baseline linéaire et le comparateur analytique.
-- [ ] **N02** Réentraîner le MLP direct et le MLP résiduel, grille complète largeur/profondeur/taux, activation alternative, répétitions de graines et courbes 25/50/100 % de groupes. Prévoir au moins les 19 essais prévus ; aucun choix rétrospectif de graine.
-- [ ] **N03** Montrer rétropropagation, loss, optimisation Adam, taille des lots, patience, époque retenue, courbes train/validation, nombre de paramètres, temps et traces de reprise. Restaurer les poids et vérifier les prédictions en processus neuf.
-- [ ] **N04** Différencier le prix en incluant prétraitement, moneyness et ancre ; confronter l’autodifférentiation aux bumps. Contrôler call/put, bornes de prix et delta, monotonicité, convexité et violations brutes.
-- [ ] **N05** Réaliser les calibrations neuronales développement/validation sur les mêmes contrats et contraintes. Justifier la sélection sur validation ; conserver les candidats perdants et le diagnostic des extrêmes.
-
-### 12–13 — Processus gaussien et apprentissage actif
-
-- [ ] **GPR01** Modéliser prix et delta par GP ; spécifier les variables, la moyenne, le noyau, le bruit, le traitement des dérivées et la stabilisation des matrices. Documenter le coût exact et le choix éventuel d’approximation à soumettre à validation.
-- [ ] **GPR02** Rapprocher l’exemple Heston du cours puis évaluer sur groupes indépendants à paramètres variables. Mesurer MAE, RMSE, incertitude, couverture des intervalles et temps, sur les mêmes observations.
-- [ ] **GPR03** Appliquer le GP à la fonction de perte de calibration. Fixer points initiaux, budget, acquisition et règles d’arrêt. Comparer à une recherche aléatoire et à l’optimiseur classique à même nombre d’appels coûteux.
-- [ ] **GPR04** Vérifier la mesure de l’incertitude GP sur points réservés, le meilleur objectif selon le budget et l’écart de score réellement obtenu. Archiver tous les appels, même ceux infructueux.
-
-### 14–15 — Gel, test synthétique et test de marché complet
-
-- [ ] **T01 — G1** Vérifier les empreintes des fichiers, dates, groupes et modèles, le journal des accès antérieurs, les graines, les coûts et les seuils. Sceller une version exacte du code et de la configuration avant le nouveau test confirmatoire. Interdire tout choix de modèle sur le test.
-- [ ] **T02** Évaluer les deux Heston et le MLP sur les mêmes entrées test/stress. Ajouter la référence GP, la baseline régressive, la référence analytique et les validations indépendantes prévues. Prix et deltas, RMSE, MAE, quantiles, maxima, violations, intervalles par groupe et erreurs dans les queues.
-- [ ] **T03** Refaire les benchmarks isolés, mêlant contrats hétérogènes et surfaces réutilisables, prix seuls puis prix et delta, mises en place et entraînement séparés. Mesurer également le temps de calibration réel de chacun des trois sur toutes les séances.
-- [ ] **T04** Rejouer les 12 mois de 2023, registre complet des séances Cboe, 249 séances réellement observées à vérifier. Afficher la séance absente, les couvertures et les échecs. Ne pas confondre contrats du jour tenus à l’écart et performance sur dates ultérieures.
-- [ ] **T05** Publier les deux lectures du marché définies dans le protocole : fit/score du jour puis transfert des paramètres de la séance précédente. Contrôler les données disponibles à chaque date et les séances manquantes.
-- [ ] **T06** Comparer 2023 complet, janvier déjà vu et février–décembre. Établir MAE par séance et par contrat, RMSE, écarts de spread, part dans la fourchette, incertitude appariée sans franchir de trou calendaire. Synthèse des séances non identifiées et sous-populations de score intégrales.
-
-### 16 — Couverture et P&L
-
-- [ ] **H01** Déclarer les portefeuilles, le multiplicateur, la fréquence, la mesure, les conditions de taux/portage, le prix initial et les coûts. Définir précisément l’exposition et les limites des données non exécutables.
-- [ ] **H02** Générer des chemins indépendants de l’entraînement sur les graines annoncées. Conserver la population de 30 000 chemins au minimum, la variance brute, les états hors domaine et le cas de variance négative. Tester convergence et cohérence du processus.
-- [ ] **H03** Calculer les trois sources de delta sur les mêmes décisions, sans réutiliser les deltas d’une méthode sous un autre nom. Tenir un livre de cash autofinancé, y compris dividendes, frais initiaux, intermédiaires et liquidation finale.
-- [ ] **H04** Comparer stratégies quotidiennes et tous les cinq jours, avec et sans frais, P&L brut/net, dispersion, turnover, quantiles et queues. Comparer le call ATM et le portefeuille annoncé, même prime pour isoler le delta puis sensibilité à la prime.
-
-### 17 — Monte-Carlo imbriqué, risque de portefeuille et apprentissage actif
-
-- [ ] **R01** Fixer avant test les positions, l’horizon de risque strictement avant expiration, la convention de scénario externe et le protocole conditionnel interne. Distinguer simulation de P&L à échéance et MC imbriqué.
-- [ ] **R02** Fournir un calcul de référence à deux niveaux : scénarios externes puis chemins internes conditionnels par état. Mesurer convergence interne et externe, biais de queue, bruit de valorisation et réduction de variance. Vérifier par revalorisation numérique directe.
-- [ ] **R03** Mesurer VaR et Expected Shortfall à 95 %, 97,5 % et 99 %, montants en USD, nombre exact d’observations dans la queue, règles des ex æquo, incertitude entre graines et P&L apparié.
-- [ ] **R04** Évaluer la sélection active des scénarios GP contre tirage aléatoire et référence intégrale. Conserver les probabilités d’inclusion ou une correction de biais indépendante ; réserver une évaluation complètement revalorisée. Présenter appels réels et coût de l’incertitude.
-
-### 18a–18b — Deep hedging
-
-- [ ] **H05** Définir les observations séquentielles du LSTM, les positions précédentes, le traitement de la mémoire, l’objectif net de coûts et la séparation des chemins train/validation/test. Interdire toute variable future.
-- [ ] **H06** Entraîner et évaluer la politique LSTM à plusieurs graines, avec courbes et comparaison hors apprentissage aux trois deltas, à une couverture statique et à l’absence de couverture.
-- [ ] **H07** Définir l’environnement de RL, la dynamique des actions, les limites de position, la fonction de récompense nette et la méthode de gradient de politique. Vérifier le bilan comptable épisode par épisode sur les cas de contrôle.
-- [ ] **H08** Entraîner l’agent RL et comparer exactement les mêmes trajectoires, contrats, échéances, fréquences et coûts que les autres politiques. Mesurer sensibilité aux coûts inattendus, stabilité et incertitude des différences d’ES.
-
-### 19–20 — Trois extensions de robustesse incluses
-
-- [ ] **E01** SPY 2008–12 décembre 2025. Vérifier style américain, échéances, quotes, prix, splits, dividendes et calendrier. Distinguer contrats standard et ajustés ; dates d’extension séparées du test SPX.
-- [ ] **E02** Construire une référence américaine avec dividendes, tester convergence, valeur de continuation et exercice théorique. Justifier les étiquettes et signaler qu’il ne s’agit pas de décisions de clients observées.
-- [ ] **E03** Comparer arbres boostés et GP de classification, probabilités calibrées, coûts des deux types d’erreur, déséquilibre des classes et impact sur le prix.
-- [ ] **E04** Panier de dix actifs. Fixer les dix dimensions, la loi jointe, les corrélations, les pondérations et les graines. Estimer les sensibilités et les sous-espaces actifs sur train, avec incertitude sur le spectre.
-- [ ] **E05** Comparer le panier complet, les directions actives et une projection témoin sur des scénarios hors apprentissage, mêmes budgets. Mesurer stabilité, coût et sensibilité de la conclusion aux poids.
-- [ ] **E06** Ajuster un GMM à des variables de volatilité disponibles avant la date d’observation. Choisir la complexité sur développement/validation, geler les étiquettes et vérifier la stabilité entre graines.
-- [ ] **E07** Comparer erreurs de prix, couverture et risque entre régimes calmes et tendus, en indiquant effectifs et incertitudes. Interdire la reclassification rétrospective opportuniste.
-
-### 21 — Attribution de Shapley
-
-- [ ] **Y01** Définir les quatre modules, la référence, les substitutions, la fonction de perte et les flux communs. Vérifier qu’un seul changement de module ne force pas le remplacement d’un autre.
-- [ ] **Y02** Établir les 16 configurations pour quatre interrupteurs binaires sur les mêmes scénarios. Déclarer explicitement l’implémentation numérique retenue comme référence et répéter avec l’autre en sensibilité.
-- [ ] **Y03** Calculer les quatre contributions exactes sur les 24 permutations ; réconcilier la somme avec l’écart global, conserver signes, interactions, intervalles et stabilité du classement.
-- [ ] **Y04** Si l’indépendance échoue, bloquer l’attribution et présenter la cause à l’auteur. Ne pas supprimer le module, ne pas produire 16 lignes fictives.
-
-### ANN01 — PINN en annexe
-
-- [ ] **A11** Écrire le résidu de l’équation de Heston en temps restant, le terminal, les frontières et la distribution des points de collocation. Vérifier les dérivées sur un cas contrôlé.
-- [ ] **A12** Entraîner le PINN avec toutes les composantes de perte conservées. Choisir les pondérations sur validation exclusivement et contrôler la stabilité par graine.
-- [ ] **A13** Comparer prix, deltas, erreur de PDE, violations, temps, capacité et coût au MLP supervisé sur le même test. Présenter en annexe, y compris en cas de résultat défavorable.
-
-### 22–23 — Audit des biais et production des résultats
-
-- [ ] **Q01** Vérifier les fuites date/contrat, le contrôle des paires, l’absence d’information de test dans le carry et le scaler, la concordance des groupes et des chemins, les dates hors calendrier et les doublons.
-- [ ] **Q02** Auditer la sensibilité des résultats aux dates déjà vues, aux valeurs extrêmes, aux réglages numériques, au règlement, au coût de transaction, au choix des poids et au traitement des non-convergences.
-- [ ] **Q03** Vérifier l’équité des mesures : population identique, même budget effectif, dénominateurs complets, coûts de paramétrage et de prédiction séparés, chronométrage isolé et ordre alterné.
-- [ ] **Q04** Réconcilier tous les prix et deltas numériques aux seuils fixés, et leur transmission aux résultats de couverture. Vérifier le respect des contraintes économiques de chaque réseau, sans effacer ses erreurs.
-- [ ] **Q05** Quantifier l’incertitude appariée, les effets de dépendance, les tests multiples, les cas où la significativité disparaît et la différence entre simulation, fit de marché et prévision.
-- [ ] **Q06 — G2** Réconcilier les sorties de chaque méthode et chaque effectif. Chaque chiffre destiné au texte et chaque illustration doit être traçable à sa population et à son code. Vérifier les unités et la concordance des résultats négatifs.
-- [ ] **Q07** Créer par code toutes les figures et tables, CSV pleine précision, versions LaTeX et PDF/PNG. Contrôler chaque source, axe, légende, format et largeur. Relier les numéros de figures aux expériences et au rapport.
-
-### 24–26 — Livraison officielle et contrôle final
-
-- [ ] **F01** Conserver la preuve d’approbation et du périmètre réel, et documenter les décisions postérieures sans modifier rétroactivement la proposition. Travail individuel. Exigences ADA §§1–3.
-- [ ] **F02** Rapport anglais au format SIAM, environ dix pages et huit au minimum hors références. Contrôler la lisibilité du document compilé et les annexes. §§4.2–4.6.
-- [ ] **F03** Respecter l’ordre obligatoire : Abstract ; Introduction ; The research question and the relevant literature ; The methodology applied ; The data set: its source, and how it was cleaned ; The implementation ; Results ; Conclusion ; Appendix: declaration of tools used. Garder le PINN dans l’annexe scientifique additionnelle et la déclaration des outils identifiable.
-- [ ] **F04** Citer les articles, les données, les supports du cours réutilisés, le code externe et ses licences. Déclarer chaque IA, y compris ChatGPT et Codex, et son usage réel. Vérifier que l’auteur peut expliquer les équations, le code et les limites. §§5–6.
-- [ ] **F05** Notebooks par étape, modules partagés, fichier de dépendances, exécution indépendante en noyau neuf et dans l’ordre intégral. Conserver les copies exécutées privées accessibles. Chaque figure et tableau scientifique doit provenir du dépôt. §§4.7–4.12.
-- [ ] **F06** README avec acquisition et droits d’usage, chemins, versions, matériel, temps complet et redémarrage. Code et procédure d’obtention des données privées, empreintes et licence ; confirmer le droit de publier chaque fichier. §§4.15, 4.21–4.26.
-- [ ] **F07** Vérifier la reproduction depuis un clone public vide en environnement neuf, avec les seules sources nécessaires. Tester dans l’environnement Nuvolos disponible. En cas de limite réelle du workspace, documenter calcul, environnement et sorties selon §4.25 ; aucun raccourci non signalé.
-- [ ] **F08** Vérifier l’identité GitHub avec nom universitaire complet, l’accès public déconnecté, le poids et les secrets du dépôt. Aucun jeu propriétaire, archive privée, cache, environnement ni checkpoint de travail dans Git. §§4.12–4.16.
-- [ ] **F09** Préparer et enregistrer une présentation d’environ 15 minutes, interprétation des résultats, limites et contribution personnelle. Tester l’accès au fichier ou au lien sans connexion, y compris le son et la lisibilité. §4.2.
-- [ ] **F10 — G3** Vérifier le PDF, les sources, les données ou leurs instructions et le lien vidéo sur le **commit exact** du dépôt public. Archiver le SHA intégral de 40 caractères. Ne pas réécrire l’historique avant la note.
-- [ ] **F11** Préparer un seul courriel de notification à Anna Smirnova, objet « ADA 2026 submission — Maley Nvar », URL du dépôt et SHA complet. Vérifier identité et destinataire, laisser à l’auteur la décision de consentement éventuel à la publication. Aucun envoi automatique. §§4.17–4.20, 8–9.
-- [ ] **F12** Envoyer après autorisation de l’auteur avant le **dimanche 27 décembre 2026 à 23 h 59, heure de Zurich** ; vérifier la preuve d’envoi et maintenir le dépôt accessible jusqu’à la fin de la notation.
-
-## Clôture de la revue de périmètre
-
-| Point de contrôle | Passage autorisé si | État actuel |
+| Gate | Required evidence | State |
 |---|---|---|
-| G0 — cadrage | Auteur d’accord, consignes et périmètre pédagogique rapprochés, coût et faisabilité discutés, aucune coupe cachée | **Bloqué en attente de validation** |
-| G1 — ouverture du test | Sources, modèles, budget, graines, populations, pertes, priorités et limitations d’accès antérieur verrouillés et horodatés | Ouvert |
-| G2 — rédaction des résultats | Toutes les méthodes convenues documentées, preuves et incertitudes réconciliées ; tout écart explicitement décidé | Ouvert |
-| G3 — remise | Rendu conforme, papier et vidéo vérifiés, droits et identité contrôlés, version publique reproductible et SHA exact | Ouvert |
+| G0 | Email sign-off, agreed scope and resources, named assumptions and prior exposure | Closed |
+| G1 | T01, authorisation, signed code, models, parameters, statistical design and input hashes | Closed |
+| G2 | Q06, reconciled evaluation ledgers, numerical accuracy, uncertainty and limitations | Closed |
+| G3 | F10, independently reproduced release, accessible paper, code and recording | Closed |
 
-Norme de preuve : une case future ne passe à « validée » qu’avec une référence à un fichier existant, un contrôle reproductible et le statut d’exécution correspondant. Les premières sorties partielles de la V2 ne remplissent aucune case scientifique.
+## Preparation and scope
+
+- [x] **G00** Separate the working tree and restricted data.
+  - Verify the repository root, ignore rules, local permissions and active Python import path. Keep licensed inputs and preliminary outputs out of Git.
+- [x] **G01** Reconcile the discussion brief and proposal.
+  - Record changes in underlying, methods, horizon, extensions and the condition for attribution. Identify the source of each decision.
+- [x] **G02** Read the official rules and course materials.
+  - Record the term, binding clauses and relevant slide pages. Distinguish course examples from requirements and proposed research choices.
+- [x] **G03** Inventory the source archives.
+  - Identify both SPX archives and all supporting packs. Record what exists, what is covered and what still needs content or licence verification.
+- [x] **G04** Disclose prior access.
+  - Log January 2023, archive-level inspections, previous synthetic targets and simulated scenarios. Separate known results and reserved evaluation units.
+- [x] **G05** Keep preliminary work isolated.
+  - Confirm no scientific job is running. Identify interrupted fits, preliminary labels and checkpoints and prohibit silent reuse.
+- [ ] **G06** Obtain evidence of academic sign-off.
+  - Keep the approval email private. Verify the SPY to SPX change, all extensions and the PINN appendix against the accepted scope. Record the decision date and any clarification.
+- [x] **G07** Record the adopted research decisions.
+  - Record the approved full population, information history, financial endpoint, controls, cost accounting and scientific appendix. Keep numerical settings provisional until G1.
+- [ ] **G08** Verify workspace resources and recovery.
+  - Validate peak RAM and disk including scratch, observed throughput, complete workload and one verified restart. Do not drop methods, months or controls to meet a time target.
+- [x] **G09** Prepare the repository structure.
+  - Verify stage map, configuration, shared package, report outline and notebook files. Keep partial experiments outside the active module path.
+- [x] **G10** Verify the preparation environment.
+  - Check dependency versions, nine local file sizes and isolated notebook startup. Presence alone cannot certify the contents or scientific results.
+
+## Evidence and access controls
+
+- [ ] **V01** Trace every decision to evidence.
+  - Rebuild the evidence index from manifests. Resolve every missing cell, population, unit, input hash and unexplained deviation before accepting a result.
+- [ ] **V02** Reconcile the brief with the approved scope.
+  - Check all 28 links against the source text and the teaching assistant's written response. Record disagreements privately and date the resolution.
+- [ ] **V03** Reject stale or foreign inputs.
+  - Inject a changed date, expired cache and interrupted write. Reject both invalid inputs and reproduce a clean run after resumption without duplicate rows.
+- [ ] **V04** Separate development from evaluation.
+  - Require training, hyperparameter selection, risk pilots, all policies, extensions and appendix training to precede G1. Log every reserved access and check it against the freeze time.
+- [ ] **V05** Reconcile three complete evaluation populations.
+  - Report one status per method and session, every failure and the cost of each attempt. Distinguish an independent rebuild from a confirmatory test.
+
+## Rules for every stage
+
+- [ ] **P01** Write one independently readable stage per notebook.
+  - Explain each calculation before its code. Include the question, assumptions, units, examples, validation outputs, interpretation, limitations and links to downstream claims.
+- [ ] **P02** Execute in an empty kernel.
+  - Read only declared upstream artifacts. Compare source and executed cells after removing outputs and execution counters. Require zero unexpected exceptions and no hidden state.
+- [ ] **P03** Share reusable logic and credit its authors.
+  - Identify the origin, licence, URL and adaptations for Python, compiled kernels, course examples and AI contributions at the point of use. Test imports from a clean checkout.
+- [ ] **P04** Produce a run manifest.
+  - Record UTC times, SHA, input and output SHA-256, data counts, commands, Python, compiler, package versions, seeds, parameters, cost and failure reasons. Reject any modified artifact.
+- [ ] **P05** Rehearse deterministic recovery.
+  - Run the whole pipeline and each stage separately. Interrupt a partition, resume only on matching hashes and compare canonical keys and values. Record every cap.
+- [ ] **P06** Audit the public file list.
+  - Scan the submitted tree and release archive for secrets, local paths, licensed quotes, caches, environments, editor settings and unrelated files. Investigate every match.
+
+## [00_protocol](notebooks/00_protocol.ipynb) — Project scope and source inventory
+
+- [ ] **A01** Specify falsifiable questions and estimands.
+  - Record H1–H5 with population, currency, comparator, hypothesis family, expected direction, decision rule and interpretation of null effects. Freeze before inspecting reserved comparisons.
+- [ ] **A02** Benchmark resource requirements.
+  - Profile installation, peak RAM, scratch space, per-session workload, CPU time and wall time by engine. Record architecture, accelerators, threads and limits for a fresh reproduction.
+- [ ] **A03** Document source acquisition and usage rights.
+  - Record one row per vendor, URL, account requirement, acquisition timestamp, revision, licence, schema, time zone and reconstruction command. Verify access from a clean environment.
+
+## [01_calendar](notebooks/01_calendar.ipynb) — Monthly coverage and session ledger
+
+- [ ] **D01** Build the immutable SPX catalogue.
+  - Reconcile 22 internal archives and 168 distinct months by source path, size and hash. Flag missing or duplicate partitions. Lock licensed extracts outside Git.
+- [ ] **D02** Reconcile the independent session calendar.
+  - Compute both date differences. Investigate 35 expected gaps and 12 off-calendar dates, including 3 January 2023. Retain missing-session records with reasons.
+- [ ] **D03** Balance the input ledger.
+  - Reconcile 15,556,477 strike-pair records and up to 31,112,954 option sides by month, year and split. Include empty months. Treat catalogue totals as expectations to investigate.
+- [ ] **D04** Protect reserved observations.
+  - Before G1 use an approved calendar-only inventory for 2023. Deny access to held-out quotes, labels and statistics. Log attempted access and any unexpected exposure.
+
+## [02_quotes](notebooks/02_quotes.ipynb) — Quote exclusions and rate curves
+
+- [ ] **D05** Normalise the two option sides.
+  - Preserve file, member, line and side. Check schema changes, local timestamps, expiry, strike, spot, volume, identifiers, crossed quotes and malformed numbers. Quarantine unresolved conflicts.
+- [ ] **D06** Validate quotation arithmetic.
+  - Check midpoint, spread divided by midpoint, K/S, calendar days and ACT/365 on liquid, locked, crossed and boundary examples. Retain the original fields and invalid denominators.
+- [ ] **D07** Measure the effects of filtering.
+  - Reconcile raw = retained + exclusive first exclusions. Keep overlapping flags. Apply the proposed eligibility rules and vary one filter at a time. Rebuild the monthly Parquet in a clean kernel.
+- [ ] **D08** Construct the as-of discount curve.
+  - Record release and observation dates, decimal conversion and interpolation. Verify a one-year GSW rate within 6e−7 in decimal units and test discount factors at knots and boundaries. Flag retrospective vintages.
+
+## [04_settlement](notebooks/04_settlement.ipynb) — Settlement matching and ambiguity
+
+- [ ] **D13** Audit the settlement-labelled overlap.
+  - Verify 127 expected sessions in July–December 2022. Inspect SPX/SPXW roots, AM/PM labels, expiry and timestamp conventions. Test weekend, holiday and special expiration cases.
+- [ ] **D14** Reconcile the two providers.
+  - Count unique matches, collisions, unmatched records on both sides and disagreements. Reconcile each original population. Report the confusion matrix and join cardinality.
+- [ ] **D15** Quantify settlement uncertainty.
+  - Compare unambiguous, excluded and alternative AM/PM assignments on fixed keys. Report coverage and rank changes. Limit any inference about label quality to the overlapping period.
+
+## [03_forward](notebooks/03_forward.ipynb) — Fit and score keys, implied forwards
+
+- [ ] **D09** Split economic pairs before computing carry.
+  - Hash the settlement-aware contract key with the configured seed. Target 70% fit. Require identical call/put roles, zero fit/score overlap and invariance to row order.
+- [ ] **D10** Estimate forwards from fit pairs only.
+  - Use three to five synchronised near-ATM pairs within 3% of spot. Compute F = K + exp(rT)(C−P). Perturb every score quote and recover the same carry, fit weights and selection.
+- [ ] **D11** Enforce chronological boundaries.
+  - Verify 2010–2019, 2020–2022 and 2023 boundaries. Reject overlapping forward labels and leaked normalisation. Distinguish repeated contract identities from independent observations.
+- [ ] **D12** Register every fit and scoring population.
+  - By day, expiry and side show fit, compatible score, all score and unavailable counts. Verify compatible is a subset of all score. Never let score availability determine fit eligibility.
+
+## [05_iv](notebooks/05_iv.ipynb) — Implied volatility and inversion failures
+
+- [ ] **B01** Verify Black–Scholes prices and deltas.
+  - Test expiry, zero volatility, negative rates, both wings and parity. Check price parity to 1e−9 × max(1,S) outside singular cases. Declare the delta convention at the kink.
+- [ ] **B02** Invert market midpoints.
+  - Assign a status to every side, including unavailable carry, values outside bounds and unbracketed roots. Reprice every success within 1e−7 index points and reconcile counts by date.
+- [ ] **B03** Diagnose implied volatility smiles.
+  - Plot reconstructed IV versus strike and expiry, mark sample sizes and missing bins and distinguish vendor fields. Check three maturities against source quotes.
+
+## [06_heston](notebooks/06_heston.ipynb) — Scalar and optimized price and delta fixtures
+
+- [ ] **B04** Derive the risk-neutral Heston equations.
+  - Declare v0, κ, θ, ξ, ρ, units, drift, Feller diagnostic and transform convention. Verify the zero-frequency value, discounted first moment and deterministic-variance limit.
+- [ ] **B05** Build the classical scalar Heston reference.
+  - Use independent per-contract adaptive integration. Compare Python and compiled callbacks on 352 fixtures. Keep warnings, tail diagnostics and compilation cost separate.
+- [ ] **B06** Validate the optimised Heston engine.
+  - Reuse kernels only on compatible expiries. Reprice permuted and heterogeneous contracts, both sides, and log all scalar fallbacks. Require no key drift.
+- [ ] **B07** Test quadrature and spot derivatives.
+  - Run 352 fixtures and 243 corners, parity and independent spot bumps. Cross 64/128/256/512 nodes with cutoffs 100/200/400/800. Flag errors above 1e−4 point or 1e−6 delta.
+- [ ] **B08** Trace numerical errors through the portfolio.
+  - Compare both numerical engines across synthetic and hedge states, not only successful cases. Reprice breaches with stricter settings and report effects on P&L and ES.
+
+## [07_pde](notebooks/07_pde.ipynb) — Finite difference convergence
+
+- [ ] **B09** Derive the two-dimensional Heston PDE.
+  - Write the log-spot and variance operator in remaining time. Include the mixed derivative, terminal payoff and variance-zero limit. Verify by substitution at constant variance.
+- [ ] **B10** Implement an independent finite-difference solver.
+  - Propose Hundsdorfer–Verwer ADI. Check boundaries, degeneracy and the log-to-spot delta conversion. Inspect terminal kinks and domain truncation.
+- [ ] **B11** Establish grid convergence.
+  - Start at 80×40×40 points, double each axis separately and jointly twice, then extend the domain by 50% at fixed spacing. Report observed orders, oscillations and price/delta errors.
+
+## [08_mc](notebooks/08_mc.ipynb) — Monte Carlo confidence intervals
+
+- [ ] **B12** Validate the independent Monte Carlo scheme.
+  - Declare Q, time step and correlated innovations. Compare sample moments and discounted spot to theory with standard errors. Count negative raw variances.
+- [ ] **B13** Measure variance reduction.
+  - Compare plain, antithetic, control-variate and combined estimates on paired shocks. Estimate coefficients on a disjoint pilot. Treat each antithetic pair as one independent unit.
+- [ ] **B14** Separate sampling error from discretisation bias.
+  - Cross 32/64/128/256 steps and 4,096/16,384/65,536 paths. Compare price, delta, 95% intervals, variance times runtime and bias against both Heston solvers and the PDE.
+
+## [09_calibration](notebooks/09_calibration.ipynb) — Session fits and identification
+
+- [ ] **C01** Define an identical calibration objective.
+  - Verify the parameter box and three starts in acceptance.json. Hand-check weighted RMSE using spreads 0.1, 0.5 and 2 index points. Use common bounds, normalisation and stops.
+- [ ] **C02** Fit both numerical engines on every eligible pretest date.
+  - Demonstrate one development session then reconcile all 3,272 calendar sessions through 2022. Keep two statuses per date until N05 adds the third.
+- [ ] **C03** Account for all solver calls.
+  - Record every start, exit, loss, elapsed time and Jacobian probe. Stop at 100 real surface calls per start. Separate exhausted budgets, weak identification, insufficient input, bounds and numerical failures.
+- [ ] **C04** Test calibration sensitivity.
+  - Vary weights, OTM eligibility, 20% spread cap, deterministic half-fit, maturity, settlement and wider ξ bounds separately. Preserve the full score and report paired coverage losses.
+- [ ] **C05** Evaluate the validation sessions.
+  - Reconcile 756 calendar and 752 expected observed dates. Report MAE, RMSE, spread coverage, fitted and transferred parameters by side, maturity, moneyness and regime.
+
+## [10_synthetic](notebooks/10_synthetic.ipynb) — Independent parameter groups
+
+- [ ] **S01** Specify the synthetic design.
+  - Record all parameter ranges, rates, carry, T, K/S and sampling density. Report market extrapolation by coordinate and year without adapting to the test.
+- [ ] **S02** Split by entire parameter surface.
+  - Require zero overlapping parameter groups and zero split call/put pairs. Reserve independent random streams for training, validation, test, stress and financial simulations.
+- [ ] **S03** Build and verify the full synthetic population.
+  - Reconcile 89,600/19,200/19,200/2,048 sides, totalling 130,048 sides or 65,024 pairs. Check bounds, parity, prices and analytical spot deltas without clipping.
+- [ ] **S04** Regenerate the surface partitions.
+  - Rebuild sorted inputs from seeds and compare hashes. Seal stress and test predictions until G1. Keep all extrapolation and invalid-label flags.
+
+## [11_mlp](notebooks/11_mlp.ipynb) — Validation selection and delta checks
+
+- [ ] **N01** Construct features and benchmarks.
+  - Document ten inputs, price/S target and training-only moments. Test zero variance and scale invariance. Compare linear regression and the Black–Scholes anchor alone.
+- [ ] **N02** Train direct and residual MLPs.
+  - Register 8 Softplus configurations + 1 SiLU + 2 seed repeats + 2 learning fractions, then 2 residual rates + 2 repeats + 2 fractions. Select by validation MAE without picking a favourable seed.
+- [ ] **N03** Explain and verify optimisation.
+  - Show forward pass, gradient and Adam update. Use batches of 512, maximum 100 epochs and patience 12. Restore best validation MSE. Reload and compare 256 fixed predictions.
+- [ ] **N04** Differentiate the complete price function.
+  - Compute delta with strike fixed through scaling, log(K/S), anchor and residual. Compare to four independent central differences. Report errors at preprocessing boundaries.
+- [ ] **N05** Complete the third calibration ledger.
+  - Join on session, contract and role. Require identical fit keys, weights and scores across all three methods. Separate fixed-parameter approximation from independent refits.
+
+## [12_gp](notebooks/12_gp.ipynb) — Predictive intervals for prices and Greeks
+
+- [ ] **GPR01** Fit probabilistic price and delta models.
+  - Compare constant and analytic means, ARD Matérn 5/2 and RBF kernels on 256, 512 and 1,024 groups. Log noise, derivative handling, jitter, failed Cholesky and memory.
+- [ ] **GPR02** Replicate and extend the lecture GP example.
+  - Use the lecture grids separately from variable-parameter tests. Report MAE, RMSE, log score, interval width, empirical 50/90/95% coverage and time by region on disjoint groups.
+
+## [13_search](notebooks/13_search.ipynb) — Calibration under equal evaluation budgets
+
+- [ ] **GPR03** Run active search over calibration loss.
+  - Compare expected improvement, random search and the classical optimiser. Charge all evaluations and failures. Use matched total budgets of 25/50/100 calls on the same fit.
+- [ ] **GPR04** Check whether GP uncertainty helps.
+  - Publish objective trajectories, independent score gaps, interval coverage and setup overhead. Never feed score labels to the acquisition function.
+
+## [16_hedging](notebooks/16_hedging.ipynb) — Matched cash ledgers
+
+- [ ] **H01** Define the self-financing ledger.
+  - Hand-calculate opening, rebalancing, dividends, interest, fees, payoff and liquidation. Show premium-only and delta-only perturbations separately. Require zero fees at rate zero.
+- [ ] **H02** Simulate independent matched paths.
+  - Test 30, 60 and 120 steps with aggregated shocks. Reconcile three seeds of 10,000 paths. Count raw negative variances and extrapolations per seed and time.
+- [ ] **H03** Calculate three genuine hedge decisions.
+  - Reconcile 900,000 pre-expiry decisions and 870,003 distinct input keys per engine if only the initial state is shared within seed. Verify no rebalance at expiry and no copied deltas.
+- [ ] **H04** Reconcile hedging losses and tail risk.
+  - 30,000 × 3 × 2 × 2 = 360,000 base records. Balance each path to 1e−6 USD. For ES at 95% and 99% verify tail weights 1,500 and 300. Match paths before sorting losses.
+
+## [17_nested](notebooks/17_nested.ipynb) — Nested tail losses and selection costs
+
+- [ ] **R01** Specify the risk horizon and loss definition.
+  - Propose a 30-day ATM short call and a separate ladder, h = 10 days, identical external states and contract positions. Verify h precedes every maturity and record currency and measure.
+- [ ] **R02** Run genuinely nested conditional repricing.
+  - Use 30,000 outer states, 256/1,024/4,096 inner paths coupled by prefixes and two independent inner replications. Compare direct numerical revaluation and all three engines. Report rank reversals and variance reduction.
+- [ ] **R03** Measure VaR and Expected Shortfall.
+  - At 95/97.5/99% verify 1,500/750/300 tail weights for 30,000 losses. Check fractional tails, ties, constants and changes between inner replications. Report paired USD differences.
+- [ ] **R04** Assess active scenario selection.
+  - Compare GP and uniform selection at 5/10/25/50% of the candidate pool. Use a disjoint fully repriced evaluation pool. Report signed ES bias, tail recall, acquisition overhead and inclusion probabilities.
+
+## [18a_lstm](notebooks/18a_lstm.ipynb) — Sequential hedge positions
+
+- [ ] **H05** Define a causal LSTM hedge.
+  - Perturb future paths and require unchanged positions through t. Reset memory per path, mask padding after expiry and separate initial inventory from the first action.
+- [ ] **H06** Train and evaluate sequential policies.
+  - Propose 32 and 64 units, three seeds each. Select by validation ES at 95% after costs. Match turnover, losses and paired intervals to the three deltas at equal fees.
+
+## [18b_policy](notebooks/18b_policy.ipynb) — Policy gradient returns
+
+- [ ] **H07** Specify the reinforcement-learning environment.
+  - Use a policy-gradient candidate with action-independent baseline. Verify bounded trades, log-probability gradient and terminal reward on two deterministic episodes including liquidation.
+- [ ] **H08** Compare frozen policies fairly.
+  - Match transitions, training budgets and holdout paths across three proposed seeds. Report saturation, instability, turnover and fees against the LSTM and all three delta strategies.
+
+## [19_spy](notebooks/19_spy.ipynb) — American exercise probabilities
+
+- [ ] **E01** Prepare a separate SPY universe.
+  - Use 2008–2019 training, 2020–2022 validation, 2023 embargo and 2024–12 December 2025 evaluation. Check contract adjustments, raw underlying levels, split factors and dividend announcement and ex-dates by year.
+- [ ] **E02** Construct American exercise targets.
+  - Double the numerical grid and test the no-dividend call and European lower bound. Flag decisions within the refinement error of indifference. Call these theoretical exercise labels.
+- [ ] **E03** Compare boosted trees and GP classification.
+  - Choose the decision threshold on validation. Report precision–recall, Brier loss, reliability, confusion counts and USD cost by option side versus never exercising.
+
+## [20a_basket](notebooks/20a_basket.ipynb) — Ten asset sensitivity spectrum
+
+- [ ] **E04** Estimate active directions in ten dimensions.
+  - Check that ten weights sum to one and the covariance is positive semidefinite. Compute the mean outer product of gradients on training draws only. Bootstrap eigenvalues.
+- [ ] **E05** Test dimension reduction on the basket.
+  - Choose ranks 1–10 on validation. Compare the selected projection with full dimension and ten random projections at equal budgets. Report principal angles, MAE, tails and runtime.
+
+## [20b_regimes](notebooks/20b_regimes.ipynb) — Lagged regime probabilities
+
+- [ ] **E06** Estimate volatility regimes without hindsight.
+  - Fit scaling and Gaussian mixtures on development only. Propose K = 1 to 5 and ten initialisations per K. Select by BIC. Order by fitted volatility and check probabilities sum to one within 1e−10.
+- [ ] **E07** Report conditional errors without forcing a regime story.
+  - Reconcile soft masses to total observations. Give effective sample sizes, all engine errors, coverage, portfolio losses and block intervals. Flag regimes with fewer than 30 distinct days.
+
+## [21_shapley](notebooks/21_shapley.ipynb) — Paired coalitions and attribution residual
+
+- [ ] **Y01** Test whether four stages can be switched independently.
+  - Specify pure interfaces for initial price, calibration, hedge and residual repricing. Toggle each on a toy case. Check the direct change and allow downstream effects to propagate.
+- [ ] **Y02** Build the complete coalition table.
+  - Require 16 unique masks × 2 numerical references = 32 rows per replication. Match states and contracts. Verify both endpoints against independent full pipelines.
+- [ ] **Y03** Calculate exact Shapley contributions.
+  - Compare subset weights with all 24 orderings. Require an absolute efficiency residual ≤ 1e−8 × max(1, absolute total gap) USD per replication. Report interactions and paired intervals.
+- [ ] **Y04** Block invalid attribution.
+  - Inject one coupled switch and verify rejection. Preserve system-level discrepancies and explain any failed identification without inventing missing coalitions.
+
+## [ANN01_pinn](notebooks/ANN01_pinn.ipynb) — Scientific appendix • Heston PDE residual, prices and deltas
+
+- [ ] **A11** Derive the PINN equations in the scientific appendix.
+  - Test remaining-time signs, mixed derivative and zero-variance limit with an analytic solution. Separate collocation, payoff, boundary and validation populations.
+- [ ] **A12** Train the PINN before the freeze.
+  - Propose three seeds and normalised residual weights 0.1/1/10 with a zero-residual ablation. Save all component losses, gradient norms and best validation checkpoints.
+- [ ] **A13** Report the reserved PINN comparison in the appendix.
+  - Compare the PINN, supervised MLP, PDE and both Heston solvers on common states. Give price, delta, residual, boundary, parity, memory and time by seed, including negative findings.
+
+## [14_freeze](notebooks/14_freeze.ipynb) — Frozen inputs and access record
+
+- [ ] **T01 — G1** Freeze choices before reserved evaluation.
+  - Hash code, data inventories, models, seeds, uncertainty rules, pilot decisions and access logs. Reject a modified weight file. Require a dated release authorisation before opening any reserved split.
+
+## [14_synthetic](notebooks/14_synthetic.ipynb) — Reserved synthetic accuracy and timing
+
+- [ ] **T02** Assess synthetic accuracy and stress.
+  - Evaluate each engine on 19,200 held-out sides and 2,048 stress sides. Report MAE, RMSE, median, p95, p99, maximum and violations. Test price MAE < 1 point at spot 2,500 and delta MAE < 0.01 jointly.
+- [ ] **T03** Benchmark the three implementations fairly.
+  - Record 4 sizes × 2 input geometries × 2 tasks × 3 engines × 20 rotations = 960 timed blocks per environment after warmup. Include price alone, price plus delta, all-session calibration and full amortised cost.
+
+## [15_market](notebooks/15_market.ipynb) — Full market comparison and exposure split
+
+- [ ] **T04** Evaluate the full 2023 calendar.
+  - Reconcile 250 dates × 3 methods = 750 statuses. Distinguish the three missing-session statuses from solver failures. Account for every attempted start on each observed date.
+- [ ] **T05** Separate fitting from temporal transfer.
+  - Publish same-day fit with disjoint score strikes, previous-session parameters with current inputs and a strictly lagged forecast separately. Time-stamp contemporaneous inputs and identify missing lagged contracts.
+- [ ] **T06** Compare matched market errors and dependence.
+  - Report all 2023, known January and February–December separately. Reconstruct totals from counts and losses. Show day- and quote-weighted MAE, RMSE, bid–ask coverage, paired intervals and all three contrasts.
+
+## [22_audit](notebooks/22_audit.ipynb) — Bias and numerical reconciliation
+
+- [ ] **Q01** Test the information boundary.
+  - Inject a future date, split pair, shared synthetic group, future label, score-dependent forward, validation scaler, reused path and modified checkpoint. Require rejection of each.
+- [ ] **Q02** Audit selection and specification sensitivity.
+  - Repeat excluding January, by year, with uncensored extremes and prespecified cutoffs, alternate settlement and tighter numerical settings. Identify any reversal in sign or scope.
+- [ ] **Q03** Reconcile timing and compute parity.
+  - Rotate method order on the same hardware and operation counts. Include failed starts, cold preparation, training time, throughput and break-even volume separately.
+- [ ] **Q04** Trace reference errors to financial outputs.
+  - Reconcile the full price and delta population, matched calibration reruns and hedge cash flows against tighter tolerances. Keep status, economic violations and breaches by engine.
+- [ ] **Q05** Quantify dependence and multiplicity.
+  - Use 2,000 paired replicates, blocks of 5 then 10/20 consecutive sessions. Never cross a gap. Resample groups or paths for simulation. Give 95% intervals and raw and Holm-adjusted p-values by family.
+- [ ] **Q06 — G2** Reconcile all claims before drafting results.
+  - Trace every number to code, units, denominator, sample keys, filters and input hashes. Require all reserved evaluations, failure counts, conflicting signs and uncertainty before G2.
+
+## [23_exhibits](notebooks/23_exhibits.ipynb) — Reproducible exhibits
+
+- [ ] **Q07** Generate every exhibit from code.
+  - Rebuild each table from unrounded values. Check labels, axes, scale, legibility and final PDF placement. Register code, CSV, vector PDF and preview for every exhibit.
+
+## [24_paper](notebooks/24_paper.ipynb) — SIAM manuscript and tool disclosure
+
+- [ ] **F01** Check scope, individual work and permission.
+  - Check the private approval record, dated scope changes, attribution and the student's ability to explain every component. Keep approval correspondence private.
+- [ ] **F02** Compile and inspect the English SIAM article.
+  - Use the official class. Target ten pages with at least eight excluding references. Check body and appendix pagination, legibility and unresolved references after compilation.
+- [ ] **F03** Check the nine required headings in order.
+  - Compare the rendered PDF with report/PLAN.md. Connect hypotheses, literature, methods, cleaning, implementation, findings and limitations. Follow the tool declaration with the PINN appendix.
+- [ ] **F04** Audit citations, licences and tool use.
+  - Verify every source and link, course attribution at use, external permissions and AI tool name and role in the appendix. Exclude unattributable material.
+
+## [25_reproduction](notebooks/25_reproduction.ipynb) — Clean checkout verification
+
+- [ ] **F05** Verify stage-by-stage reproduction.
+  - Run all 31 stages from documented parents in clean kernels. Require matching source cells, execution counts, dependency pins and no unexplained exceptions.
+- [ ] **F06** Write actionable reproduction instructions.
+  - From a new account locate data rights, exact download and setup steps, hardware, runtime, memory, recovery commands and exceptions for results requiring external resources.
+- [ ] **F07** Reproduce from a clean public clone.
+  - Compare input, group and deterministic output hashes. Use frozen numerical tolerances for floating outputs. Independently reconstruct a market partition, synthetic groups, hedge ledger and exhibits.
+- [ ] **F08** Verify public access and identity.
+  - Check the registered full profile name, unauthenticated access, every README link, tracked file size and absence of private inputs and caches.
+
+## [26_delivery](notebooks/26_delivery.ipynb) — Presentation and submission checks
+
+- [ ] **F09** Record the English presentation.
+  - Introduce the student, demonstrate the question, evidence, limitations and individual contribution in about 15 minutes. Check sound, duration, slide readability and anonymous playback throughout.
+- [ ] **F10 — G3** Inspect the exact release commit.
+  - Open the paper, video, acquisition instructions and code from a second clone at the full 40-character SHA. Confirm access and the clean reproduction record before G3.
+- [ ] **F11** Prepare one submission notification.
+  - Verify the teaching assistant, registered name, subject ADA 2026 submission — Lastname Firstname, repository URL and full commit SHA. Keep the draft private and publication consent separate.
+- [ ] **F12** Confirm the authorised submission and preserve access.
+  - Only the author authorises sending. Verify delivery by Sunday 27 December 2026 at 23:59 Zurich time. Keep the repository public and submitted SHA reachable without rewriting history until grading is final.

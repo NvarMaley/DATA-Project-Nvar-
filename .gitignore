@@ -28,3 +28,16 @@ Icon?
 *.synctex.gz
 *.log
 *.pem
+
+/evidence-local/
+/raw/
+*.sqlite
+*.db
+*.duckdb
+*.duckdb.wal
+*.key
+*.token
+*.pkl
+*.h5
+*.keras
+*.tar.gz

@@ -18,6 +18,8 @@ def inventory():
 
 def check():
     import nbformat
+    from spxv2.plan_check import verify
+    verify()
     for line in (ROOT / "requirements.txt").read_text().splitlines():
         if line.strip():
             package, expected = line.split("==")

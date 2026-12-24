@@ -32,6 +32,17 @@
     ],
     "output": "Quote exclusions and rate curves"
   },
+  "04_settlement": {
+    "tasks": [
+      "D13",
+      "D14",
+      "D15"
+    ],
+    "requires": [
+      "02_quotes"
+    ],
+    "output": "Settlement matching and ambiguity"
+  },
   "03_forward": {
     "tasks": [
       "D09",
@@ -40,20 +51,10 @@
       "D12"
     ],
     "requires": [
-      "02_quotes"
+      "02_quotes",
+      "04_settlement"
     ],
     "output": "Fit and score keys, implied forwards"
-  },
-  "04_settlement": {
-    "tasks": [
-      "D13",
-      "D14",
-      "D15"
-    ],
-    "requires": [
-      "03_forward"
-    ],
-    "output": "Settlement matching and ambiguity"
   },
   "05_iv": {
     "tasks": [
@@ -62,7 +63,7 @@
       "B03"
     ],
     "requires": [
-      "04_settlement"
+      "03_forward"
     ],
     "output": "Implied volatility and inversion failures"
   },
@@ -169,7 +170,8 @@
       "H04"
     ],
     "requires": [
-      "11_mlp"
+      "11_mlp",
+      "08_mc"
     ],
     "output": "Matched cash ledgers"
   },
@@ -235,7 +237,8 @@
     "requires": [
       "09_calibration",
       "16_hedging",
-      "17_nested"
+      "17_nested",
+      "02_quotes"
     ],
     "output": "Lagged regime probabilities"
   },
@@ -248,7 +251,8 @@
     ],
     "requires": [
       "13_search",
-      "17_nested"
+      "17_nested",
+      "11_mlp"
     ],
     "output": "Paired coalitions and attribution residual"
   },
