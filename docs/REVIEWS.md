@@ -43,3 +43,7 @@ A further separate Codex reviewer checked the follow-up implementation. The revi
 ## 04 • Synthetic settlement reconciliation
 
 Two separate Codex reviewers examined the matching function. The first raised one-sided duplicates and same-day AM observations. The second identified selection in the agreement denominator and missing key cardinalities. The revised demonstration retains both group sizes, quarantines expiry-day rows, reports both source populations and tests missing labels, reversed input, duplicate identifiers, side changes and timestamp shifts. The calendar count uses dates only. Root mapping, actual settlement cutoffs and the empirical comparison remain pending.
+
+## 01 • Date exceptions
+
+Two independent Codex reviewers checked the date register. One confirmed the five-session run and requested mandatory coverage validation. The other identified substitutions within a month that preserve aggregate totals. Section 01.2a checks the original missing-date fingerprint and retains the date-specific register locally. Closure context does not resolve provider discrepancies. No quote members were opened.

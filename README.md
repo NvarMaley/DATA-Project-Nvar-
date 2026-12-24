@@ -55,7 +55,7 @@ Under executed/, the real date reconciliation is in 01_calendar. The remaining p
 
 ### Replay status
 
-The English preparation checkpoint now covers 31 executed notebooks and 145 code cells, including quote-ledger and curve checks. Run ./python.sh scripts/verify_evidence.py for offline integrity checks. The inventory totals are based on provider date metadata and a separate local calendar. The execution record does not assert any pricing accuracy or hedging performance. See [the calibration ledger protocol](executed/09_calibration.ipynb) and [the cleaning demonstration](executed/02_quotes.ipynb) for further checks.
+The English preparation checkpoint now covers 31 executed notebooks and 146 code cells, including quote-ledger and curve checks. Run ./python.sh scripts/verify_evidence.py for offline integrity checks. The inventory totals are based on provider date metadata and a separate local calendar. The execution record does not assert any pricing accuracy or hedging performance. See [the calibration ledger protocol](executed/09_calibration.ipynb) and [the cleaning demonstration](executed/02_quotes.ipynb) for further checks.
 
 
 ### Quote-screening checkpoint

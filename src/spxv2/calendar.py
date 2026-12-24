@@ -216,3 +216,44 @@ def contract(report):
         if report.get(field)!=value:
             raise ValueError('Unexpected evidence revision: '+field)
     return True
+
+
+def exception_register(ledger):
+    """Classify date metadata only. Keep cause and calendar context separate."""
+    closures = {
+        '2012-10-29': 'Sandy', '2012-10-30': 'Sandy',
+        '2018-12-05': 'national mourning',
+        '2022-01-17': 'MLK Day', '2022-02-21': 'Washington birthday',
+        '2022-04-15': 'Good Friday', '2022-05-30': 'Memorial Day',
+        '2022-06-20': 'Juneteenth observed', '2022-07-04': 'Independence Day',
+        '2022-09-05': 'Labor Day', '2022-11-24': 'Thanksgiving',
+        '2022-12-26': 'Christmas observed',
+    }
+    result = []
+    run = 0
+    previous = None
+    seen = set()
+    for row in ledger:
+        day = row['day']
+        if previous is not None and day <= previous:
+            raise ValueError('Expected strictly increasing date IDs')
+        previous = day
+        status = row['status']
+        if status == 'missing':
+            run += 1
+            context = 'scheduled'
+            action = 'retain gap'
+        elif status == 'off_calendar':
+            context = closures.get(day, 'unclassified')
+            action = 'quarantine'
+            seen.add(day)
+        elif status == 'observed':
+            run = 0
+            continue
+        else:
+            raise ValueError('Unknown calendar status')
+        result.append(dict(day=day, status=status, context=context, action=action,
+                           cause='unresolved', consecutive_missing=run if status == 'missing' else 0))
+    if seen != set(closures):
+        raise ValueError('Review changes to closure dates')
+    return result
