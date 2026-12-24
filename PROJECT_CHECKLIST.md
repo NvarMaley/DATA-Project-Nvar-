@@ -9,7 +9,9 @@
 | [00](executed/00_protocol.ipynb) | Calendar roles and matched economic choices | Pending access and capacity decisions | [Scope and release controls](docs/REVIEWS.md) |
 | [01](executed/01_calendar.ipynb) | Date reconciliation and full-year ledger on provider indexes | Pending raw reconciliation and investigations | [Two independent reviewers](docs/REVIEWS.md) |
 | [02](executed/02_quotes.ipynb) | 19 constructed pairs, five screens, full typed round trip and carry examples | Real-data evidence D05–D08 pending | [Two implementation and two follow-up reviews](docs/REVIEWS.md) |
+| [04](executed/04_settlement.ipynb) | 127 calendar sessions and 17 synthetic rows | Provider checks D13–D15 pending | [Two Codex reviewers](docs/REVIEWS.md) |
 
+- [x] Reconcile the synthetic settlement example, including source denominators, ambiguous keys and timestamp differences.
 - [x] Independent controls for 02 on 38 constructed sides, with 32 regression tests and a documented audit.
 - [x] Date-only reconciliation: 3,522 scheduled = 3,487 matched + 35 gaps. 3,499 inventory dates = 3,487 matched + 12 quarantined dates.
 - [x] Two independent calendar review passes, correction of the release gate and rejection of counterexamples.
