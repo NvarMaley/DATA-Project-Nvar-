@@ -92,3 +92,8 @@ Use ./python.sh scripts/share_run.py all in the authorised environment. With no 
 ### Verify the published notebooks without a licence
 
 From the root use ./python.sh scripts/verify_evidence.py after installing the preparation packages. This compares each public notebook with its clean counterpart and its SHA-256 entry, checks code order and rejects errors or an unmarked substitution of the provider ledger. The manifest verifies the documents. Recomputing private calendar membership requires the sources. The public archive review is independent of the future scientific confirmation ledger.
+
+
+### Restricted IV adapter
+
+Install Clang++ or set CXX to a single executable supporting C++17 and shared libraries. Reproduce 02 and 03 first and preserve all 156 labelled partitions, the session inventory, GSW rate receipts and the authorised January 2019 extracted text. Launch ./python.sh scripts/share_run.py 05_iv. The C++ code is compiled in a temporary private directory. The numerical root routine receives only the original midpoints and the pre-existing market inputs. The forward is conditional on fit quotes. The optional REBUILD_05 switch refreshes all months from the stage inputs. A new compiler requires a deliberate cache rebuild. The private summaries are stored under runs/iv. The README links an aggregate development figure. No licensed raw surface is available in the repository.

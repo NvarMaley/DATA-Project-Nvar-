@@ -55,7 +55,7 @@ Under executed/, the real date reconciliation is in 01_calendar. The remaining p
 
 ### Replay status
 
-The English preparation checkpoint now covers 31 executed notebooks and 169 code cells, including quote-ledger and curve checks. Run ./python.sh scripts/verify_evidence.py for offline integrity checks. The inventory totals are based on provider date metadata and a separate local calendar. The execution record does not assert any pricing accuracy or hedging performance. See [the calibration ledger protocol](executed/09_calibration.ipynb) and [the cleaning demonstration](executed/02_quotes.ipynb) for further checks.
+The English preparation checkpoint now covers 31 executed notebooks and 177 code cells, including quote-ledger and curve checks. Run ./python.sh scripts/verify_evidence.py for offline integrity checks. The inventory totals are based on provider date metadata and a separate local calendar. The execution record does not assert any pricing accuracy or hedging performance. See [the calibration ledger protocol](executed/09_calibration.ipynb) and [the cleaning demonstration](executed/02_quotes.ipynb) for further checks.
 
 
 ### Quote-screening checkpoint
@@ -73,3 +73,12 @@ Start with the licensed source packs, the private development environment and th
 ### Stage 03 restricted replay
 
 Run 01, 02 and 04 before 03. Keep the licensed sources in the private workspace. Run ./python.sh scripts/share_run.py 03_forward for a checked replay. To regenerate the pair roles and forward partitions set REBUILD_03 to True inside 03. Rebuild only after checking the lineage. For 05 retain the entire score reader, including every incompatible price and missing-forward failure. Session statistics refer to labelled development and validation inputs. Parameters, prediction errors and hedge losses are still pending.
+
+
+### Stage 05 • Numerical Black–Scholes and SPX inversion
+
+[Executed analysis](executed/05_iv.ipynb) · [Development smile figure](docs/figures/05_iv.png) · [Source notebook](notebooks/05_iv.ipynb)
+
+The restricted adapter uses OptionsDX inputs, a prior-observation historical discount curve and fit-only put–call parity. From 16,503,010 screened sides it reconstructs 15,484,559 implied volatilities with an independent repricing bound of 1e−7 SPX points. The result describes data quality and numerical coverage. Testing the relative performance of the three pricing engines is a later step.
+
+Run 00, 01, 02, 04 and 03 in the licensed workspace. Local execution of 05 requires Python and the pinned scientific stack, Clang++ with a C++17 toolchain and the monthly 02 and 03 receipts. Use ./python.sh scripts/share_run.py 05_iv for a verified replay. The optional REBUILD_05 switch recomputes the entire accessible adapter. The development chart aggregates reconstructed volatilities by expiry and forward moneyness, with separate calls and puts. Bins with fewer than five solved quotes are withheld. Never upload individual observations.

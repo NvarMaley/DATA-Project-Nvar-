@@ -11,6 +11,7 @@
 | [02](executed/02_quotes.ipynb) | 156 real monthly partitions, physical arithmetic checks, attrition and retrospective discount factors | D05–D07 accessible population verified. GSW release timestamps unavailable. Reserved months deferred. | [Two implementation and two follow-up reviews](docs/REVIEWS.md) |
 | [04](executed/04_settlement.ipynb) | 127 reference sessions, 126 shared dates, 1,589,170 unique date keys | D13–D15 labelled H2 2022 audit complete. No synchronised pairs. | [Two Codex reviewers](docs/REVIEWS.md) |
 | [03](executed/03_forward.ipynb) | 13,547,394 pairs, 68,323 supported forwards and 187,480 group ledgers | D09–D12 preparation controls complete on accessible partitions. Model tests pending | [Two Codex reviewers](docs/REVIEWS.md) |
+| [05](executed/05_iv.ipynb) | Numerical European prices, deltas and 15,484,559 verified volatility roots | B01–B03 input audit on accessible dates. No price prediction or Heston comparison. | [Two Codex reviewers](docs/REVIEWS.md) |
 
 - [x] Reconcile the synthetic settlement example, including source denominators, ambiguous keys and timestamp differences.
 - [x] Independent controls for 02 on 38 constructed sides, with 32 regression tests and a documented audit.
@@ -156,12 +157,16 @@
 
 ## [05_iv](notebooks/05_iv.ipynb) — Implied volatility and inversion failures
 
-- [ ] **B01** Verify Black–Scholes prices and deltas.
+- [x] **B01** Verify Black–Scholes prices and deltas.
   - Test expiry, zero volatility, negative rates, both wings and parity. Check price parity to 1e−9 × max(1,S) outside singular cases. Declare the delta convention at the kink.
-- [ ] **B02** Invert market midpoints.
+- [x] **B02** Invert market midpoints.
   - Assign a status to every side, including unavailable carry, values outside bounds and unbracketed roots. Reprice every success within 1e−7 index points and reconcile counts by date.
-- [ ] **B03** Diagnose implied volatility smiles.
+- [x] **B03** Diagnose implied volatility smiles.
   - Plot reconstructed IV versus strike and expiry, mark sample sizes and missing bins and distinguish vendor fields. Check three maturities against source quotes.
+
+- [x] Reconcile all 27,094,788 physical sides independently with 02 and 03. Preserve 1,018,451 failed inversions among the 16,503,010 selected sides. The reserved year stays closed.
+- [x] Check all available original midpoints on three 2019 maturities and generate the [observed smiles](docs/figures/05_iv.png) with missing and suppressed bins.
+- [ ] After G1 run the locked evaluation adapter separately. Keep bounds failures and missing carry in the full-side failure record.
 
 ## [06_heston](notebooks/06_heston.ipynb) — Scalar and optimized price and delta fixtures
 
