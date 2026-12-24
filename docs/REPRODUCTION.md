@@ -18,6 +18,8 @@ From a checkout with Python 3.12.6, run the following commands. The pip check us
     ./python.sh tests/test_examples.py
     ./python.sh tests/test_contracts.py
     ./python.sh tests/test_inventory.py
+    ./python.sh tests/test_reference.py
+    ./python.sh tests/test_ledger.py
     ./python.sh tests/test_comparison.py
     ./python.sh scripts/capacity.py
     ./python.sh scripts/stream_check.py

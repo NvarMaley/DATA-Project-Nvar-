@@ -14,6 +14,8 @@ fi
 ./python.sh tests/test_quotes.py
 ./python.sh tests/test_examples.py
 ./python.sh tests/test_inventory.py
+./python.sh tests/test_reference.py
+./python.sh tests/test_ledger.py
 ./python.sh tests/test_comparison.py
 ./python.sh tests/test_contracts.py
 ./python.sh tests/test_plan.py

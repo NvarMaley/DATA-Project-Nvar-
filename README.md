@@ -55,4 +55,9 @@ Under executed/, the real date reconciliation is in 01_calendar. The remaining p
 
 ### Replay status
 
-The first full English preparation release contains 31 executed notebooks and 136 code cells. Run ./python.sh scripts/verify_evidence.py for offline integrity checks. The inventory totals are based on provider date metadata and a separate local calendar. The execution record does not assert any pricing accuracy or hedging performance. See [the calibration ledger protocol](executed/09_calibration.ipynb) and [the cleaning demonstration](executed/02_quotes.ipynb) for further checks.
+The English preparation checkpoint now covers 31 executed notebooks and 142 code cells, including quote-ledger and curve checks. Run ./python.sh scripts/verify_evidence.py for offline integrity checks. The inventory totals are based on provider date metadata and a separate local calendar. The execution record does not assert any pricing accuracy or hedging performance. See [the calibration ledger protocol](executed/09_calibration.ipynb) and [the cleaning demonstration](executed/02_quotes.ipynb) for further checks.
+
+
+### Quote-screening checkpoint
+
+[02 • Quotes with full worked controls](executed/02_quotes.ipynb) · [clean source](notebooks/02_quotes.ipynb) · [independent reviews](docs/REVIEWS.md). This English run illustrates a tiny constructed side ledger. No vendor attrition or pricing outcome is inferred. Run ./python.sh tests/test_ledger.py and ./python.sh scripts/share_run.py 02_quotes. The next dependency is 04_settlement before 03_forward.

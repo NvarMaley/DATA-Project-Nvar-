@@ -16,3 +16,20 @@ Initial release reviewed: 769fc35f1840c1b8fef1e70186c6bd8b6b46d0f1. Claude could
 | B · data | Published totals hid partition IDs and repeated sessions. | Reconcile the 168 distinct IDs and verify the annual and period totals including repeats. | Duplicate-month and changed-repeat negative cases. |
 
 The actual checkpoint is a date-inventory reconciliation. It does not validate all underlying contracts. Access review, calendar exceptions, eligibility and scientific claims remain separate. An independent open of the underlying members and a full legal reconstruction remain pending.
+
+## 02 • Quote ledger and as-of curve (development fixtures)
+
+Two separate Codex agents were assigned a numerical review and a software review. Two additional independent Codex sessions reviewed the revisions. Each received public material only. OpenAI Codex assisted with the implementation and tests. These are machine checks and not independent research approval.
+
+| Review | Counterexample | Change and regression check |
+|---|---|---|
+| A · information time | The same cutoff in UTC could allow a same-day New York observation. | Use exchange dates, UTC release instants and a 16:00 example. Test winter, summer and a release after the snapshot. |
+| A · precision | Ratios rounded to the endpoint could incorrectly pass. | Use exact decimal cross-products. Test both sides of 0.70 and the equality decision. |
+| A · coverage | The sensitivity report needed explicit execution proof. | The whole demonstration records five rows and checks all 38 keys. Notebook 02 emits the table and the tests. |
+| B · file boundaries | A separately classified partition can lose a conflict on append. | Combine the session universe first. The independent concatenation must fail. |
+| B · economic terms | An unsupported multiplier could reject a valid pair. | Check terms before counting. Quarantine overlapping roots until 04 can verify them. |
+| B · financial controls | A Parquet write test could compare SQL with itself. | Check original Python fields, side keys, values and schema with a second connection. |
+| C · statistical follow-up | Release after the real quote, settlement unknown and incomplete visibility of fixtures. | Reject post-quote releases, label settlement as unresolved, and assert the 19-pair fixture and primary status explicitly. |
+| D · engineering follow-up | A complete pair could disappear, ambiguous clock instants could be misordered and SQL types could drift. | Compare physical keys to the input population, use UTC comparisons for repeated wall clock times and fix column types independently. |
+
+The vendor schema adapter, paid-data processing and empirical curve verification are pending. Tests use invented records exclusively. The review log records findings and interventions without claiming that any method is free of defects.

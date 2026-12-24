@@ -38,3 +38,7 @@ Target approximately ten pages, at least eight excluding references. Record the 
 ## Suggested 15-minute recording
 
 0–1 min: identity and research question. 1–3: market coverage, selection, settlement and prior exposure. 3–6: three methods and controls. 6–10: matched price, time and hedge evidence. 10–12: tail risk, interactions and scientific appendix. 12–14: sensitivity and limitations. 14–15: conclusion, personal contribution and demonstration of one reproducible output. Record after the audited results are available. Verify sharing anonymously and retain the private author review.
+
+### Independent review usage
+
+The author requested paired independent review after each new stage. OpenAI Codex was used in separate read-only sessions to critique timing, calendar integrity, financial conventions, paired data checks and regression tests. See docs/REVIEWS.md. Claude Code was invoked for a calendar review but failed to authenticate. It supplied no evaluation. Revisit this disclosure for every subsequent stage. Never publish private reviewer transcripts or access credentials.
