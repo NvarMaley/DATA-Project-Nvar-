@@ -38,6 +38,14 @@ def validate(stage,entry):
         raise ValueError('Inspect public outputs: '+stage)
     if stage=='01_calendar' and not re.search(r'All\s+3522\s+3487\s+35\s+12\s+0\s+99.01%',transcript):
         raise ValueError('Expected real calendar reconciliation absent')
+    if stage=='01_calendar':
+        expected=json.loads((ROOT/'config/session_reference.json').read_text())
+        for period,row in expected['periods'].items():
+            values=[row[key] for key in ('scheduled','observed','missing','off_calendar','repeats')]
+            if not re.search(r'^'+period+r'\s+'+r'\s+'.join(map(str,values))+r'\s',transcript,re.M):
+                raise ValueError('Unverified period: '+period)
+        if expected['union_hash'] not in transcript:
+            raise ValueError('Missing exact date-set fingerprint')
     return n
 
 

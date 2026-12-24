@@ -1,0 +1,138 @@
+{
+  "annual": {
+    "2010": {
+      "missing": 2,
+      "observed": 250,
+      "off_calendar": 0,
+      "repeats": 0,
+      "scheduled": 252
+    },
+    "2011": {
+      "missing": 7,
+      "observed": 245,
+      "off_calendar": 0,
+      "repeats": 0,
+      "scheduled": 252
+    },
+    "2012": {
+      "missing": 2,
+      "observed": 248,
+      "off_calendar": 2,
+      "repeats": 0,
+      "scheduled": 250
+    },
+    "2013": {
+      "missing": 0,
+      "observed": 252,
+      "off_calendar": 0,
+      "repeats": 0,
+      "scheduled": 252
+    },
+    "2014": {
+      "missing": 3,
+      "observed": 249,
+      "off_calendar": 0,
+      "repeats": 0,
+      "scheduled": 252
+    },
+    "2015": {
+      "missing": 0,
+      "observed": 252,
+      "off_calendar": 0,
+      "repeats": 0,
+      "scheduled": 252
+    },
+    "2016": {
+      "missing": 1,
+      "observed": 251,
+      "off_calendar": 0,
+      "repeats": 0,
+      "scheduled": 252
+    },
+    "2017": {
+      "missing": 1,
+      "observed": 250,
+      "off_calendar": 0,
+      "repeats": 0,
+      "scheduled": 251
+    },
+    "2018": {
+      "missing": 0,
+      "observed": 251,
+      "off_calendar": 1,
+      "repeats": 0,
+      "scheduled": 251
+    },
+    "2019": {
+      "missing": 5,
+      "observed": 247,
+      "off_calendar": 0,
+      "repeats": 0,
+      "scheduled": 252
+    },
+    "2020": {
+      "missing": 3,
+      "observed": 250,
+      "off_calendar": 0,
+      "repeats": 0,
+      "scheduled": 253
+    },
+    "2021": {
+      "missing": 6,
+      "observed": 246,
+      "off_calendar": 0,
+      "repeats": 0,
+      "scheduled": 252
+    },
+    "2022": {
+      "missing": 4,
+      "observed": 247,
+      "off_calendar": 9,
+      "repeats": 0,
+      "scheduled": 251
+    },
+    "2023": {
+      "missing": 1,
+      "observed": 249,
+      "off_calendar": 0,
+      "repeats": 0,
+      "scheduled": 250
+    }
+  },
+  "calendar": {
+    "missing": 35,
+    "observed": 3487,
+    "off_calendar": 12,
+    "repeats": 0,
+    "scheduled": 3522
+  },
+  "calendar_sha256": "85043f346dfb35685fa41a1b41a892921c6bee30f562117256519b572fbd589e",
+  "periods": {
+    "development": {
+      "missing": 21,
+      "observed": 2495,
+      "off_calendar": 3,
+      "repeats": 0,
+      "scheduled": 2516
+    },
+    "test": {
+      "missing": 1,
+      "observed": 249,
+      "off_calendar": 0,
+      "repeats": 0,
+      "scheduled": 250
+    },
+    "validation": {
+      "missing": 13,
+      "observed": 743,
+      "off_calendar": 9,
+      "repeats": 0,
+      "scheduled": 756
+    }
+  },
+  "source_sha256": [
+    "6d5a672ec705354ddfe65d2df07f78f0589c4740127cac276a5d9148cf0cfa02",
+    "4a7c16131e81c0655c64db85554acfcad79e0aebe417bf27a319e477f7a77eb6"
+  ],
+  "union_hash": "84380de4846f24353cb54a5997b3219e0f6abe59b1c07ca2c7f2713e77d884bd"
+}

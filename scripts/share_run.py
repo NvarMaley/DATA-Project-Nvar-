@@ -8,6 +8,7 @@ import argparse
 import nbformat
 from pathlib import Path
 from spxv2.stage import ROOT, digest
+from spxv2.calendar import contract
 from replay import replay, local_kernel
 from spxv2.plan_check import verify
 
@@ -21,6 +22,8 @@ def publish(name):
     record = json.loads((local/'preparation.json').read_text())
     if name == '01_calendar' and record['checks'].get('inventory_mode') != 'provider date index':
         raise RuntimeError('Public calendar refresh requires real provider inventories')
+    if name == '01_calendar':
+        contract(record['checks']['coverage'])
     if record['scientific_result'] is not False or record['stage']!=name:
         raise ValueError('Unexpected evidence origin')
     if [c.source for c in notebook.cells] != [c.source for c in original.cells]:

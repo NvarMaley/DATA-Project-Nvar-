@@ -2,6 +2,17 @@
 
 **Preparation only. Scientific work is pending.** Checkmarks cover documented setup actions only. The 31 preparation notebooks contain no empirical findings. Full study settings in [acceptance.json](config/acceptance.json) are proposals. Record acceptance or an alternative and its reason **before** using any threshold.
 
+## Stage evidence
+
+| Stage | Implemented and executed | Scientific acceptance | Independent review |
+|---|---|---|---|
+| [00](executed/00_protocol.ipynb) | Calendar roles and matched economic choices | Pending access and capacity decisions | [Scope and release controls](docs/REVIEWS.md) |
+| [01](executed/01_calendar.ipynb) | Date reconciliation and full-year ledger on provider indexes | Pending raw reconciliation and investigations | [Two independent reviewers](docs/REVIEWS.md) |
+
+- [x] Date-only reconciliation: 3,522 scheduled = 3,487 matched + 35 gaps. 3,499 inventory dates = 3,487 matched + 12 quarantined dates.
+- [x] Two independent calendar review passes, correction of the release gate and rejection of counterexamples.
+- [ ] Perform the independent licensed chain census and resolve all exceptions before D01–D04 close.
+
 ## Start here
 
 [Author update and proposed launch decisions](docs/READINESS.md) · Oral approval reported. Formal evidence, technical decisions and workspace feasibility remain separate checks. Current experiments are pending.

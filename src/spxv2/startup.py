@@ -6,8 +6,11 @@ from spxv2.stage import ROOT
 
 def protocol():
     """Check that the executable design agrees with the question. No vendor files."""
+    fingerprints = {}
     def read(name):
-        return json.loads((ROOT / 'config' / (name+'.json')).read_text())
+        raw = (ROOT/'config'/(name+'.json')).read_bytes()
+        fingerprints[name] = sha256(raw).hexdigest()
+        return json.loads(raw)
 
     scope, decisions, settings = map(read,['scope','comparisons','acceptance'])
     plan, phases = map(read,['stages','phases'])
@@ -43,5 +46,6 @@ def protocol():
         'initial_inputs':len(scope['sources'])+len(scope['local']),
         'stages':len(plan), 'protected_access':False,
         'bootstrap_replicates':settings['bootstrap']['replicates'],
-        'settings_hash':sha256((ROOT/'config/comparisons.json').read_bytes()).hexdigest()
+        'settings_hash':sha256(json.dumps(fingerprints,sort_keys=True).encode()).hexdigest(),
+        'config_digests':fingerprints
     }
