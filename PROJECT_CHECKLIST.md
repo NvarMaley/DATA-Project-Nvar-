@@ -9,7 +9,7 @@
 | [00](executed/00_protocol.ipynb) | Calendar roles and matched economic choices | Pending access and capacity decisions | [Scope and release controls](docs/REVIEWS.md) |
 | [01](executed/01_calendar.ipynb) | Date reconciliation and full-year ledger on provider indexes | Pending raw reconciliation and investigations | [Two independent reviewers](docs/REVIEWS.md) |
 | [02](executed/02_quotes.ipynb) | 156 real monthly partitions, physical arithmetic checks, attrition and retrospective discount factors | D05–D07 accessible population verified. GSW release timestamps unavailable. Reserved months deferred. | [Two implementation and two follow-up reviews](docs/REVIEWS.md) |
-| [04](executed/04_settlement.ipynb) | 127 calendar sessions and 17 synthetic rows | Provider checks D13–D15 pending | [Two Codex reviewers](docs/REVIEWS.md) |
+| [04](executed/04_settlement.ipynb) | 127 reference sessions, 126 shared dates, 1,589,170 unique date keys | D13–D15 labelled H2 2022 audit complete. No synchronised pairs. | [Two Codex reviewers](docs/REVIEWS.md) |
 
 - [x] Reconcile the synthetic settlement example, including source denominators, ambiguous keys and timestamp differences.
 - [x] Independent controls for 02 on 38 constructed sides, with 32 regression tests and a documented audit.
@@ -17,6 +17,8 @@
 - [x] Register 35 gaps and quarantine 12 extra dates in 01.2a. Provider explanations remain pending.
 - [x] Date-only reconciliation: 3,522 scheduled = 3,487 matched + 35 gaps. 3,499 inventory dates = 3,487 matched + 12 quarantined dates.
 - [x] Two independent calendar review passes, correction of the release gate and rejection of counterexamples.
+- [x] 04 H2 2022 • Retain both populations with the original denominators and private session, series and physical-key masks. Keep settlement uncertainty explicit on 300,598 screened sides.
+- [ ] Carry the diagnostic masks to 03. Recheck parity eligibility at pair level. Compare actual fit and hedge rankings only after their respective stages.
 - [x] D04 restricted quote adapter • Reject 2023 month names, changed manifests, symlinks and out-of-month dates at staging. Keep feature and scoring readers restricted separately.
 - [x] D08 retrospective reconstruction • Preserve unknown release times, verify one-year knots and publish short-end sensitivity. Point-in-time publication remains unverified.
 - [x] D04 calendar reader only • Reject reserved and mixed routing, record attempts and use date metadata only for the sealed year. Verify future pricing readers separately.
@@ -129,11 +131,11 @@
 
 ## [04_settlement](notebooks/04_settlement.ipynb) — Settlement matching and ambiguity
 
-- [ ] **D13** Audit the settlement-labelled overlap.
+- [x] **D13** Audit the settlement-labelled overlap.
   - Verify 127 expected sessions in July–December 2022. Inspect SPX/SPXW roots, AM/PM labels, expiry and timestamp conventions. Test weekend, holiday and special expiration cases.
-- [ ] **D14** Reconcile the two providers.
+- [x] **D14** Reconcile the two providers.
   - Count unique matches, collisions, unmatched records on both sides and disagreements. Reconcile each original population. Report the confusion matrix and join cardinality.
-- [ ] **D15** Quantify settlement uncertainty.
+- [x] **D15** Quantify settlement uncertainty.
   - Compare unambiguous, excluded and alternative AM/PM assignments on fixed keys. Report coverage and rank changes. Limit any inference about label quality to the overlapping period.
 
 ## [03_forward](notebooks/03_forward.ipynb) — Fit and score keys, implied forwards
