@@ -10,6 +10,7 @@
 | [01](executed/01_calendar.ipynb) | Date reconciliation and full-year ledger on provider indexes | Pending raw reconciliation and investigations | [Two independent reviewers](docs/REVIEWS.md) |
 | [02](executed/02_quotes.ipynb) | 156 real monthly partitions, physical arithmetic checks, attrition and retrospective discount factors | D05–D07 accessible population verified. GSW release timestamps unavailable. Reserved months deferred. | [Two implementation and two follow-up reviews](docs/REVIEWS.md) |
 | [04](executed/04_settlement.ipynb) | 127 reference sessions, 126 shared dates, 1,589,170 unique date keys | D13–D15 labelled H2 2022 audit complete. No synchronised pairs. | [Two Codex reviewers](docs/REVIEWS.md) |
+| [03](executed/03_forward.ipynb) | 13,547,394 pairs, 68,323 supported forwards and 187,480 group ledgers | D09–D12 preparation controls complete on accessible partitions. Model tests pending | [Two Codex reviewers](docs/REVIEWS.md) |
 
 - [x] Reconcile the synthetic settlement example, including source denominators, ambiguous keys and timestamp differences.
 - [x] Independent controls for 02 on 38 constructed sides, with 32 regression tests and a documented audit.
@@ -140,14 +141,18 @@
 
 ## [03_forward](notebooks/03_forward.ipynb) — Fit and score keys, implied forwards
 
-- [ ] **D09** Split economic pairs before computing carry.
+- [x] **D09** Split economic pairs before computing carry.
   - Hash the settlement-aware contract key with the configured seed. Target 70% fit. Require identical call/put roles, zero fit/score overlap and invariance to row order.
-- [ ] **D10** Estimate forwards from fit pairs only.
+- [x] **D10** Estimate forwards from fit pairs only.
   - Use three to five synchronised near-ATM pairs within 3% of spot. Compute F = K + exp(rT)(C−P). Perturb every score quote and recover the same carry, fit weights and selection.
-- [ ] **D11** Enforce chronological boundaries.
+- [x] **D11** Enforce chronological boundaries.
   - Verify 2010–2019, 2020–2022 and 2023 boundaries. Reject overlapping forward labels and leaked normalisation. Distinguish repeated contract identities from independent observations.
-- [ ] **D12** Register every fit and scoring population.
+- [x] **D12** Register every fit and scoring population.
   - By day, expiry and side show fit, compatible score, all score and unavailable counts. Verify compatible is a subset of all score. Never let score availability determine fit eligibility.
+
+- [x] Reconcile all 156 preparation months with 02. Stress 8,122,964 score slots and repeat the full hash assignment in descending input order.
+- [x] Apply the five H2 2022 composition controls, including separate AM and PM forwards. Reconcile 30 common-support comparisons.
+- [ ] In stage 09 repeat the score perturbation after calibration and verify fitted parameters. In 16 purge realised outcomes with their actual end dates.
 
 ## [05_iv](notebooks/05_iv.ipynb) — Implied volatility and inversion failures
 

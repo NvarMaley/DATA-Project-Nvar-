@@ -55,7 +55,7 @@ Under executed/, the real date reconciliation is in 01_calendar. The remaining p
 
 ### Replay status
 
-The English preparation checkpoint now covers 31 executed notebooks and 162 code cells, including quote-ledger and curve checks. Run ./python.sh scripts/verify_evidence.py for offline integrity checks. The inventory totals are based on provider date metadata and a separate local calendar. The execution record does not assert any pricing accuracy or hedging performance. See [the calibration ledger protocol](executed/09_calibration.ipynb) and [the cleaning demonstration](executed/02_quotes.ipynb) for further checks.
+The English preparation checkpoint now covers 31 executed notebooks and 169 code cells, including quote-ledger and curve checks. Run ./python.sh scripts/verify_evidence.py for offline integrity checks. The inventory totals are based on provider date metadata and a separate local calendar. The execution record does not assert any pricing accuracy or hedging performance. See [the calibration ledger protocol](executed/09_calibration.ipynb) and [the cleaning demonstration](executed/02_quotes.ipynb) for further checks.
 
 
 ### Quote-screening checkpoint
@@ -68,3 +68,8 @@ Notebook 02 includes an [additional Claude Desktop review](docs/REVIEWS.md). Run
 ### Replaying the restricted quote screen
 
 Start with the licensed source packs, the private development environment and the 01 inventory. The archive adapter uses macOS sandbox-exec and bsdtar. Execute ./python.sh scripts/share_run.py 02_quotes for a clean-kernel run. For a forced reconstruction use ./python.sh scripts/quote_census.py and then replay 02. An ordinary verified replay reuses the authorised monthly cache. Preserve the release and evaluation switches. Keep all per-session outputs private. The public notebook reports aggregated input preparation. No Heston fit, price comparison or hedge score is certified by these counts.
+
+
+### Stage 03 restricted replay
+
+Run 01, 02 and 04 before 03. Keep the licensed sources in the private workspace. Run ./python.sh scripts/share_run.py 03_forward for a checked replay. To regenerate the pair roles and forward partitions set REBUILD_03 to True inside 03. Rebuild only after checking the lineage. For 05 retain the entire score reader, including every incompatible price and missing-forward failure. Session statistics refer to labelled development and validation inputs. Parameters, prediction errors and hedge losses are still pending.
