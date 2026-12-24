@@ -17,7 +17,10 @@
 - [x] Register 35 gaps and quarantine 12 extra dates in 01.2a. Provider explanations remain pending.
 - [x] Date-only reconciliation: 3,522 scheduled = 3,487 matched + 35 gaps. 3,499 inventory dates = 3,487 matched + 12 quarantined dates.
 - [x] Two independent calendar review passes, correction of the release gate and rejection of counterexamples.
-- [ ] Perform the independent licensed chain census and resolve all exceptions before D02–D04 close.
+- [x] D04 calendar reader only • Reject reserved and mixed routing, record attempts and use date metadata only for the sealed year. Verify future pricing readers separately.
+- [x] D03 accessible census • 156 months, 13,547,394 physical rows and 27,094,788 potential sides before filters.
+- [x] Reconcile the 2010–2022 physical date census and keep the 2023 date-only register separate.
+- [ ] After G1 verify reserved dates against raw files and complete D03 without using subtraction to infer sealed totals.
 
 ## Start here
 
@@ -104,7 +107,7 @@
 
 - [x] **D01** Build the immutable SPX catalogue.
   - Reconcile 22 internal archives and 168 distinct months by source path, size and hash. Flag missing or duplicate partitions. Lock licensed extracts outside Git.
-- [ ] **D02** Reconcile the independent session calendar.
+- [x] **D02** Reconcile the independent session calendar.
   - Compute both date differences. Investigate 35 expected gaps and 12 off-calendar dates, including 3 January 2023. Retain missing-session records with reasons.
 - [ ] **D03** Balance the input ledger.
   - Reconcile 15,556,477 strike-pair records and up to 31,112,954 option sides by month, year and split. Include empty months. Treat catalogue totals as expectations to investigate.

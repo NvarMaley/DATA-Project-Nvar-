@@ -55,3 +55,7 @@ Two independent Codex reviewers examined readiness and the access conditions. Th
 ## 01 • D01 opaque archive audit
 
 Two independent Codex reviewers examined the archive audit. Both distinguished declared month ownership from actual row coverage. The implementation rejects duplicate receipt keys and creates the local catalogue with owner-read permissions. The ZIP reader streams compressed 7z payloads for hashing only. No inner archive is unpacked. D03 remains separate.
+
+## 01 • D02–D04 restricted physical census
+
+Two separate Codex reviewers inspected the source and notebook. The first requested checks at the extraction boundary and restriction of sandbox paths. The second distinguished physical rows from eligible sides, flagged an obsolete validation count and requested the four private CSV exports. Direct reserved calls and symlinks are tested with synthetic inputs. The archive processor uses a trusted parent and a restricted macOS subprocess. The parent receives raw development lines for width checks and date parsing. The sandbox protects the current child process only. Future feature and pricing adapters require independent controls. Reserve 2023 counts until G1, including January despite prior exposure.
