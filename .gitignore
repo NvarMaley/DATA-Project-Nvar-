@@ -41,3 +41,9 @@ Icon?
 *.h5
 *.keras
 *.tar.gz
+
+# Owner-only handoff artefacts
+*.tar.gpg
+owner.key
+*.json.gz
+*.key

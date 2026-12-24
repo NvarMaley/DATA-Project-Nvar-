@@ -6,6 +6,7 @@
 
 | Start here | Purpose |
 |---|---|
+| [Resume on another computer](handoff/README.md) | WSL2 setup, public notebook 10 check and private 09 continuity |
 | [00 • Study protocol](notebooks/00_protocol.ipynb) | Question, course evidence, controls and preparation check |
 | [Master checklist](PROJECT_CHECKLIST.md) and [acceptance register](docs/ACCEPTANCE.md) | 123 individual tasks, evidence and gate states |
 | [Reproduction guide](docs/REPRODUCTION.md) | Installation, commands, paths, phase order and failures |
