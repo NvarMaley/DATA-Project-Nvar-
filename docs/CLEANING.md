@@ -36,8 +36,8 @@ Build the calendar without consulting prices. For reserved partitions use indepe
 
 | Period | Calendar | Reported observed | Missing | Proposed use |
 |---|---:|---:|---:|---|
-| 2010–2019 | 2,516 | 2,498 | 18 | Development |
-| 2020–2022 | 756 | 752 | 4 | Validation |
+| 2010–2019 | 2,516 | 2,495 | 21 | Development |
+| 2020–2022 | 756 | 743 | 13 | Validation |
 | 2023 | 250 | 249 | 1 | Evaluation |
 | Total | 3,522 | 3,487 | 35 | Reconcile, never impute |
 
@@ -70,3 +70,10 @@ Hash a canonical JSON-encoded key independently of quote values. Record the hash
 Use D max(F−K,0) to DF for calls and D max(K−F,0) to DK for puts. Keep incompatible quotes in the all-selected score diagnostic. Never clip a market midpoint into a volatility solution. Record lower-bound failure, upper-bound failure, boundary, stale carry, unbracketed root and success separately. Check vertical-spread monotonicity and convexity within coherent slices on non-uniform strikes with bid/ask-aware tolerances. Calendar comparisons require consistent forward normalisation and carry. Publish flagged rates before considering a sensitivity exclusion.
 
 Accumulate score denominators independently of solve success. Store date, method, contract, quote side, label status, carry source and role. Keep all observed eligible contracts, including optional diagnostics for bid=0, off-calendar and unknown settlement. The primary analysis estimates a discrepancy against EOD quotes. An execution claim needs synchronised tradable bid and ask data, an executable hedge proxy and a separate design. Never label the same-session exercise a forecast.
+
+
+## Executed calendar checkpoint
+
+The date-only pass reconstructed 3,499 unique provider dates and 3,522 scheduled dates. There are 3,487 shared sessions and 35 absent sessions. The 12 unmatched vendor dates comprise 3 development dates and 9 validation dates. They remain in quarantine. Using all provider dates would inflate development coverage from 2,495 to 2,498 and validation coverage from 743 to 752. The coverage denominator for validation is 756. One 2023 date is absent. The pre-release guard allows prior dated acquisition information only. Input sizes and coverage counts do not prove valid contracts, AM or PM settlement, price compatibility or successful calibration.
+
+To reproduce this check use the two licensed packs listed in config/scope.json and the supplied local session calendar. Assign SPX_ARCHIVES to the folder containing the packs. Run notebook 00 then 01 in clean kernels. The privacy projection uses the archive identifier and date columns of the supplied daily index, without opening underlying option members. Annual and monthly reconciliation must be repeated during the independent raw reconstruction.

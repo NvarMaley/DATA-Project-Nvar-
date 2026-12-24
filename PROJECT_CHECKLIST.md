@@ -176,7 +176,7 @@
 - [ ] **C04** Test calibration sensitivity.
   - Vary weights, OTM eligibility, 20% spread cap, deterministic half-fit, maturity, settlement and wider ξ bounds separately. Preserve the full score and report paired coverage losses.
 - [ ] **C05** Evaluate the validation sessions.
-  - Reconcile 756 calendar and 752 expected observed dates. Report MAE, RMSE, spread coverage, fitted and transferred parameters by side, maturity, moneyness and regime.
+  - Reconcile 756 calendar and 743 expected observed dates. Report MAE, RMSE, spread coverage, fitted and transferred parameters by side, maturity, moneyness and regime.
 
 ## [10_synthetic](notebooks/10_synthetic.ipynb) — Independent parameter groups
 

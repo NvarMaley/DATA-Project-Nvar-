@@ -2,7 +2,7 @@
 
 ## What runs today
 
-A preparation replay is self-contained for each stage. It reads public configuration, functions and notebook contracts, checks a hand-worked example, writes a content-addressed receipt and saves an executed copy outside Git. It never connects to a vendor, opens a quote file or trains a network. Scientific reconstruction has separate acceptance tests. No empirical result has been released.
+A preparation replay is self-contained for each stage. It reads public settings and exercises, then writes a content-addressed receipt. Stage 01 additionally checks the restricted vendor date index if available. Local evidence remains private. For GitHub use the reviewed copies in executed/. The optional 01_calendar inventory reads calendar metadata only when both private ZIP archives and the session calendar are available. No individual quote file is opened or model trained. Without them the reserved-data rehearsal is marked fixture only. Scientific reconstruction has separate acceptance tests. No empirical result has been released.
 
 ### A. Create a new environment
 
@@ -17,6 +17,7 @@ From a checkout with Python 3.12.6, run the following commands. The pip check us
     ./python.sh tests/test_quotes.py
     ./python.sh tests/test_examples.py
     ./python.sh tests/test_contracts.py
+    ./python.sh tests/test_inventory.py
     ./python.sh tests/test_comparison.py
     ./python.sh scripts/capacity.py
     ./python.sh scripts/stream_check.py
@@ -77,3 +78,15 @@ Use config/stages.json and config/phases.json as the execution order. Inspect se
 | [24_paper](../notebooks/24_paper.ipynb) | 23_exhibits | SIAM manuscript and tool disclosure |
 | [25_reproduction](../notebooks/25_reproduction.ipynb) | 24_paper | Clean checkout verification |
 | [26_delivery](../notebooks/26_delivery.ipynb) | 25_reproduction | Presentation and submission checks |
+
+### Recorded stage outputs
+
+Compare the code under notebooks with the [executed copies](../executed/01_calendar.ipynb). Only public-safe preparation evidence is published. Run ./python.sh scripts/share_run.py 00_protocol then ./python.sh scripts/share_run.py 01_calendar. The calendar export refuses to substitute invented input for the authorised calendar inventory. Consult docs/CLEANING.md for the input paths and access conditions. Locally, runs/inventory/01_calendar contains the full monthly and daily exception evidence.
+
+### Rebuild every shareable notebook
+
+Use ./python.sh scripts/share_run.py all in the authorised environment. With no licensed file, use ./python.sh scripts/replay.py all instead. The latter exercises the examples and explicitly reports unavailable local inventory in stage 01. Only scripts/share_run.py creates the public copies. Verify the outputs locally before staging changes. The summary runs are labelled as preparation evidence rather than trained results.
+
+### Verify the published notebooks without a licence
+
+From the root use ./python.sh scripts/verify_evidence.py after installing the preparation packages. This compares each public notebook with its clean counterpart and its SHA-256 entry, checks code order and rejects errors or an unmarked substitution of the provider ledger. The manifest verifies the documents. Recomputing private calendar membership requires the sources. The public archive review is independent of the future scientific confirmation ledger.

@@ -2,7 +2,7 @@
 
 **How much of a pricing speedup survives calibration, and where do approximation errors change tail losses?** The study compares classical scalar Heston, optimised numerical Heston and a supervised MLP. The first two implement the same model. Pricing accuracy, end-to-end cost, held-out quotes, hedging and nested Expected Shortfall are separate outcomes.
 
-**Current state: preparation.** The 31 English notebooks explain the methods, give reproducible small checks and specify required evidence. The scientific pipeline, approved empirical decisions, acquisition adapters, market experiments, trained models, SIAM paper and recording remain pending. The notebooks do not report experimental results. Research and test access are closed. January 2023 has been seen. No date is described as untouched without a verified access history.
+**Current state: preparation.** The 31 English notebooks explain the methods, run worked examples and specify required evidence. Notebook 01 additionally audits the supplied real date inventory. The scientific pipeline, approved empirical decisions, acquisition adapters, market experiments, trained models, SIAM paper and recording remain pending. The notebooks do not report experimental results. Research and test access are closed. January 2023 has been seen. No date is described as untouched without a verified access history.
 
 | Start here | Purpose |
 |---|---|
@@ -45,3 +45,14 @@ Review the [recommended comparisons and capacity checklist](docs/READINESS.md) i
 ## Executed checkpoints
 
 Open [00 • Protocol with recorded outputs](executed/00_protocol.ipynb) or the [clean source](notebooks/00_protocol.ipynb). Use ./prepare.sh 00_protocol for a fresh private replay or ./python.sh scripts/share_run.py 00_protocol to rebuild the public copy after configuring the interpreter. The latter creates files locally. It cannot push or send a submission. The code comments explain what each check verifies. Only stage-specific earned statuses count as evidence. Preparation is separate from science.
+
+[01 • Calendar reconciliation, executed](executed/01_calendar.ipynb) · [clean notebook](notebooks/01_calendar.ipynb). Public outputs cover date metadata and examples. Restricted daily ledgers stay in runs. The next stage is 02_quotes on development only after approval.
+
+
+[Run register](executed/index.json) · [Run guide](docs/REPRODUCTION.md)
+
+Under executed/, the real date reconciliation is in 01_calendar. The remaining preparation runs contain worked checks, protocol decisions and operating controls. These are not completed scientific analyses. The metadata inventory contains no quote members. Use the clean notebooks in notebooks/ to revise a stage. Rebuild executed versions rather than editing their outputs by hand.
+
+### Replay status
+
+The first full English preparation release contains 31 executed notebooks and 136 code cells. Run ./python.sh scripts/verify_evidence.py for offline integrity checks. The inventory totals are based on provider date metadata and a separate local calendar. The execution record does not assert any pricing accuracy or hedging performance. See [the calibration ledger protocol](executed/09_calibration.ipynb) and [the cleaning demonstration](executed/02_quotes.ipynb) for further checks.

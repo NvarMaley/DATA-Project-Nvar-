@@ -62,7 +62,7 @@ These are planned tests. A task needs evidence from its own run. Store an eviden
 | C02 | 09_calibration | Demonstrate one development session then reconcile all 3,272 calendar sessions through 2022. Keep two statuses per date until N05 adds the third. | checks.csv |
 | C03 | 09_calibration | Record every start, exit, loss, elapsed time and Jacobian probe. Stop at 100 real surface calls per start. Separate exhausted budgets, weak identification, insufficient input, bounds and numerical failures. | checks.csv |
 | C04 | 09_calibration | Vary weights, OTM eligibility, 20% spread cap, deterministic half-fit, maturity, settlement and wider ξ bounds separately. Preserve the full score and report paired coverage losses. | checks.csv |
-| C05 | 09_calibration | Reconcile 756 calendar and 752 expected observed dates. Report MAE, RMSE, spread coverage, fitted and transferred parameters by side, maturity, moneyness and regime. | checks.csv |
+| C05 | 09_calibration | Reconcile 756 calendar and 743 expected observed dates. Report MAE, RMSE, spread coverage, fitted and transferred parameters by side, maturity, moneyness and regime. | checks.csv |
 | S01 | 10_synthetic | Record all parameter ranges, rates, carry, T, K/S and sampling density. Report market extrapolation by coordinate and year without adapting to the test. | checks.csv |
 | S02 | 10_synthetic | Require zero overlapping parameter groups and zero split call/put pairs. Reserve independent random streams for training, validation, test, stress and financial simulations. | checks.csv |
 | S03 | 10_synthetic | Reconcile 89,600/19,200/19,200/2,048 sides, totalling 130,048 sides or 65,024 pairs. Check bounds, parity, prices and analytical spot deltas without clipping. | checks.csv |

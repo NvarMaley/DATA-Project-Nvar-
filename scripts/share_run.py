@@ -19,6 +19,8 @@ def publish(name):
     original = nbformat.read(source,as_version=4)
     notebook = nbformat.read(local/'executed.ipynb',as_version=4)
     record = json.loads((local/'preparation.json').read_text())
+    if name == '01_calendar' and record['checks'].get('inventory_mode') != 'provider date index':
+        raise RuntimeError('Public calendar refresh requires real provider inventories')
     if record['scientific_result'] is not False or record['stage']!=name:
         raise ValueError('Unexpected evidence origin')
     if [c.source for c in notebook.cells] != [c.source for c in original.cells]:
@@ -53,9 +55,16 @@ def publish(name):
 if __name__=='__main__':
     plan=json.loads((ROOT/'config/stages.json').read_text())
     parser=argparse.ArgumentParser()
-    parser.add_argument('stage',choices=list(plan))
+    parser.add_argument('stage',choices=['all', *plan])
     arg=parser.parse_args()
     verify()
     with local_kernel():
-        meta=publish(arg.stage)
-    print(json.dumps(meta,indent=2))
+        entries = [publish(stage) for stage in (list(plan) if arg.stage=='all' else [arg.stage])]
+    registry = ROOT/'executed'/'index.json'
+    if arg.stage=='all' or registry.exists():
+        by_name = {entry['notebook']:entry for entry in json.loads(registry.read_text())} if registry.exists() else {}
+        by_name.update({entry['notebook']:entry for entry in entries})
+        replacement=registry.with_suffix('.pending')
+        replacement.write_text(json.dumps([by_name[s+'.ipynb'] for s in plan if s+'.ipynb' in by_name],indent=2)+'\n')
+        replacement.replace(registry)
+    print(json.dumps(entries,indent=2))
