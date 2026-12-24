@@ -1,6 +1,6 @@
 # SPX–Heston 2010–2023 • Master checklist
 
-**Preparation only. Scientific work is pending.** Checkmarks cover documented input controls on authorised months. The evaluation year remains sealed. The preparation release includes observed input counts. Pricing and hedging findings are pending. Full study settings in [acceptance.json](config/acceptance.json) are proposals. Record acceptance or an alternative and its reason **before** using any threshold.
+**Preparation only. Scientific work is pending.** Checkmarks cover documented input and numerical controls on authorised months. The evaluation year remains sealed. The preparation release includes observed input counts. Pricing and hedging findings are pending. Full study settings in [acceptance.json](config/acceptance.json) are proposals. Record acceptance or an alternative and its reason **before** using any threshold.
 
 ## Stage evidence
 
@@ -12,6 +12,7 @@
 | [04](executed/04_settlement.ipynb) | 127 reference sessions, 126 shared dates, 1,589,170 unique date keys | D13–D15 labelled H2 2022 audit complete. No synchronised pairs. | [Two Codex reviewers](docs/REVIEWS.md) |
 | [03](executed/03_forward.ipynb) | 13,547,394 pairs, 68,323 supported forwards and 187,480 group ledgers | D09–D12 preparation controls complete on accessible partitions. Model tests pending | [Two Codex reviewers](docs/REVIEWS.md) |
 | [05](executed/05_iv.ipynb) | Numerical European prices, deltas and 15,484,559 verified volatility roots | B01–B03 input audit on accessible dates. No price prediction or Heston comparison. | [Two Codex reviewers](docs/REVIEWS.md) |
+| [06](executed/06_heston.ipynb) | B04–B07 numerical preparation on 838 sides | B08 pilot on 205 scenarios complete. Full synthetic and hedge ledgers pending. | [Two Codex reviewers](docs/REVIEWS.md) |
 
 - [x] Reconcile the synthetic settlement example, including source denominators, ambiguous keys and timestamp differences.
 - [x] Independent controls for 02 on 38 constructed sides, with 32 regression tests and a documented audit.
@@ -170,13 +171,13 @@
 
 ## [06_heston](notebooks/06_heston.ipynb) — Scalar and optimized price and delta fixtures
 
-- [ ] **B04** Derive the risk-neutral Heston equations.
+- [x] **B04** Derive the risk-neutral Heston equations.
   - Declare v0, κ, θ, ξ, ρ, units, drift, Feller diagnostic and transform convention. Verify the zero-frequency value, discounted first moment and deterministic-variance limit.
-- [ ] **B05** Build the classical scalar Heston reference.
+- [x] **B05** Build the classical scalar Heston reference.
   - Use independent per-contract adaptive integration. Compare Python and compiled callbacks on 352 fixtures. Keep warnings, tail diagnostics and compilation cost separate.
-- [ ] **B06** Validate the optimised Heston engine.
+- [x] **B06** Validate the optimised Heston engine.
   - Reuse kernels only on compatible expiries. Reprice permuted and heterogeneous contracts, both sides, and log all scalar fallbacks. Require no key drift.
-- [ ] **B07** Test quadrature and spot derivatives.
+- [x] **B07** Test quadrature and spot derivatives.
   - Run 352 fixtures and 243 corners, parity and independent spot bumps. Cross 64/128/256/512 nodes with cutoffs 100/200/400/800. Flag errors above 1e−4 point or 1e−6 delta.
 - [ ] **B08** Trace numerical errors through the portfolio.
   - Compare both numerical engines across synthetic and hedge states, not only successful cases. Reprice breaches with stricter settings and report effects on P&L and ES.

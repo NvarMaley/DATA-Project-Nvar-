@@ -97,3 +97,7 @@ From the root use ./python.sh scripts/verify_evidence.py after installing the pr
 ### Restricted IV adapter
 
 Install Clang++ or set CXX to a single executable supporting C++17 and shared libraries. Reproduce 02 and 03 first and preserve all 156 labelled partitions, the session inventory, GSW rate receipts and the authorised January 2019 extracted text. Launch ./python.sh scripts/share_run.py 05_iv. The C++ code is compiled in a temporary private directory. The numerical root routine receives only the original midpoints and the pre-existing market inputs. The forward is conditional on fit quotes. The optional REBUILD_05 switch refreshes all months from the stage inputs. A new compiler requires a deliberate cache rebuild. The private summaries are stored under runs/iv. The README links an aggregate development figure. No licensed raw surface is available in the repository.
+
+## Heston numerical fixtures
+
+Install a C++17 compiler (tested with Apple clang++) and run `./python.sh scripts/share_run.py 06_heston` in the configured environment. The notebook compiles the callback locally and records the compiler version. Keep runs/heston private. The frozen fixtures need no market quotes.

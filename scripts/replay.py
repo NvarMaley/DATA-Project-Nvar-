@@ -46,7 +46,7 @@ def replay(stage):
         raise ValueError("Unexpected stage type")
     if any(c.outputs or c.execution_count is not None for c in code):
         raise ValueError("Keep sources clean. Use a separate directory for executed copies.")
-    client = NotebookClient(nb, timeout=3600 if stage in ("02_quotes","04_settlement","03_forward","05_iv") else 90, kernel_name="spx-preparation", allow_errors=False)
+    client = NotebookClient(nb, timeout=3600 if stage in ("02_quotes","04_settlement","03_forward","05_iv","06_heston") else 90, kernel_name="spx-preparation", allow_errors=False)
     client.execute(cwd=str(path.parent))
     if [c.execution_count for c in code] != list(range(1,len(code)+1)):
         raise RuntimeError(stage + ": unexpected execution order")
