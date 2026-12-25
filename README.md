@@ -6,6 +6,7 @@
 
 | Start here | Purpose |
 |---|---|
+| [Linux server · notebook 09](handoff/CLOUD09.md) | Private SSH batches, independent replay, verified monthly returns and resume |
 | [Resume on another computer](handoff/README.md) | WSL2 setup, public notebook 10 check and private 09 continuity |
 | [00 • Study protocol](notebooks/00_protocol.ipynb) | Question, course evidence, controls and preparation check |
 | [Master checklist](PROJECT_CHECKLIST.md) and [acceptance register](docs/ACCEPTANCE.md) | 123 individual tasks, evidence and gate states |
