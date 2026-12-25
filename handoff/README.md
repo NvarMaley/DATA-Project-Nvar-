@@ -1,5 +1,8 @@
 # Continue after notebook 09 on a Windows PC
 
+[Split pretest calibration across two authorised machines](SPLIT09.md) · Independent monthly results with a checked return route.
+
+
 The Mac runs the historical calibration. The second computer can work on synthetic data without receiving market files. Keep one owner of the calibration ledger. The 2023 market sample stays closed. Check course collaboration and data rights before giving anyone access. OpenAI Codex assisted with these migration utilities.
 
 ## On the second PC · no project data required
