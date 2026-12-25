@@ -189,7 +189,7 @@ def export(files):
     print('Keep the separate .key file private. No data uploaded.')
 
 
-def restore(box,key,expected):
+def restore(box,key,expected,*,allow_snapshot=False):
     require(digest(box)==expected,'Encrypted file SHA-256 mismatch')
     commit = revision()
     require(len(expected)==64 and key.is_file() and not key.is_symlink(),'Invalid restore inputs')
@@ -234,12 +234,12 @@ def restore(box,key,expected):
                 published.append(name)
             verified,complete = audit()
             require(set(verified)==set(members),'Unexpected files')
-            require(complete,'Incomplete baseline')
+            require(complete or allow_snapshot,'Incomplete baseline')
         except BaseException:
             for name in reversed(published):
                 destination(name).rename(staging/name)
             raise
-    print('Verified baseline restored. No calibration launched.')
+    print('Verified', 'complete baseline' if complete else 'partial snapshot', 'restored. No calibration launched.')
 
 
 def main():

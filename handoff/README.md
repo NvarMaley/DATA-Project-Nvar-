@@ -70,3 +70,26 @@ source .venv-pc/bin/activate
 ```
 
 Replace both angle-bracket placeholders first. Restore rejects an existing imported stage directory and a different Git revision. It checks the encrypted file, authenticated decryption, each member, then the full calendar ledger. Reconciliation failures roll back both imported directories. A complete restore should show 6,544 records. Avoid rerunning historical jobs. Verify a fixed reference in both environments before combining any machine-specific timings. For a transport rehearsal using tiny generated files, run `./python.sh handoff/test_checkpoint.py`. This requires GnuPG and uses no market inputs.
+
+## Encrypted in-progress snapshot · notebook 09
+
+The optional snapshot is intended for the same authorised data holder. It is a fixed point in time, never a live sync. Use a private Linux home on an authorised machine. Keep the separate high-entropy key outside Git and the borrowed computer owner's account. A public encrypted download can be retained indefinitely by anyone. Follow the provider and course rules, including any restrictions on a second machine. The original vendor archives, reserved 2023 market data, identities, private correspondence and keys are excluded. When an encrypted snapshot is available, use the commit and branch supplied by the owner.
+
+From Ubuntu after the initial install on a fresh clone, with Git and GnuPG installed:
+
+```bash
+cd ~/spx-study
+source .venv-pc/bin/activate
+git clone --depth 1 --single-branch --branch pc09-20261225 "$(git remote get-url origin)" ~/spx-box
+git checkout --detach "$(python -c 'import json,pathlib;print(json.loads((pathlib.Path.home()/"spx-box/snapshot.json").read_text())["revision"])')"
+./python.sh handoff/pc09.py ~/spx-box
+```
+
+Compare the displayed archive digest with the one on the Mac and type the expected digest. Enter the separate owner key at the hidden prompt. A successful import checks the available records and leaves outstanding dates open. It starts no workers. Keep the local directory off Git and use [the month guide](SPLIT09.md) to allocate only dates still untouched on the Mac. On this restored PC create the job from the restored tables instead of copying Mac inputs again:
+
+```bash
+./python.sh handoff/split09.py prepare 202212 202212 ~/job-dec --authorised-local-use
+./python.sh handoff/split09.py run ~/job-dec --workers 2 --pilot
+```
+
+Do not run the full historical launcher. Keep the same Git revision on both computers for the return. The snapshot cannot replace final validation or the complete end-of-project archive.
