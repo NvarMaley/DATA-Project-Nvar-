@@ -40,6 +40,7 @@ For the daily hedge of one short ATM call with a one-basis-point fee, the estima
 | What changes with early exercise? | [19 · American options](notebooks/19_spy.ipynb) measures theoretical exercise regret on SPY under extrapolation. |
 | Does projection help in high dimensions? | [20a · Basket](notebooks/20a_basket.ipynb) compares full regression with projected inputs. |
 | Do results vary by regime? | [20b · Mixture](notebooks/20b_mixture.ipynb) complements the lagged VIX analysis with volatility states estimated from past observations. |
+| Which modules move portfolio risk? | [21 · Portfolio attribution](notebooks/21_modules.ipynb) shows that with model-specific premiums and daily hedging, the ordering of absolute hedge and premium contributions reverses between the call and ladder. |
 | How sensitive is calibration? | [Appendix C04](notebooks/C04_sensitivity.ipynb) audits complete monthly results. Partial coverage cannot support pooled conclusions. |
 
 ### Comparisons awaiting complete evidence
@@ -47,7 +48,6 @@ For the daily hedge of one short ATM call with a one-basis-point fee, the estima
 | Analysis | Comparison to report | Evidence required before interpretation |
 |---|---|---|
 | 17b · Hedge stability | Does the ranking persist across low, intermediate and high lagged VIX? | 30 preselected calibrations and 3,600 blocks. Report within-date contrasts and across-date variation separately. |
-| 21 · Portfolio attribution | Allocate tail differences to premium, fitted parameters, hedge and residual valuation | Verified search records, 120 common path blocks and 16 combinations per reference. Keep this separate from the completed feature SHAP analysis. |
 | C04 · Appendix | Alternative calibration rules versus each engine’s baseline | All 156 months. The notebook reports only the inventory of complete months until the full comparison is verified. |
 
 None of these pending comparisons contributes to the reported estimates.
@@ -156,7 +156,7 @@ Before executing any notebook the replay checks every file listed in the [eviden
 Run the core tests with the command above. For the additional review checks, use the base environment with a C++17 compiler.
 
 ```sh
-for suite in c04 diagnostic17 evaluate18 fd19 gp12 search13 trace_archive
+for suite in c04 diagnostic17 evaluate18 fd19 gp12 search13 trace_archive game21 rebuild_workspace
 do
     ./python.sh -m unittest discover -s extensions/tests -p "test_${suite}.py" || exit 1
 done

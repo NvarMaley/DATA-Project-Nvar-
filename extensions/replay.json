@@ -40,11 +40,15 @@
     "evidence/market23/summary.csv",
     "extensions/evidence/17",
     "evidence/09/daily.parquet",
-    "extensions/evidence/13"
+    "extensions/evidence/13",
+    "extensions/evidence/21",
+    "extensions/tests/test_game21.py",
+    "evidence/market23/archives.json",
+    "evidence/market23/2023-02.zip"
   ],
   "notebooks": {
     "notebooks/00_study.ipynb": {
-      "sha256": "ed465d805e82024241a4b53de30bc53141869d7aa6c15a67dba09cbb2eab30b5",
+      "sha256": "7420bd5a59f76d7a49278471cf345122adb028966504d532b989d2f033122a68",
       "cells": 2
     },
     "notebooks/12_gp.ipynb": {
@@ -76,7 +80,11 @@
       "cells": 4
     },
     "notebooks/13_search.ipynb": {
-      "sha256": "9da26765f29fa1ebac4a78eafa57fcf352a2605c99f13058206228e9944f478f",
+      "sha256": "85eef3b515db037991c438e4444ba29164147d47f2b4564ff8378c70b504963c",
+      "cells": 6
+    },
+    "notebooks/21_modules.ipynb": {
+      "sha256": "56400ff55e3b9e45a697cd7e58dce3214daad09a2e0a2e0a9a0aa8c6464836da",
       "cells": 6
     }
   }

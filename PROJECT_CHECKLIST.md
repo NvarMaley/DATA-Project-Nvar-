@@ -47,7 +47,7 @@ The [data guide](SOURCES.md) distinguishes included inputs, frozen extracts and 
 - [x] 20b · [Market regimes](notebooks/20b_regimes.ipynb) using lagged VIX.
 - [x] 20b · [Mixture](notebooks/20b_mixture.ipynb). Check lagged features and matched regime contrasts.
 - [x] 21 · [Grouped SHAP](notebooks/21_shapley.ipynb) for network errors and background sensitivity.
-- [ ] 21 · Attribute portfolio tail discrepancies across premium, calibration, hedge and residual mark. Require verified chapter 13, the frozen confirmation paths, 120 blocks and all 16 coalitions. Check additivity and paired uncertainty.
+- [x] 21 · [Attribute portfolio tail discrepancies](notebooks/21_modules.ipynb) across premium, calibration, hedge and residual mark. Require verified chapter 13, the frozen confirmation paths, 120 blocks and all 16 coalitions. Check additivity and paired uncertainty.
 - [x] 22 · [Audit](notebooks/22_audit.ipynb) completed for development and synthetic tests. Confirmation and annual reserved market results checked.
 - [x] 23 · [Tables and figures](notebooks/23_exhibits.ipynb) generated for development and synthetic tests. Includes confirmation and 2023 results.
 - [ ] C04 · [Sensitivity appendix](notebooks/C04_sensitivity.ipynb). Require all 156 months before reporting full-period contrasts.
