@@ -29,7 +29,6 @@ def month(task):
 
 
 def rebuild(raw,out,workers=1):
-    import learn19 as e
     if not 1<=workers<=5:
         raise ValueError('Use one to five workers on a single host')
     verify_raw(raw)
@@ -39,6 +38,13 @@ def rebuild(raw,out,workers=1):
     with ProcessPoolExecutor(workers) as pool:
         for record in pool.map(month,((raw,panels,m) for m in p.MONTHS)):
             print(record['month'],record['labels'],flush=True)
+    # Never grow an already initialised native pool. Some OpenBLAS builds
+    # can fault on large triangular products after a runtime increase.
+    import learn19 as e
+    from threadpoolctl import threadpool_info
+    pools=[int(t.get('num_threads') or 1) for t in threadpool_info() if t['user_api'] in ('blas','openmp')]
+    threads=max(1,min([workers,*pools])) if pools else 1
+    print('Classifier threads',threads,flush=True)
     stamp=None
     for stage in ('train','freeze','evaluate','verify'):
         if stage!='verify' and (dest/stage).exists():
@@ -51,7 +57,7 @@ def rebuild(raw,out,workers=1):
                 stamp=key
             e.verify(dest,stage,stamp)
         else:
-            key=e.execute(stage,panels,dest,stamp,workers)
+            key=e.execute(stage,panels,dest,stamp,threads)
             if stage=='freeze':
                 stamp=key
                 with (out/'frozen.sha256').open('x') as f:

@@ -17,7 +17,7 @@ git -C runs/market19 checkout 37f6c456fe1a4775c875673fb8ef907d5cd2fd66 -- spy
 ./python.sh extensions/scripts/rebuild19.py --raw runs/market19/spy --out runs/rebuild19 --workers 2
 ```
 
-This is a numerical reconstruction from the audited market clock. The command verifies all 19 raw file digests, uses the supplied rate and share clock, constructs monthly labels on the full eligible universe and checks the validation freeze before evaluation. A full reconstruction is compute intensive and needs several GB of temporary storage. OpenAI Codex assisted with implementation and review."""),
+This is a numerical reconstruction from the audited market clock. The command verifies all 19 raw file digests, uses the supplied rate and share clock, constructs monthly labels on the full eligible universe and checks the validation freeze before evaluation. The worker count controls monthly parallelism. Classifier threads are capped at the smallest detected native pool size to avoid resizing OpenBLAS upwards. The project launcher starts these pools at one thread. For up to five classifier threads on Linux with OpenBLAS, set both OPENBLAS_NUM_THREADS and OMP_NUM_THREADS to 5 before starting Python directly and use five workers. Detection depends on the numerical backend. On systems with MKL or Accelerate also set MKL_NUM_THREADS or VECLIB_MAXIMUM_THREADS as appropriate. Thread counts can affect wall time and floating-point rounding. A full reconstruction is compute intensive and needs several GB of temporary storage. OpenAI Codex assisted with implementation and review."""),
 ('c',"""from pathlib import Path
 import json, sys
 import numpy as np
