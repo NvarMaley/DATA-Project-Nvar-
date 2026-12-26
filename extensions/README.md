@@ -1,6 +1,10 @@
 # Exploratory studies · SPX Heston
 
-This branch extends submission commit 2694cdda41a97f5483b78ff17dde5779206b2848. Everything outside this directory stays frozen. The public submission remains independently runnable. Five studies have passed independent review and clean replay. Inclusion in the paper remains a separate decision. The 2023 outcomes are already known. No new result is a blind confirmation, and no new choice may change release G1 or use its evaluation data for tuning.
+This branch extends submission commit 2694cdda41a97f5483b78ff17dde5779206b2848. Everything outside this directory stays frozen. The public submission remains independently runnable. Six studies have passed independent review and clean replay. Inclusion in the paper remains a separate decision. The 2023 outcomes are already known. No new result is a blind confirmation, and no new choice may change release G1 or use its evaluation data for tuning.
+
+## Read the study
+
+Start with [SPX pricing, hedging and tail losses](notebooks/00_study.ipynb). The guide connects the numerical benchmarks, MLP, competing methods, market regimes and hedge policies. It verifies all 59 files registered at G1 and reconstructs the 54 market summaries and 162 paired comparisons. The [sensitivity appendix](notebooks/C04_sensitivity.ipynb) remains separate while the inventory is incomplete. The approved submission remains available on its original branch.
 
 ## Reproduce the reviewed studies
 
@@ -19,12 +23,12 @@ Read each plan in order. Every listed subtask starts pending unless marked other
 
 | ID and plan | Verified upstream inputs required | Output to review | Status |
 |---|---|---|---|
-| [C04](plans/C04.md) | 02, 05, 06, 09 | paired sensitivity ledger, failures and intervals | in progress, 16,740 verified prior keys |
+| [C04](plans/C04.md) | 02, 05, 06, 09 | paired sensitivity ledger, failures and intervals | appendix in progress, see executed inventory |
 | [12](plans/12.md) | 06, 10, 11 | GP price, derivative and uncertainty panels | reviewed on macOS and Linux |
 | [13](plans/13.md) | 09, 11, 12 | equal-cost search traces and scores | running on validation dates |
 | [18a](plans/18a.md) | 16, 17 | recurrent and memory-free losses | reviewed on macOS and Linux |
 | [18b](plans/18b.md) | 16, 17 and shared 18a ledger | policy losses and diagnostics | reviewed on macOS and Linux |
-| [19](plans/19.md) | 00 and independent SPY sources | theoretical decisions and regret | 24,681,665 rows audited, missing notice vintages |
+| [19](plans/19.md) | 00 and independent SPY sources | theoretical decisions and regret | reviewed on macOS and Linux under the lagged dividend scenario only |
 | [20a](plans/20a.md) | 08 | gradient spectrum and prediction errors | reviewed on macOS and Linux |
 | [20b](plans/20b.md) | 02, 09, 16, 17 | mixture and conditional diagnostics | reviewed on macOS and Linux |
 | [21](plans/21.md) | 11, 13, 17 | four-module risk game or documented identification failure | waiting for 13 |

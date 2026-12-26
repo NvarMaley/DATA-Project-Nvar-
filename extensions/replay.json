@@ -24,9 +24,26 @@
     "evidence/risk17.npz",
     "evidence/8990e2ebcc33fbda9bb632f1849a2233eaac41e354d88209b0c4e21d8bf4a8c6",
     "extensions/evidence/19",
-    "extensions/inputs/19"
+    "extensions/inputs/19",
+    "SCOPE.md",
+    "evidence/02/hashes.json",
+    "evidence/04/source/manifest.json",
+    "evidence/09/manifest.json",
+    "evidence/14/validation.json",
+    "evidence/calibration/fits.csv",
+    "evidence/market15/receipts.csv",
+    "evidence/mlp/checksums.json",
+    "evidence/2023/release.json",
+    "evidence/market23/complete.json",
+    "evidence/market23/contrasts.csv",
+    "evidence/market23/receipts.csv",
+    "evidence/market23/summary.csv"
   ],
   "notebooks": {
+    "extensions/notebooks/00_study.ipynb": {
+      "sha256": "8ece5a4da795098e3d784e28cc5bd65c8848a3aa53188ce1c85c8912783845ae",
+      "cells": 1
+    },
     "extensions/notebooks/12_gp.ipynb": {
       "sha256": "55f9bd12f501e5ca441a2e23cd2ba73261a235cf1379e9526297e217f866f71c",
       "cells": 7
