@@ -32,13 +32,14 @@ The [data guide](SOURCES.md) distinguishes included inputs, frozen extracts and 
 - [x] 14 · [Synthetic test and stress](notebooks/14_synthetic.ipynb) with price and delta errors, exclusions and surface uncertainty. Resample complete groups within the fixed synthetic design. Interpret intervals conditionally on the design and fitted network.
 - [x] 15 · [Validation on 2020–2022 market contracts](notebooks/15_market.ipynb) with matched pricing and independent refits.
 - [x] 15 · [2023 evaluation](notebooks/15_evaluation.ipynb). Compare the three engines on matched market contracts with fixed parameters and separate refits. Report failures and coverage by session.
+- [x] 15 · Check the fixed-parameter MAE gap with 40-session blocks and Bartlett HAC intervals, both with and without January.
 - Optional 16 pilot · Run `./python.sh scripts/hedge16.py --count 32` to inspect matched counts and the three cash discrepancies. The pilot has no separate archived result. The full ledger supplies the accounting evidence.
 - [x] 16 · [Development hedge ledger](notebooks/16_hedging.ipynb) and paired 95% interval. Check 30, 60 and 120 simulation steps.
-- [x] 15 · Check the fixed-parameter MAE gap with 40-session blocks and Bartlett HAC intervals, both with and without January.
 - [x] 16 · [Confirm separately after the freeze](notebooks/17_confirmation.ipynb). Compare matched self-financing hedges, transaction costs and net losses. Primary endpoint is the paired change in 95% Expected Shortfall. Report the 99% sensitivity. Compare mean MLP minus classical losses on matched paths (−USD 0.64) and all paths (+USD 2.33). Report how often the hedge extrapolates. Both paired mean intervals include zero.
 - [x] 16 · Inspect signed positions by maturity and spot, symmetric shifts, stream-level ES95, paired gross means and the [optional rejection audit](scripts/review_rejections.py).
 - [x] 17 · [Development simulation](notebooks/17_nested.ipynb) with two independent nested replications.
 - [x] 17 · [Confirm after the freeze](notebooks/17_confirmation.ipynb). Measure ten-day portfolio risk at 97.5% using matched scenarios, nested reference repricing and uncertainty checks.
+- [x] 17 · [Grid and exposure checks](notebooks/17_controls.ipynb), R17.1–R17.4. Reconcile 120 blocks on 30,000 paths, compare 30/60/120 steps at fixed daily trading times, retain both variance bumps, account for missing decisions and compute 2,000 paired resamples within streams.
 - [x] 18a and 18b · [Sequence models](notebooks/18a_lstm.ipynb) and [learned policies](notebooks/18b_policy.ipynb). Preserve the paired mask, validation selection and seed sensitivity.
 - [x] 19 · [SPY](notebooks/19_spy.ipynb). Reconcile 204 monthly receipts, frozen action thresholds, ambiguity and extrapolation under the lagged scenario. Actual exercise is unobserved.
 - [x] 20a · [Basket](notebooks/20a_basket.ipynb). Check gradients, random control and full-dimensional performance.

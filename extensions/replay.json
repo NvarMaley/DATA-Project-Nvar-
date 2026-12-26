@@ -37,11 +37,12 @@
     "evidence/market23/complete.json",
     "evidence/market23/contrasts.csv",
     "evidence/market23/receipts.csv",
-    "evidence/market23/summary.csv"
+    "evidence/market23/summary.csv",
+    "extensions/evidence/17"
   ],
   "notebooks": {
     "notebooks/00_study.ipynb": {
-      "sha256": "f4e92554d7e1d88ed1ee09daf6044f04f1febc3bae3306b2a5ea425a3641768d",
+      "sha256": "405fde69a64182941c5f63ec7407b16f5b980c38079d08519042afb272f1b684",
       "cells": 2
     },
     "notebooks/12_gp.ipynb": {
@@ -67,6 +68,10 @@
     "notebooks/20b_mixture.ipynb": {
       "sha256": "ce568a80dc41ed3510e78737e2755b9ff7e49e2d1eddb339c6ecee5f1ce9e854",
       "cells": 6
+    },
+    "notebooks/17_controls.ipynb": {
+      "sha256": "fe43404e8bf3765b4211bf734779c3b87530e37c8df0cb75df8579025c7119cf",
+      "cells": 4
     }
   }
 }

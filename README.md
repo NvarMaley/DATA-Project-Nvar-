@@ -32,6 +32,7 @@ For the daily hedge of one short ATM call with a one-basis-point fee, the estima
 | Study question | Notebook and interpretation |
 |---|---|
 | How much does a second approximation help? | [12 · Gaussian process regression](notebooks/12_gp.ipynb) evaluates interpolation, Greeks and uncertainty under a smaller training budget. |
+| Does the hedge benchmark matter? | [17 · Time steps and covariance](notebooks/17_controls.ipynb) compares three simulation grids and a hedge that responds to variance shocks. |
 | Can the hedge itself be learned? | [18a · LSTM](notebooks/18a_lstm.ipynb) and [18b · Reinforcement learning](notebooks/18b_policy.ipynb) change the decision rule on common paths. |
 | What changes with early exercise? | [19 · American options](notebooks/19_spy.ipynb) measures theoretical exercise regret on SPY under extrapolation. |
 | Does projection help in high dimensions? | [20a · Basket](notebooks/20a_basket.ipynb) compares full regression with projected inputs. |
@@ -79,12 +80,13 @@ The default replay checks the packaged evidence and recomputes the analyses in f
 
 | Task | Recorded workload or planning estimate | Resources and evidence |
 |---|---|---|
-| Review all 33 notebooks | Allow several minutes after installation. Each chapter runs in a fresh kernel. | Python 3.12 and [base requirements](requirements.txt). Allow about 5 GiB free for a checkout, Git history, environment and replay files. The evidence occupies about 1.6 GiB. |
+| Review all 34 notebooks | Allow several minutes after installation. Each chapter runs in a fresh kernel. | Python 3.12 and [base requirements](requirements.txt). Allow about 5 GiB free for a checkout, Git history, environment and replay files. The evidence occupies about 1.6 GiB. |
 | Rebuild quotes, settlement, forwards and implied volatilities | 156 monthly partitions. Allow several additional GiB for extracted files and intermediate tables. | Local CPU, bsdtar and C++17. The observed quote and forward directories occupied about 1.2 GiB and 838 MiB respectively. |
 | Recalibrate both numerical engines for 2010–2022 | 581.03 CPU hours across fits, equivalent to about 24 days of serial CPU time. | Mac and Linux CPU workers. Sum the cpu column in [the calibration ledger](evidence/calibration/fits.csv) and divide by 3,600. |
 | Generate development labels and retrain | Labels took about 35 seconds on six Mac processes. Training is a separate 19-trial search in two phases. | C++17 for new labels. Use Linux x86-64 and [training requirements](requirements-training.txt) for new fits. No comparable end-to-end training time was retained. |
 | Rebuild 2023 | 88.70 CPU hours across numerical starts. The MLP fitting and scoring pass used about 0.66 CPU hours. | Linux CPU workers. Sum the cpu fields of the starts in the [monthly archives](evidence/market23/archives.json). For the network use mlp_cpu in [the session receipts](evidence/market23/receipts.csv). Transfers and packaging are separate. |
 | Hedge and nested risk | The development base hedge ran in under two minutes distributed. Each confirmation experiment uses 120 blocks of 250 scenarios. | Twelve Linux CPU instances for the distributed base hedge, with collection on the Mac. For an estimate on another host, time a first batch of blocks, then scale by the remaining batches at the same concurrency. The base hedge timing excludes nested valuation. |
+| Simulation and exposure checks | 120 blocks of 250 paths. The sequential run with per-block checks and backup took about half an hour on macOS. | C++17 for new valuations. The saved replay uses the compact [ledger](extensions/evidence/17/controls.npz). |
 | Gaussian processes | About 80 seconds summed over the 28 reported fits, excluding input preparation and review. | Linux CPU, [fit diagnostics](extensions/evidence/12/diagnostics.csv). Six fits did not converge. |
 | Learned hedges | About 555 summed job seconds across 30 training and validation jobs. Transfer and evaluation are separate. | Linux CPU, [PyTorch environment](extensions/requirements-18.txt) for training only. |
 | SPY exercise | About 8.8 summed job hours for 204 monthly panels, excluding classifier fitting. | Linux CPU with C++17, [classifier environment](extensions/requirements-19.txt) and external sources for a fresh fit. |
@@ -129,6 +131,8 @@ Both intervals for the mean include zero. The 397 excluded paths contribute an a
 
 A simple change in exposure also moves the tail. Reducing every classical delta by 0.01 lowers net ES95 by USD 134.73 on all 30,000 paths. Increasing it by 0.01 raises ES95 by USD 156.35. These exploratory controls use the same transaction costs. The neural position varies with time and spot. The experiment cannot isolate why the MLP lowers ES95.
 
+**The ranking depends on the hedge.** In the [exploratory controls](notebooks/17_controls.ipynb), changing the grid from 30 to 120 steps while keeping daily trades moves the MLP minus classical ES95 gap by +1.47 USD [−4.03, +6.94] on 29,997 common paths. The absolute ES95 levels rise on the finer grid. In a separate 30-step comparison on 29,998 paths, the MLP reduces ES95 by 240.88 USD relative to the classical price delta. Against a Heston hedge that also accounts for spot–variance covariance, the MLP increases ES95 by **678.75 USD** [635.83, 719.48]. These are marginal paired bootstrap intervals. The projection targets instantaneous variance, so this experiment cannot establish a generally optimal hedge.
+
 The hedge required extrapolation beyond at least one training range for 233,146 of 900,000 decisions (25.9%). The MLP violated delta bounds on 20,255 paths at least once. At the highest strike (105% of initial spot), 8,147 of 30,000 day-ten MLP marks were negative. A lower static loss estimate can reflect underpricing. These risk-neutral simulations cannot establish a trading advantage or lower realised risk across dates.
 
 ## Local execution
@@ -148,7 +152,7 @@ Before executing any notebook the replay checks every file listed in the [eviden
 Run the core tests with the command above. For the additional review checks, use the base environment with a C++17 compiler.
 
 ```sh
-for suite in c04 evaluate18 fd19 gp12
+for suite in c04 diagnostic17 evaluate18 fd19 gp12
 do
     ./python.sh -m unittest discover -s extensions/tests -p "test_${suite}.py" || exit 1
 done

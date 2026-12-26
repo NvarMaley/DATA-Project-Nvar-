@@ -5,7 +5,7 @@
       "cells": 2
     },
     "notebooks/00_study.ipynb": {
-      "sha256": "f4e92554d7e1d88ed1ee09daf6044f04f1febc3bae3306b2a5ea425a3641768d",
+      "sha256": "405fde69a64182941c5f63ec7407b16f5b980c38079d08519042afb272f1b684",
       "cells": 2
     },
     "notebooks/01_calendar.ipynb": {
@@ -84,6 +84,10 @@
       "sha256": "f57baa2159e079d7c695fee194310da048c421dce77b6e693ca32408732d01f6",
       "cells": 13
     },
+    "notebooks/17_controls.ipynb": {
+      "sha256": "fe43404e8bf3765b4211bf734779c3b87530e37c8df0cb75df8579025c7119cf",
+      "cells": 4
+    },
     "notebooks/17_nested.ipynb": {
       "sha256": "09e452737882cc343b1a8fd98f11e87ae4031f112abaafed2ff0707a1a69455e",
       "cells": 5
@@ -125,7 +129,7 @@
       "cells": 7
     },
     "notebooks/25_reproduction.ipynb": {
-      "sha256": "b4a04dc9180d7eac82b0657a932e52d1e5f647dc55b5d1e60b8b1264b44e3aef",
+      "sha256": "2f7ec18f0ff41d51329c1687e7c5a0ab1df008ecc65d6416e160a66d299c0934",
       "cells": 5
     },
     "notebooks/C04_sensitivity.ipynb": {
@@ -146,6 +150,7 @@
     "extensions/evidence/12/n1024.npz": "d0136356af0ac52c1b8c11f72a09606824341dbf35c5598e08b562691f72f375",
     "extensions/evidence/12/n256.npz": "5a0f6718177be5891ff0a3bd545e7e4379cc74e6e770c73afe4479a37c6a986e",
     "extensions/evidence/12/n512.npz": "a04165d1e0c085e6bf3d19fc8bef1e793835a4c2e83e0f1ba2e49ab7b44debe2",
+    "extensions/evidence/17/controls.npz": "c3e5d4853ea86313d898a55b08aa6ae7d6b6f333e63e9bbad0932551a894f3d9",
     "extensions/evidence/18/checks.csv": "d7e14e2559acd9d8c335f5a0426a17cb5613b523a3d449d96b85ca5daa9cf9d0",
     "extensions/evidence/18/final.npz": "d1acca93e1962ace2dd60d347e35436d11e2f4712cf1c419bc7a442565bb2d21",
     "extensions/evidence/18/public.json": "67e1db9234519e52231dc03316bb29539798dc85c84a4e481c7414589228e6ee",
@@ -263,6 +268,7 @@
     "extensions/inputs/20b/sources.json": "cf055d42173849cc56c1bc65f4d889d5021a281ea2d16c2b0b433a04d503af24",
     "extensions/inputs/20b/vix_cboe.csv": "88988634ae8a9a98aea1e99396e1cc4c6bb1433e759f622ddd6a71e375deb976",
     "extensions/plans/12.md": "84541d199798b7d7bd5000f3b341f9a61f4c5692818b0830c120f48091e6ac22",
+    "extensions/plans/17-diagnostics.md": "a57a4d570751107a59b3fba0c5eac3f262acf5269854987ceea1aeca69313669",
     "extensions/plans/18a.md": "0e5311e94b611b5b64651079e7143e3c6d531a11a186f9f4ece4dbd705303ccb",
     "extensions/plans/18b.md": "5a9ca0a4d0529d46172cbda9c8569768a3e3fa3226e48082ad1c63c6e08be7f1",
     "extensions/plans/19-classification.md": "bb8a34c4b573d2799ac66fd5fb32e80b1dff198ddda955c9044f0e48bf328b2a",
@@ -270,12 +276,13 @@
     "extensions/plans/20a.md": "88b000cc0108362216918bc3ea1cb3d23bccd9a89c7035dd45ff0aa74f04c477",
     "extensions/plans/20b.md": "44ef1d03fd38287e4ad1d918f54309514fca2eb3c5cb14a9d0ec033e9145df93",
     "extensions/plans/C04.md": "0b24026b0ec1506e0b19985ec2a6559778dd5a49416679634965ebc244acc6ed",
-    "extensions/replay.json": "527e01b8149a9130662acd242116d9c0c2adccbe394e462758f47e1fb29b0054",
+    "extensions/replay.json": "9ce8629044ac5c4b0cadf9f46abefd46791d39d3fea87050447e228ad74d8bda",
     "extensions/requirements-18.txt": "23a1c8b8ef231e454a8d9c8dea6ffbff3aa4ff2dfe17db4d44b9735082c4868d",
     "extensions/requirements-19.txt": "be7edda87e8c47c9d00cda747773b55a3bf52662d8bbd5858c8204787c11e6ad",
     "extensions/scripts/basket20.py": "ddefd0516b44f2c05fe4f15c97fa22d4be72fffeb89bc73a3f0fd1e992fe5cf4",
     "extensions/scripts/c04.py": "37ed669117cac45ea241950d8c4aeeb2fecfa8bde5309359d3f38793adbfb340",
     "extensions/scripts/c04_panels.py": "03f48c8effd0ea0c91da134528adb5565a1f21357d30290e3b67763e125cde95",
+    "extensions/scripts/diagnostic17.py": "07f46f966be1d35224a84ce2aed67856b676a6e2480355b89d03a9ee22d4b941",
     "extensions/scripts/evaluate18.py": "a413197951f780c07d969c4462fd5f825cd8c675fe783a319a78ad812874750f",
     "extensions/scripts/exercise19.cpp": "17e8cb58e60607284f4f66dccddcc5f7ae6b9ed80b0240bdd7c6b2eaa9a06794",
     "extensions/scripts/exposure_audit.py": "421b515bbbc88512a71bd73152e312d2de0040e564a849821b7b49e8e334d8ad",
@@ -283,6 +290,7 @@
     "extensions/scripts/gp12.py": "0404cc0c86f7e2728290a10a6bef76f412676211abd0b1b58c1ade302ec5081a",
     "extensions/scripts/gp_core.py": "4bab50fb0588634c1f32a77d9f4b737afac5698795df1ac2f45a20f12c74457e",
     "extensions/scripts/learn19.py": "cacc461819341e4754191ca22ac4b650eba3c7d625f6e04b0709ab202d48bcd7",
+    "extensions/scripts/merge_diagnostic17.py": "eda5ae61531183201747355fd9424ef33571cbec98e76dbea9cf098857e23ef0",
     "extensions/scripts/mixture20.py": "4d30994dfa2614261048c0f6636dcc21a4a6f7ac782fb866fd1acb88de27ce84",
     "extensions/scripts/overlap19.py": "64bdcc762cc9c91c5a80ea20e1cbf095db3720cfd6560fdc511763da455ab497",
     "extensions/scripts/panel19.py": "e4cfe2427991b1961e5fc544f2cdfda2eb836b9632dc6a120b5bc698b52e0023",
@@ -296,6 +304,7 @@
     "extensions/scripts/review19.py": "7c92785b61702dd67c645a5789d204998eb4a135f287145d82433ea7e71493d7",
     "extensions/scripts/spy19.py": "3abd1b22347a334b666ee335317dfb85c2defdfd562fcde7670665893e5c926f",
     "extensions/tests/test_c04.py": "068def5ac072301abb465b1d2195eef512656eb571b1db07002e09495c33cda1",
+    "extensions/tests/test_diagnostic17.py": "fccb715e92c96ed69943cc26d9966089edc8a8378d0c58779c5699d6257fabba",
     "extensions/tests/test_evaluate18.py": "e0cd4462cc01af79f45e717b46b03614aeb6df8812ce26792002c51df9b46b06",
     "extensions/tests/test_fd19.py": "4614d252cf78468918ebcb9999352402932ed5a76f9acddffeeecee9fe2cad42",
     "extensions/tests/test_gp12.py": "b4f3c03411225fdb6a17ebeb71a30d92d9eaecd193fb021d71949065c6d39332",
