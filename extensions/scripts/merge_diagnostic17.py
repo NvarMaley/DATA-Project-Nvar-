@@ -146,9 +146,32 @@ def bumps(flags,diff,boundary):
     return pd.DataFrame(rows,columns=['Variance','Period','Decisions','Paired','Mixed retries','Median','P99','Max'])
 
 
+def check_archive(data):
+    """Check the compact replay independently of the local block directory."""
+    manifest=json.loads(str(data['manifest']))
+    require([x['job'] for x in manifest]==list(range(120)) and
+            len({x['sha256'] for x in manifest})==120 and
+            all(x['source']==str(data['source']) and len(x['sha256'])==64 and
+                all(c in '0123456789abcdef' for c in x['sha256']) for x in manifest),'Incomplete receipts')
+    loss,flags,diff,boundary,err=[data[k] for k in ('loss','flags','diff','boundary','error')]
+    require(loss.shape==(8,2,30000) and np.isfinite(loss[[0,1,3,5]]).all() and
+            not np.isinf(loss).any(),'Invalid loss panel')
+    require(err.shape==(8,) and np.isfinite(err).all() and ((err>=0)&(err<=1e-6)).all(),'Ledger discrepancies')
+    np.testing.assert_array_equal(data['seeds'],np.repeat([371005,371006,371007],10000))
+    require(flags.shape==(5,30000,30) and np.isin(flags,[0,1,2]).all() and
+            not (flags[0]==2).any(),'Invalid solver states')
+    require(boundary.dtype==bool and boundary.shape==diff.shape==(30000,30)
+            and not np.isinf(diff).any() and not (diff<0).any(),'Bump diagnostics')
+    np.testing.assert_array_equal(np.isnan(diff),(flags[:3]==2).any(0))
+    for policy,row in [(2,3),(4,4),(6,1),(7,2)]:
+        np.testing.assert_array_equal(np.isnan(loss[policy]),np.tile((flags[row]==2).any(1),(2,1)))
+
+
 def compare(result, filename):
     """Compare a new calculation with saved evidence without assuming identical build metadata."""
+    check_archive(result)
     with np.load(filename) as saved:
+        check_archive(saved)
         require(set(result)==set(saved.files),'Unexpected archive')
         for k in ('source','config','seeds','boundary'):
             np.testing.assert_array_equal(result[k],saved[k])
@@ -169,6 +192,7 @@ if __name__=='__main__':
     parser.add_argument('--compare',type=Path)
     args=parser.parse_args()
     result=assemble()
+    check_archive(result)
     if args.out.exists():
         compare(result,args.out)
     else:

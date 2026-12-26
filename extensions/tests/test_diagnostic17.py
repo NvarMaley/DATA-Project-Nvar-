@@ -31,15 +31,15 @@ class Diagnostics(unittest.TestCase):
 
     def test_platform_check(self):
         import io,json
-        manifest=json.dumps([dict(job=j,source='key',compiler='old') for j in range(120)])
-        original=dict(source='key',config='cfg',seeds=np.arange(3),boundary=np.zeros(2,bool),
-                      loss=np.zeros(3),diff=np.zeros(2),flags=np.zeros(4),error=np.zeros(2),manifest=manifest)
+        manifest=json.dumps([dict(job=j,source='key',compiler='old',sha256=f'{j:064x}') for j in range(120)])
+        original=dict(source='key',config='cfg',seeds=np.repeat([371005,371006,371007],10000),boundary=np.zeros((30000,30),bool),
+                      loss=np.zeros((8,2,30000)),diff=np.zeros((30000,30)),flags=np.zeros((5,30000,30),np.int8),error=np.zeros(8),manifest=manifest)
         buf=io.BytesIO()
         np.savez_compressed(buf,**original)
-        other=dict(original,manifest=manifest.replace('old','new'),loss=np.ones(3)*1e-8)
+        other=dict(original,manifest=manifest.replace('old','new'),loss=np.ones_like(original['loss'])*1e-8)
         buf.seek(0)
         m.compare(other,buf)
-        for k,bad in [('loss',np.ones(3)),('flags',np.full(4,2)),('error',np.full(2,1e-3)),('manifest','[]')]:
+        for k,bad in [('loss',np.ones_like(original['loss'])),('flags',np.full_like(original['flags'],3)),('error',np.full(8,1e-3)),('manifest','[]')]:
             with self.subTest(field=k),self.assertRaises((ValueError,AssertionError)):
                 buf.seek(0)
                 m.compare({**other,k:bad},buf)
