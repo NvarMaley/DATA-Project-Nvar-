@@ -135,3 +135,38 @@ def account(key,r):
     return dict(month=key,phase=p.phase(int(key[:4])),**counts,
                 failed=labels.get('-2',0),ambiguous=labels.get('-1',0),
                 hold=labels.get('0',0),exercise=labels.get('1',0),worker_seconds=r['seconds'])
+
+
+def precision_recall(tables):
+    """Draw descriptive evaluation curves with the fixed validation actions marked."""
+    from IPython.display import SVG,display
+    curves=tables['pr'].query("mask=='clear'")
+    points=tables['summary'].query("mask=='clear'")
+    parts=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 338" width="800" font-family="sans-serif" font-size="12" fill="#143343">',
+           '<rect width="800" height="338" fill="#fafaf8"/>',
+           '<text x="20" y="24" font-size="16" font-weight="bold">Exercise decisions · precision versus recall</text>',
+           '<text x="20" y="45">Clear quotes · circles mark the thresholds fixed on validation · dashed lines show prevalence</text>']
+    for x,side,name in [(54,-1,'Puts'),(442,1,'Calls')]:
+        parts.append(f'<text x="{x}" y="72" font-weight="bold">{name}</text>')
+        for fraction in [0,.25,.5,.75,1]:
+            a=x+310*fraction
+            b=280-194*fraction
+            parts.extend([f'<path d="M{x} {b}h310 M{a} 86v194" stroke="#d9e2e4"/>',
+                          f'<text x="{x-8}" y="{b+4}" text-anchor="end">{fraction:g}</text>',
+                          f'<text x="{a}" y="299" text-anchor="middle">{fraction:g}</text>'])
+        parts.append(f'<text x="{x+155}" y="324" text-anchor="middle">Recall</text>')
+        side_data=points[points.side==side].set_index('method')
+        prevalence=side_data.loc['tree','prevalence']
+        if np.isfinite(prevalence):
+            parts.append(f'<path d="M{x} {280-194*prevalence}h310" stroke="#546778" stroke-dasharray="5 4"/>')
+        for method,title,hue,dx in [('tree','Trees','#007266',145),('gp','GP','#b04319',250)]:
+            parts.append(f'<text x="{x+dx}" y="72" fill="{hue}" font-weight="bold">{title}</text>')
+            line=curves[(curves.side==side)&(curves.method==method)].sort_values('cut')
+            xy=line[['recall','precision']].dropna().to_numpy()
+            if len(xy):
+                coords=' '.join(f'{x+310*r:.2f},{280-194*q:.2f}' for r,q in xy)
+                parts.append(f'<polyline points="{coords}" fill="none" stroke="{hue}" stroke-width="2"/>')
+            r,q=side_data.loc[method,['recall','precision']]
+            if np.isfinite([r,q]).all():
+                parts.append(f'<circle cx="{x+310*r}" cy="{280-194*q}" r="5" fill="{hue}" stroke="white"/>')
+    display(SVG(''.join(parts)+'</svg>'))

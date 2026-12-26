@@ -89,17 +89,24 @@ Choose each side-specific action threshold by total validation regret over 2020�
 ('c',"""tables=review.classifiers(dest)
 model=json.loads((dest/'train/models.json').read_text())
 display(pd.read_csv(dest/'train/oof_counts.csv'))
-display(pd.DataFrame(model['fold']))
+display(pd.DataFrame(model['fold']).drop(columns='gp'))
+steps=pd.DataFrame([dict(last=fold['last'],**step) for fold in model['fold'] for step in fold['gp']])
+display(steps)
+for last,g in steps.groupby('last'):
+    assert list(g.epoch)==list(range(1,6)) and (np.diff(g['bound'])>=-1e-5).all()
+    print('Fit through',last,'· final change in variational mean',round(g.delta.iloc[-1],3))
+print('An improving bound over five updates does not establish convergence.')
 print('Frozen decision thresholds',json.loads((dest/'freeze/thresholds.json').read_text()))
 print('Validation SHA-256',review.p.digest(dest/'freeze/receipt.json'))
 display(tables['freeze']['summary'].query("mask=='clear'"))"""),
 ('m',r"""### 6 · Coverage and operating points
-Sides −1 and +1 denote puts and calls. Include the total number of ambiguous and numerically invalid rows along with known raw-feature support violations. Never count an absent class as proof of accuracy. The Brier score averages $(p-y)^2$. Precision and recall are undefined when the relevant denominator is zero. The threshold curve and binned reliability estimates use the evaluation data only for description."""),
+Sides −1 and +1 denote puts and calls. Include the total number of ambiguous and numerically invalid rows along with known raw-feature support violations. Never count an absent class as proof of accuracy. The Brier score averages $(p-y)^2$. Precision and recall are undefined when the relevant denominator is zero. The threshold curve and binned reliability estimates use the evaluation data only for description. Plot precision against recall at thresholds spaced by 0.001 and at the frozen decision threshold. Omit undefined points, including the marker when no exercise is predicted."""),
 ('c',"""e=tables['evaluate']
 display(e['coverage'].groupby(['side','decision']).sum(numeric_only=True))
 display(e['summary'].query("mask=='clear'"))
 display(e['reliability'].query("mask=='clear' and method!='never' and n>0"))
 display(e['pr'].query("mask=='clear' and method!='never' and cut in [0.1,0.25,0.5,0.75,0.9]"))
+review.precision_recall(e)
 q=e['summary'].query("mask=='clear'")
 chart({('Call' if row.side==1 else 'Put')+' · '+row.method:row.regret_mean for row in q.itertuples()},'One-step decision regret','USD per eligible contract, quote weighted')"""),
 ('m',"""### 7 · Paired inference
@@ -110,7 +117,31 @@ display(show[(show['mask']=='clear')|(show.block==5)])
 for row in show[(show['mask']=='clear')&(show.block==5)&(show.control=='never')].itertuples():
     print(('Call' if row.side==1 else 'Put'),row.method,'minus never in USD per contract',
           round(row.gap,5),'95% interval',round(row.lo,5),round(row.hi,5))"""),
-('m',"""### Scope of the conclusion
+('m',"""### 8 · Where the exercise rule breaks down
+
+Check the support of the fitted inputs before reading a pooled average. Compare the largest training spot encoded in feature three with the range on actual evaluation dates. Count distinct dates with any clear call exercise label and measure the share of total session-weighted regret concentrated on the ten most costly sessions. The concentration check describes the realised errors and does not select a policy."""),
+('c',"""coverage=e['coverage']
+with np.load(dest/'train/fit2019.npz',allow_pickle=False) as fitted:
+    top=np.exp(fitted['xmax'][2])
+spot=clock.loc[coverage.date.unique(),'close']
+print('Training maximum and evaluation range in USD',top,spot.min(),spot.max())
+print('Outside at least one training range',coverage.outside.sum(),'of',coverage.n.sum())
+calls=e['daily'].query("mask=='clear' and side==1 and n>0")
+for method,a in calls.groupby('method'):
+    daily=a.regret/a.n
+    print(method,len(a),'sessions,',int((a.tp+a.fn>0).sum()),'with positive labels,',
+          int(a.fp.sum()),'false positives, top-ten regret share',round(daily.nlargest(10).sum()/daily.sum(),3))
+display(t[(t.period!='all')&(t.block==5)&(t.weighting=='session')&(t['mask']=='clear')&
+          (t.control=='never')][['period','side','method','gap','lo','hi','holm']])"""),
+('m',"""### Interpretation of the recorded evaluation
+
+All 4,313,868 observations fall outside the training range in at least one feature. Spot alone explains this flag. The training maximum was USD 322.94 and the evaluation minimum was USD 467.28. The comparison measures extrapolation. No attempt was made to remove a feature or retune a threshold in response.
+
+For clear puts, the trees and GP reduced mean one-step regret relative to never exercising by about USD 1.20 and USD 0.80 per contract respectively, with equal weight per session. The GP minus tree difference was USD 0.40, with a five-session 95% interval from −0.07 to 0.72 and a Holm-adjusted p-value of 0.057. The evidence does not establish a put winner between the two learners. The tree comparison with never exercising is also less precise in 2025 alone.
+
+For clear calls, regret increased by USD 0.55 for trees and USD 9.24 for the GP. Only seven of 490 sessions contained any positive call labels. False exercise decisions were costly even though the probability scores appeared small in absolute terms. Restricting the comparison to uncensored contracts reduces the differences to USD 0.06 and USD 2.63, with adjusted p-values of 0.656 and 0.060. This sensitivity and the concentration of exercise dates limit inference about other years. Including ambiguous rows preserves the direction of the pooled comparisons under the chosen sign convention.
+
+### Scope of the conclusion
 This exercise asks how accurately a classifier can imitate a numerical decision. It cannot establish that a holder could have acted on these exact distributions. Future dividend surprises, transaction frictions, broker-specific exercise cutoffs and actual adjusted deliverables remain unobserved. Keep the evidence separate from inferences on European SPX pricing or hedge losses.""")]
 
 if __name__=='__main__':

@@ -1,6 +1,5 @@
 {
   "version": 1,
-  "release": "807db41",
   "paths": [
     "src",
     "config",
@@ -23,7 +22,9 @@
     "evidence/market23/sessions.csv",
     "evidence/hedge16.npz",
     "evidence/risk17.npz",
-    "evidence/8990e2ebcc33fbda9bb632f1849a2233eaac41e354d88209b0c4e21d8bf4a8c6"
+    "evidence/8990e2ebcc33fbda9bb632f1849a2233eaac41e354d88209b0c4e21d8bf4a8c6",
+    "extensions/evidence/19",
+    "extensions/inputs/19"
   ],
   "notebooks": {
     "extensions/notebooks/12_gp.ipynb": {
@@ -37,6 +38,10 @@
     "extensions/notebooks/18b_policy.ipynb": {
       "sha256": "855539565a86776351b5b3dbecda7dbf6429b2321760eb80870c2adb57f33712",
       "cells": 7
+    },
+    "extensions/notebooks/19_spy.ipynb": {
+      "sha256": "505d9c9f04e8ca168b4559f0ee15fe8da1db1fc66a5d072cb4697914713d61d1",
+      "cells": 10
     },
     "extensions/notebooks/20a_basket.ipynb": {
       "sha256": "52dd2fdfb929310cf914d17f2a889fb313030e91b759c222522431dcc415353d",

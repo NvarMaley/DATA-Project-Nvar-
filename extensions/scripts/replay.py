@@ -70,6 +70,19 @@ def checkout(destination,revision,paths):
                 archive.extract(item,destination,filter='data')
         if proc.wait():
             raise ValueError('Archive failed')
+    # macOS can generate AppleDouble metadata even for plain CSV files
+    # on exFAT. Keep it outside the data directories in this scratch tree.
+    if sys.platform=='darwin':
+        for name in expected:
+            target=destination/name
+            sidecar=target.with_name('._'+target.name)
+            if sidecar.is_file() and sidecar.relative_to(destination).as_posix() not in expected:
+                with sidecar.open('rb') as stream:
+                    if stream.read(4)!=bytes.fromhex('00051607'):
+                        raise ValueError('Unexpected metadata file')
+                held=destination/'.replay-metadata'/name
+                held.parent.mkdir(parents=True,exist_ok=True)
+                sidecar.rename(held)
     for name,expected_id in expected.items():
         raw=(destination/name).read_bytes()
         got=hashlib.new('sha1' if len(expected_id)==40 else 'sha256',
@@ -86,7 +99,19 @@ if __name__=='__main__':
     choice.add_argument('--revision',default='HEAD')
     parser.add_argument('--timeout',type=int,default=600)
     args=parser.parse_args()
-    manifest=json.loads((ROOT/'extensions/replay.json').read_text())
+    if args.working_tree:
+        manifest=json.loads((ROOT/'extensions/replay.json').read_text())
+    else:
+        # Pin the manifest to the same snapshot as the notebook bytes.
+        args.revision=subprocess.check_output(
+            ['git','rev-parse','--verify','--end-of-options',args.revision+'^{commit}'],
+            cwd=ROOT,text=True).strip()
+        source=args.revision
+        # The first five notebooks predate their manifest by one release.
+        if source=='807db418b7eea9d3cc0906a671cafba79d8fe4c4':
+            source='853e34a19955b1d545a1346958048a98f6a76d0e'
+        manifest=json.loads(subprocess.check_output(
+            ['git','show',source+':extensions/replay.json'],cwd=ROOT))
     paths=manifest['paths']+list(manifest['notebooks'])
     if manifest['version']!=1 or not manifest['notebooks'] or any(
             Path(k).is_absolute() or '..' in Path(k).parts for k in paths):
