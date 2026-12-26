@@ -25,7 +25,7 @@ Read [the worked protocol](docs/WORKED_PROTOCOL.md), [evidence boundaries](docs/
 
 ## Start from an empty checkout
 
-Use **Python 3.12**. To reconstruct the [09 baseline](executed/09_calibration.ipynb) table from the recorded aggregates, run the following from the repository root. The script needs only Python's standard library, typically under one second locally. It checks the public source and execution hashes, reconciles the calibration counts and writes validation09.csv and validation09.md under runs/offline09/. It cannot reconstruct individual market observations or verify the open C04 fits.
+Use **Python 3.12**. To reconstruct the [09 baseline](executed/09_calibration.ipynb) table from the recorded aggregates, run the following from the repository root. The script needs only Python's standard library, typically under one second locally. It checks the public source and execution hashes, reconciles the calibration counts and writes validation09.csv, cost09.csv and validation09.md under runs/offline09/. It cannot reconstruct individual market observations or verify the open C04 fits.
 
     python3 -I scripts/review09.py
 
@@ -49,6 +49,9 @@ Use Python 3.12.6 and a compatible local virtual environment. For the preparatio
 A fresh kernel starts for each stage. Source notebooks stay clean. Local receipts and executed copies go to runs/preparation/. The metadata-only command ./check.sh additionally requires the nine private local files and matching installed packages. It checks file presence, not content. No preparation command accepts a scientific run request.
 
 ## Resources and scope
+
+**Measured stage 09 baseline.** Each engine used 9,402 optimisation starts. Reconstructing the aggregate timing table with the public review script yields about 373.09 CPU hours for the guarded engine and 207.94 for the scalar engine. These totals include unsuccessful starts. They exclude the sensitivity ledger, transfers, verification and unrelated sessions. The engines did different amounts of work. These totals alone cannot support a speedup claim. The calibration fleet uses six 16-vCPU servers, six 4-vCPU servers and seven low-priority Mac workers. The fast example runs locally with one numerical thread.
+
 
 Initial machine: Apple M1, 8 cores, 16 GiB memory, roughly 15 GiB free disk at inventory. Allow minutes for the preparation replay, excluding environment installation. The independent review uses no GPU or vendor data. The full inventory, quote and calibration notebooks require authorised inputs. Full empirical runtime, workspace quotas, storage and software portability require a pilot before sign-off. The base calibration budget can reach 3,138,300 surface evaluations before sensitivity analysis. At the largest proposed inner count, one nested replication contains 122,880,000 conditional paths per position. Publish actual runtime, machine and reproduction exceptions before submission. Neither cap nor skip work silently.
 

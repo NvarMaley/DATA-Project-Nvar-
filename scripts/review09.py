@@ -47,6 +47,8 @@ def extract(root=ROOT):
             or ledger['attempts']!=3*ledger['eligible'] or ledger['actual']>ledger['requests']
             or ledger['pending']!=0 or ledger['full'] is not True):
         raise ValueError('Incomplete base calibration')
+    receipts=cost_rows(stream,ledger)
+    ledger['cost_rows']=receipts
     summary={}
     for line in stream.splitlines():
         if not line.rstrip().endswith('eligible compatible'):
@@ -76,6 +78,36 @@ def extract(root=ROOT):
     return ledger,[summary[k] for k in sorted(summary)]
 
 
+def cost_rows(stream,ledger):
+    """Parse the complete three-exit CPU table and reconcile it with the ledger."""
+    tables=stream.split('CPU_seconds')
+    if len(tables)!=2:
+        raise ValueError('One cost table required')
+    result=[]
+    engine=None
+    for line in tables[1].strip().splitlines()[1:7]:
+        parts=line.split()
+        if len(parts)==6:
+            engine=parts.pop(0)
+        if engine not in ('guarded','scalar') or len(parts)!=5:
+            raise ValueError('Unexpected cost table layout')
+        status=parts[0]
+        attempts,calls,requests=map(int,parts[1:4])
+        cpu=float(parts[-1])
+        if (not math.isfinite(cpu) or cpu<0 or min(attempts,calls,requests)<0
+            or calls>requests or calls>100*attempts):
+            raise ValueError('Invalid cost record')
+        result.append(dict(engine=engine,status=status,starts=attempts,
+                           physical=calls,requests=requests,cpu_seconds=cpu))
+    keys={(e,k) for e in ('guarded','scalar') for k in ('budget','converged','numerical')}
+    if {(r['engine'],r['status']) for r in result}!=keys:
+        raise ValueError('Incomplete cost breakdown')
+    for field,key in [('starts','attempts'),('physical','actual'),('requests','requests')]:
+        if sum(r[field] for r in result)!=ledger[key]:
+            raise ValueError('Cost mismatch: '+field)
+    return result
+
+
 def build(folder,root=ROOT):
     receipt,rows=extract(root)
     folder.mkdir(parents=True,exist_ok=True)
@@ -83,6 +115,11 @@ def build(folder,root=ROOT):
         writer=csv.DictWriter(stream,fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
+    cost=receipt['cost_rows']
+    with (folder/'cost09.csv').open('w',newline='') as stream:
+        writer=csv.DictWriter(stream,fieldnames=list(cost[0]))
+        writer.writeheader()
+        writer.writerows(cost)
     lines=['# Calibration validation, 2020–2022','',
            'Source: executed/09_calibration.ipynb, public aggregate output. This is a review of the baseline only.',
            'MAE uses index points. Coverage divides priced sessions by observed sessions. Populations differ across engines.',
@@ -93,6 +130,14 @@ def build(folder,root=ROOT):
         lines.append('| {engine} | {mode} | {priced} / {observed} | {coverage:.2%} | {mae:.4f} | {rmse:.4f} |'.format(**row))
     lines+=['','The ledger records {attempts:,} starts, {actual:,} physical evaluations and {requests:,} requests.'.format(**receipt),
             'Sensitivity results (C04) are outside this baseline table.']
+    lines+=['','## Recorded baseline processor use','',
+            '| Method | Restarts | Physical calls | CPU hours |',
+            '|---|---:|---:|---:|']
+    for engine in ('guarded','scalar'):
+        entries=[r for r in cost if r['engine']==engine]
+        hours=sum(r['cpu_seconds'] for r in entries)/3600
+        lines.append(f"| {engine} | {sum(r['starts'] for r in entries):,} | {sum(r['physical'] for r in entries):,} | {hours:.2f} |")
+    lines+=['','CPU hours sum per-start process time from displayed, rounded values. They exclude C04 and do not measure elapsed time or a matched speed ratio.']
     (folder/'validation09.md').write_text('\n'.join(lines)+'\n')
     print('\n'.join(lines))
 

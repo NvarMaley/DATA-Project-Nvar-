@@ -34,3 +34,13 @@ class Review(unittest.TestCase):
             target.write_text(target.read_text()+' ')
             with self.assertRaisesRegex(ValueError,'drift'):
                 extract(folder)
+
+    def test_per_engine_costs(self):
+        ledger,_=extract()
+        rows=ledger['cost_rows']
+        self.assertEqual(len(rows),6)
+        self.assertEqual(sum(r['physical'] for r in rows),ledger['actual'])
+        for name in ['guarded','scalar']:
+            subset=[r for r in rows if r['engine']==name]
+            self.assertEqual(sum(r['starts'] for r in subset),9402)
+            self.assertGreater(sum(r['cpu_seconds'] for r in subset),0)
