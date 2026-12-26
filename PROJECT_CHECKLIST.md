@@ -265,6 +265,8 @@
 
 ## [16_hedging](notebooks/16_hedging.ipynb) — Matched cash ledgers
 
+**Preparation evidence.** [Executed ledger rehearsal](executed/16_hedging.ipynb) balances a worked example and two invented holdings on 30,000 paired paths at three resolutions. H01–H04 remain subject to the approved initial state, all three independent engines and the matched loss ledger.
+
 - [ ] **H01** Define the self-financing ledger.
   - Hand-calculate opening, rebalancing, dividends, interest, fees, payoff and liquidation. Show premium-only and delta-only perturbations separately. Require zero fees at rate zero.
 - [ ] **H02** Simulate independent matched paths.

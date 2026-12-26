@@ -99,9 +99,9 @@
   },
   {
     "notebook": "16_hedging.ipynb",
-    "source_sha256": "fc33c7547b4152c1f74be1467b9edbc72155cacdd928be48e5a2a4d97f2d508a",
-    "public_sha256": "55585fbb9d99b395c93f47729ac9802ecf46b6bfedb23f4221262858e4885e63",
-    "code_cells": 5,
+    "source_sha256": "0dee4d5e62e87b9ec6b54dac3f02578d94703d87087e040f8d75994912ebe5e9",
+    "public_sha256": "ef7ef462e33fcbc60d1b77e42f39e9a0896680d4c4a7d35cc00825dc8b0a0d4a",
+    "code_cells": 7,
     "scientific_result": false
   },
   {
