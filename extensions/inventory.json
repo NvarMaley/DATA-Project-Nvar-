@@ -69,8 +69,8 @@
       "cells": 3
     },
     "notebooks/15_evaluation.ipynb": {
-      "sha256": "410140c7824d58cf0ce6c506cafdade81bf8ee7aafd66aaf56be9376f059b77c",
-      "cells": 4
+      "sha256": "ffa5a26a5bc3692d8b3810962c1e76718e72d918b8c0cfe45e0068452e97fdaf",
+      "cells": 5
     },
     "notebooks/15_market.ipynb": {
       "sha256": "e3e651fcd7875aae8d97bb959e0081173a00974644f3daee2b20a8a48fce9f24",
@@ -81,8 +81,8 @@
       "cells": 6
     },
     "notebooks/17_confirmation.ipynb": {
-      "sha256": "09ab0abe8e3c9477e13bbd57c99b4f65edc84d2be2f4443d0f61689c75a049ed",
-      "cells": 11
+      "sha256": "f57baa2159e079d7c695fee194310da048c421dce77b6e693ca32408732d01f6",
+      "cells": 13
     },
     "notebooks/17_nested.ipynb": {
       "sha256": "09e452737882cc343b1a8fd98f11e87ae4031f112abaafed2ff0707a1a69455e",

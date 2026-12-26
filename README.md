@@ -112,9 +112,9 @@ The [19 fitted models](evidence/mlp/checksums.json) are scientific outputs. Each
 | Shared parameters | +0.992 [0.909, 1.098] | +1.017 [0.924, 1.129] |
 | Separate fits | +0.484 [0.394, 0.597] | +0.519 [0.421, 0.633] |
 
-The 2023 score set contains 823,762 quoted sides. Of these, 823,540 have paired prices and 803,895 also satisfy the compatibility screen. The latter is conditional on the observed quote. This is a comparison on held-out contracts within a session, not a forecast from the preceding close. The shared-parameter daily gap has strong persistence (lag-one correlation 0.856). Increasing the primary block length from five to twenty sessions gives [0.869, 1.190] points for the full year. These intervals do not capture uncertainty over future market regimes.
+The 2023 score set contains 823,762 quoted sides. Of these, 823,540 have paired prices and 803,895 also satisfy the compatibility screen. The latter is conditional on the observed quote. This is a comparison on held-out contracts within a session, not a forecast from the preceding close. The shared-parameter daily gap has strong persistence (lag-one correlation 0.856). Increasing the primary block length from five to twenty sessions gives [0.869, 1.190] points for the full year. At forty sessions the exploratory block interval is [0.894, 1.224] and the corresponding Bartlett HAC interval is [0.813, 1.170]. The sign persists, but only about six nominal blocks remain. These intervals do not capture uncertainty over future market regimes.
 
-Both numerical methods had a full-year MAE of 1.710 points. The network's error was 2.702 points at shared parameters and 2.194 after fitting its five inputs. The reported intervals use paired five-session blocks. A usable fit can reach the optimisation budget. The selected MLP fit did so on 27 days and each numerical method on one day. The notebook checks the 221 dates with joint convergence separately. Midpoint agreement and simulated hedge losses answer different questions.
+Both numerical methods had a full-year MAE of 1.710 points. The network's error was 2.702 points at shared parameters and 2.194 after fitting its five inputs. The table uses paired five-session blocks. A usable fit can reach the optimisation budget. The selected MLP fit did so on 27 days and each numerical method on one day. The notebook checks the 221 dates with joint convergence separately. Midpoint agreement and simulated hedge losses answer different questions.
 
 ## Conditional hedge result
 
@@ -126,6 +126,8 @@ The [post-freeze simulation](notebooks/17_confirmation.ipynb) uses the first eli
 | MLP minus classical Heston, all paths | 30,000 | +2.33 [−1.68, +6.50] | −240.88 |
 
 Both intervals for the mean include zero. The 397 excluded paths contribute an average MLP minus classical difference of +USD 223.60. The mean changes sign, so a reduction in average loss is unsupported. Each interval uses 2,000 paired resamples within hedge streams. Uncertainty is conditional on the fitted model, scenario and available paths.
+
+A simple change in exposure also moves the tail. Reducing every classical delta by 0.01 lowers net ES95 by USD 134.73 on all 30,000 paths. Increasing it by 0.01 raises ES95 by USD 156.35. These exploratory controls use the same transaction costs. The neural position varies with time and spot. The experiment cannot isolate why the MLP lowers ES95.
 
 The hedge required extrapolation beyond at least one training range for 233,146 of 900,000 decisions (25.9%). The MLP violated delta bounds on 20,255 paths at least once. At the highest strike (105% of initial spot), 8,147 of 30,000 day-ten MLP marks were negative. A lower static loss estimate can reflect underpricing. These risk-neutral simulations cannot establish a trading advantage or lower realised risk across dates.
 
