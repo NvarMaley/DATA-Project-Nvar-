@@ -36,7 +36,7 @@ See the [scope and interpretation rules](SCOPE.md).
 - [x] 21 · [Grouped SHAP](notebooks/21_shapley.ipynb) for network errors and background sensitivity.
 - [x] 22 · [Audit](notebooks/22_audit.ipynb) completed for development and synthetic tests. Confirmation and annual reserved market results checked.
 - [x] 23 · [Tables and figures](notebooks/23_exhibits.ipynb) generated for development and synthetic tests. Includes confirmation and 2023 results.
-- [ ] 25 · [Reproduction guide](notebooks/25_reproduction.ipynb). The initial 20 notebooks passed a clean checkout replay. Repeat with the completed release.
+- [x] 25 · [Reproduction guide](notebooks/25_reproduction.ipynb). Replayed all 25 notebooks from a separate GitHub checkout on macOS. Reconciled 874 evidence files and restored the annual market archives to an empty directory. Reaggregation reproduced the published table hashes.
 - [ ] 24 and 26 · Author responsibilities include the English SIAM paper, tool disclosure, presentation and submission.
 
 ## Interpretation
