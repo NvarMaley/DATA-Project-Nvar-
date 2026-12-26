@@ -10,6 +10,8 @@ Start with [SPX pricing, hedging and tail losses](notebooks/00_study.ipynb). The
 
 [ANN01 · Heston equation constraints](notebooks/ANN01_pinn.ipynb) compares 15 synthetic fits on one fixed law. The equation residual fell while price and delta errors rose in all three matched initialisations at weight 1. The [protocol](plans/ANN01_pinn.md) and notebook include saved replay and full reconstruction instructions. This experiment has no role in model selection, SPX evaluation or hedging conclusions. Run it separately from the study replay below.
 
+[ANN02 · Thirty Heston calibrations](notebooks/ANN02_regimes.ipynb) repeats the five-arm design with 450 fits across three prior VIX groups. The weight-one equation penalty increased date-average price and delta errors on all 30 dates, with exceptions for individual initialisations. The [study plan](plans/ANN02_regimes.md) fixes comparisons and sensitivity checks. The notebook verifies the source dates and saved comparisons and includes a sequential reconstruction command. Read both appendices as conditional synthetic evidence.
+
 ## Reproduce the reviewed studies
 
 Use Python 3.12 with the [root dependencies](../requirements.txt). From a clean checkout of this branch run the following commands. They verify the published notebooks and execute each in a separate fresh kernel on one machine. No cloud accounts are needed.
