@@ -40,6 +40,32 @@ display(shown[['sample','window','days','gap','lo','hi','descriptive']].round(5)
 
 [Delta hedging](../../notebooks/16_hedging.ipynb), [nested risk](../../notebooks/17_nested.ipynb) and [the frozen comparison](../../notebooks/17_confirmation.ipynb) provide the economic evidence. Read the matched denominator, bootstrap intervals and extrapolation diagnostics together. Ten-day portfolio risk and the primary hedge-loss tail are separate outcomes.
 
+For one short ATM call, compare net losses with daily rebalancing and a one-basis-point fee. Each resample keeps the same paths across engines and the original size of each simulation stream. Rank the worst 5% of losses separately for each method. Fractional weight at the tail boundary keeps the mass exactly at 5%. The interval measures simulation variability under one risk-neutral calibration, not uncertainty over future markets."""),
+('c',"""import numpy as np, json
+from spxv2.hedge_review import upper_mean
+rule=json.loads((root/'config/evaluation.json').read_text())['confirmation']
+file=root/'evidence/confirmation/hedge16.npz'
+exposure_audit.verify(file,'b5dece51576a1a06bb677e826cdfe0929f8902851aef6d902521788f51b0e6b9')
+with np.load(file,allow_pickle=False) as h:
+    net=h['losses'][:,0,1]
+    keep=np.isfinite(net).all(axis=0)
+    losses=net[:,keep]
+    streams=h['seeds'][keep]
+groups=[np.flatnonzero(streams==s) for s in rule['hedging_seeds']]
+assert sum(map(len,groups))==keep.sum()==29603 and keep.size==rule['paths']
+rng=np.random.default_rng(rule['bootstrap'])
+def gap(x):
+    return upper_mean(x[2],.95)-upper_mean(x[1],.95)
+estimates=[]
+for _ in range(2000):
+    draw=np.concatenate([rng.choice(g,len(g),replace=True) for g in groups])
+    estimates.append(gap(losses[:,draw]))
+result=np.r_[gap(losses),np.quantile(estimates,[.025,.975])]
+np.testing.assert_allclose(result,[-240.597972,-255.821403,-224.783047],atol=1e-5,rtol=0)
+print('Matched paths',keep.sum(),'of',keep.size)
+print('MLP minus optimised ES95, USD per contract and paired 95% interval',result.round(2))"""),
+('m',"""On the 29,603 matched paths, the MLP reduced simulated 95% Expected Shortfall by USD 240.60 per contract relative to optimised Heston. The paired interval for MLP minus optimised Heston is −255.82 to −224.78 USD. This is compatible with worse price accuracy. A tail loss depends on the hedge positions along each path. The mean loss difference is much smaller and changes sign in the all-path comparison with classical Heston. The result does not establish lower realised risk.
+
 The [LSTM](18a_lstm.ipynb) and [reinforcement learning](18b_policy.ipynb) studies change the hedge decision itself. The comparison uses 29,603 matched paths out of 30,000 and one calibration date. The MSE control outperformed the tail-trained LSTM in the recorded tail comparison. Reinforcement learning showed greater seed sensitivity. Neither experiment isolates replacement of the pricing engine.
 
 ### 5. Transfer limits

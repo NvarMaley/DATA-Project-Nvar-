@@ -41,8 +41,8 @@
   ],
   "notebooks": {
     "extensions/notebooks/00_study.ipynb": {
-      "sha256": "8ece5a4da795098e3d784e28cc5bd65c8848a3aa53188ce1c85c8912783845ae",
-      "cells": 1
+      "sha256": "7417f8e630951db653938b06ace4ed00619bf9c7827384debf06310322bcfd95",
+      "cells": 2
     },
     "extensions/notebooks/12_gp.ipynb": {
       "sha256": "55f9bd12f501e5ca441a2e23cd2ba73261a235cf1379e9526297e217f866f71c",
