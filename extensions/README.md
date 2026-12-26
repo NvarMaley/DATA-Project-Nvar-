@@ -1,0 +1,32 @@
+# Exploratory studies · SPX Heston
+
+This branch extends submission commit 2694cdda41a97f5483b78ff17dde5779206b2848. Everything outside this directory stays frozen. The public submission remains independently runnable. None of the extensions has passed final acceptance yet. The 2023 outcomes are already known. No new result is a blind confirmation, and no new choice may change release G1 or use its evaluation data for tuning.
+
+## Dependency graph and acceptance register
+
+Read each plan in order. Every listed subtask starts pending unless marked otherwise. A prerequisite means verified output, never just existence. Plans preserve the archived study identifiers. All share the exit checks below.
+
+| ID and plan | Verified upstream inputs required | Output to review | Status |
+|---|---|---|---|
+| [C04](plans/C04.md) | 02, 05, 06, 09 | paired sensitivity ledger, failures and intervals | partial historical evidence |
+| [12](plans/12.md) | 06, 10, 11 | GP price, derivative and uncertainty panels | pending |
+| [13](plans/13.md) | 09, 11, 12 | equal-cost search traces and scores | waiting for 12 |
+| [18a](plans/18a.md) | 16, 17 | recurrent and memory-free losses | pending |
+| [18b](plans/18b.md) | 16, 17 and shared 18a ledger | policy losses and diagnostics | waiting for ledger |
+| [19](plans/19.md) | 00 and independent SPY sources | theoretical decisions and regret | source audit |
+| [20a](plans/20a.md) | 08 | gradient spectrum and prediction errors | pending |
+| [20b](plans/20b.md) | 02, 09, 16, 17 | mixture and conditional diagnostics | pending |
+| [21](plans/21.md) | 11, 13, 17 | four-module risk game or documented identification failure | waiting for 13 |
+
+C04, 12, 18a, 19, 20a and 20b have independent starting points. Prioritise paired hedge risk and numerical robustness. Do not require C04 to train another method. Reuse the existing 19 development fits, calibration panels, 30,000 simulated paths with 29,603 complete three-way matches, original risk and market evaluations where compatible. Never substitute the existing feature attribution for a module switch or the old VIX split for a mixture. The archived notebooks are specifications, not executed evidence.
+
+## Common gates
+
+- [ ] X01 · For each plan verify SHA-256 inputs, source versions, data types, date coverage, counts before and after filtering, units and exclusion reasons. Check the G1 release hash 22014c4eb8f2056f676000f114d519e557d608820ce054f8e58ee15c6540a415. Preserve 2010–19 fitting, 2020–22 validation and 2023 evaluation for SPX. Keep simulation groups disjoint.
+- [ ] X02 · Freeze budgets and random streams before evaluation. Use unique stage, configuration, date/group and seed keys, record dependencies, code/environment versions and timings. Verify complete atomic results on retrieval and backup before reuse. Retain numerical failures separately from infrastructure retries.
+- [ ] X03 · Compare like-for-like masks and denominator loss. For market comparisons report session-equal and quote-weighted results, years, lag-one correlation and 2,000 paired moving-block replicates (5 sessions, 10/20 sensitivity), within year and uninterrupted runs proportional to eligible length. Tabulate short segments separately. Use 95% intervals and raw and Holm-adjusted tests within each endpoint family. For simulations preserve groups within seed, rerank tails and show extrapolation. Insufficient support means no inference. No equivalence claim based on a null test.
+- [ ] X04 · Require two independent reviews, explicit failures, negative results and economic interpretation. Review relevance to the main question separately from code validity. A secondary experiment can remain outside the paper.
+- [ ] X05 · Provide a standalone executed English notebook per study with theory, input audit, calls to shared Python, figures, tables, limitations, quick replay and full reconstruction. Test clean kernels on macOS and Linux, then Nuvolos when available. Record timings, hardware and dependencies. Exclude caches, credentials and operational files. Document any external acquisition steps.
+- [ ] X06 · Verify the remote branch, restore its backup and recheck original submission before recommending integration.
+
+Use the [ADA project requirements](https://unil-ada.github.io/materials/project/project-requirements.pdf) and lectures 3, 4, 6–8 and 10–13. OpenAI Codex assisted with planning, implementation and checks. The author remains responsible for review, final disclosure, paper, video and submission.
