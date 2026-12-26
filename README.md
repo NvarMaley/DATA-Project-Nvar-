@@ -48,3 +48,13 @@ With the virtual environment active, run `./python.sh scripts/hedge16.py --count
     ./python.sh scripts/ledger16.py
 
 The recorded calculation used 120 disjoint blocks of 250 paths on 12 Linux CPU instances. Six had 16 vCPUs each and six had four each. The Mac collected and checked all blocks against regenerated paths. The distributed calculation and collection took under two minutes. A four-worker run can take several minutes. The primary interval applies to simulated paths under the specified calibration. Three guarded evaluations failed and their path identifiers are shown. Raw test data are outside this development analysis.
+
+## Rebuild the grid checks and nested development experiment
+
+Run the following after the base hedge calculation. Rebalancing stays daily as the simulation grid changes. The nested experiment uses independent day-10 states for the short call and the ladder. The saved notebooks read the merged archives. The full rebuild uses 120 blocks per configuration and requires a C++17 compiler.
+
+    ./python.sh scripts/paths16.py 0 120 --grid 60 --workers 4
+    ./python.sh scripts/paths16.py 0 120 --grid 120 --workers 4
+    ./python.sh scripts/grid16.py
+    ./python.sh scripts/risk17.py 0 120 --workers 4
+    ./python.sh scripts/merge17.py

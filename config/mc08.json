@@ -1,0 +1,10 @@
+{
+  "root": 271013,
+  "stage": 8,
+  "pilot_pairs": 2048,
+  "replicates": 4,
+  "steps": [32, 64, 128, 256],
+  "paths": [4096, 16384, 65536],
+  "scenarios": ["base", "zero", "constant", "wing", "stress"],
+  "phases": {"pilot": 1, "production": 2, "timing": 3, "bump": 4}
+}

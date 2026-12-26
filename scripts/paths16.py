@@ -23,7 +23,7 @@ def resources():
     return ScalarCompiler(), reload_trial(ROOT/'evidence/mlp/14.npz'), parameters()
 
 
-def run(job):
+def run(job, grid=30):
     if not 0 <= job < 120:
         raise ValueError('Unexpected path range')
     seed_index, block = divmod(job,40)
@@ -31,7 +31,10 @@ def run(job):
     compiler, model, params = resources()
     seed = SEEDS[seed_index]
     # Draw the identical prefix of the seed stream, then retain this block only.
-    steps, spots, raw = next(coupled_paths(SPOT,params,RATE,CARRY,seed,start+WIDTH))
+    # Refine only simulation. Hedge at the same daily times on each grid.
+    steps, spots, raw = next(item for item in coupled_paths(SPOT,params,RATE,CARRY,seed,start+WIDTH) if item[0]==grid)
+    spots,raw=spots[:,::grid//30],raw[:,::grid//30]
+    steps=30
     spots, raw = spots[start:], raw[start:]
     delta = np.full((3,WIDTH,steps),np.nan)
     rejected = np.zeros((2,WIDTH,steps),bool)
@@ -68,7 +71,8 @@ def run(job):
             rejected[:,:,0]=rejected[:,0:1,0]
             retry[:,0]=retry[0,0]
             fallback[:,0]=fallback[0,0]
-    path=ROOT/'runs/development16'/f'{job:03d}.npz'
+    folder='development16' if grid==30 else f'grid{grid}'
+    path=ROOT/'runs'/folder/f'{job:03d}.npz'
     tmp=path.with_suffix('.pending')
     with tmp.open('xb') as stream:
         np.savez_compressed(stream,seed=seed,start=start,spots=spots,variance=raw,
@@ -83,10 +87,11 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('first',type=int)
     parser.add_argument('stop',type=int)
+    parser.add_argument('--grid',type=int,choices=(30,60,120),default=30)
     parser.add_argument('--workers',type=int,default=1)
     args=parser.parse_args()
     BASE.mkdir(parents=True,exist_ok=True)
-    (ROOT/'runs/development16').mkdir(exist_ok=True)
+    (ROOT/'runs'/('development16' if args.grid==30 else f'grid{args.grid}')).mkdir(exist_ok=True,parents=True)
     with ProcessPoolExecutor(args.workers) as pool:
-        for job in as_completed([pool.submit(run,i) for i in range(args.first,args.stop)]):
+        for job in as_completed([pool.submit(run,i,args.grid) for i in range(args.first,args.stop)]):
             print(job.result(),flush=True)
