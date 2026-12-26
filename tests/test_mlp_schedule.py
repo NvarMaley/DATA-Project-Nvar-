@@ -65,6 +65,40 @@ class Schedule(unittest.TestCase):
                 ledgers.append([{k:v for k,v in row.items() if k!='seconds'} for row in rows])
             self.assertEqual(*ledgers)
 
+    def test_resume_integrity(self):
+        with TemporaryDirectory() as root:
+            directory = Path(root)/'models'
+            def run(resume):
+                return schedule(*self.parts, directory, rehearsal=True,
+                                fit=fixture_trial, resume=resume)
+            initial = run(False)
+            self.assertEqual(initial, run(True))
+            self.parts[0]['price'][0,0] += 1
+            with self.assertRaisesRegex(ValueError, 'inputs'):
+                run(True)
+            self.parts[0]['price'][0,0] -= 1
+            (directory/'19.npz').write_bytes(b'corrupt')
+            with self.assertRaisesRegex(ValueError, 'digest'):
+                run(True)
+
+    def test_interrupted_run(self):
+        calls = []
+        def interrupted(train, validation, trial, **kwargs):
+            calls.append(trial.id)
+            if len(calls)==4:
+                raise InterruptedError()
+            return fixture_trial(train, validation, trial, **kwargs)
+        with TemporaryDirectory() as root:
+            directory = Path(root)/'models'
+            with self.assertRaises(InterruptedError):
+                schedule(*self.parts, directory, rehearsal=True, fit=interrupted)
+            rows, winner = schedule(*self.parts, directory, rehearsal=True,
+                                    fit=interrupted, resume=True)
+            self.assertEqual(len(rows), 19)
+            self.assertIsNone(winner)
+            self.assertEqual(calls[:5], [1,2,3,4,4])
+            self.assertEqual(len(calls), 20)
+
     def test_worker_limits(self):
         with TemporaryDirectory() as root:
             for workers in (True, 0, 11, 2.5):
