@@ -1,0 +1,41 @@
+{
+  "assignment": {
+    "a": [
+      2,
+      3,
+      0,
+      1
+    ],
+    "c": [
+      4
+    ],
+    "e": [
+      7,
+      8,
+      5,
+      6
+    ],
+    "i": [
+      12,
+      13,
+      10,
+      11
+    ],
+    "k": [
+      9
+    ],
+    "l": [
+      14
+    ]
+  },
+  "pins": {
+    "evidence/pinn/train.npz": "2460cbe92971237c14301b55c1b9a7336933e9f68756fcfad508dcc1e7532048",
+    "plans/ANN01_pinn.md": "ab63dd43d9319a9c9c21ef44fe32512ae31926f41cc66818f24a1166f20d0179",
+    "scripts/pinn_data.py": "f004f45408dcfb03a4e58105125ce24ad7d2e820eed324172b229cc609590101",
+    "scripts/pinn_train.py": "3ecd8f5c0225a257bfc155ee3ddf673396cd6ca832a18c5fc8685d13893574d1",
+    "tests/test_pinn_train.py": "5c0553d6ee0f28e89cc9a56972b0856ad47f34ae6eba8c57e73020df94712b0b"
+  },
+  "steps": 2000,
+  "trial_count": 15,
+  "worker_limit": 4
+}
