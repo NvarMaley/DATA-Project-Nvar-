@@ -10,6 +10,8 @@ Start in the repository root with the environment described in README. Run `./py
 
 Run `./python.sh scripts/clean_audit.py` from a committed checkout using the installed environment. It clones the current branch into an empty directory, isolates the home directory, disables user-site imports and omits private archives and previous runs. It attempts the first ten stages separately in the specified order and records every failure in runs/review/clean-clone.json. This diagnostic returns a non-zero exit when a notebook fails. No step installs missing data, hides failures or opens the reserved market partition.
 
+For the public route only, run `./python.sh scripts/clean_audit.py --public`. On a second empty local clone, the index check took 1.55 seconds, the baseline extraction 0.13 seconds and the independent 09 notebook 8.21 seconds including kernel startup. The script detected a missing scratch directory during development. The public runner now creates it before compilation.
+
 An initial inspection on the development Mac yielded the following outcomes. Durations are observations on a loaded machine and include kernel startup. The test reused the installed environment. Installation in a fresh Nuvolos workspace is still pending.
 
 | Stage | Empty clone, licensed inputs absent | Action for a scientific replay |

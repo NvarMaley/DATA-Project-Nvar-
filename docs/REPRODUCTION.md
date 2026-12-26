@@ -2,7 +2,7 @@
 
 ## What runs today
 
-A preparation replay is self-contained for each stage. It reads public settings and exercises, then writes a content-addressed receipt. Stage 01 additionally checks the restricted vendor date index if available. Local evidence remains private. For GitHub use the reviewed copies in executed/. The optional 01_calendar inventory reads calendar metadata only when both private ZIP archives and the session calendar are available. No individual quote file is opened or model trained. Without them the reserved-data rehearsal is marked fixture only. Scientific reconstruction has separate acceptance tests. No empirical result has been released.
+A preparation replay launches a new kernel per stage. Notebooks 00–05 and 09 require private inputs or upstream receipts for the full route. For the public stage 09 example use ./python.sh scripts/run_review.py 09_calibration. See [the fresh checkout audit](NOTEBOOK_REVIEW.md). Local evidence remains private. For GitHub use the reviewed copies in executed/. The optional 01_calendar inventory reads calendar metadata only when both private ZIP archives and the session calendar are available. No individual quote file is opened or model trained. Without them the reserved-data rehearsal is marked fixture only. Scientific reconstruction has separate acceptance tests. No empirical result has been released.
 
 ### A. Create a new environment
 
@@ -25,7 +25,7 @@ From a checkout with Python 3.12.6, run the following commands. The pip check us
     ./python.sh scripts/stream_check.py
     ./python.sh scripts/replay.py all
 
-For preparation only, replace requirements.txt in the installation command with requirements-preparation.txt. This subset supports all current fixtures and fresh kernels. The heavier dependency inventory is used by check.sh. Verify backend and compiler availability before adding compiled scientific code. Use only an accessible location for the current checkout. The preparation runner creates a temporary kernel specification for the launching interpreter without modifying the user's installed kernels.
+For preparation only, replace requirements.txt in the installation command with requirements-preparation.txt. This subset supports the basic protocol checks. Use the full environment for numerical notebooks and the executable calibration review. The heavier dependency inventory is used by check.sh. Verify backend and compiler availability before adding compiled scientific code. Use only an accessible location for the current checkout. The preparation runner creates a temporary kernel specification for the launching interpreter without modifying the user's installed kernels.
 
 ### B. Read each notebook
 
