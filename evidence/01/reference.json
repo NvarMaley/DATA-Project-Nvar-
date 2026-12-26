@@ -1,0 +1,100 @@
+{
+  "2010": {
+    "missing": 2,
+    "observed": 250,
+    "off_calendar": 0,
+    "repeats": 0,
+    "scheduled": 252
+  },
+  "2011": {
+    "missing": 7,
+    "observed": 245,
+    "off_calendar": 0,
+    "repeats": 0,
+    "scheduled": 252
+  },
+  "2012": {
+    "missing": 2,
+    "observed": 248,
+    "off_calendar": 2,
+    "repeats": 0,
+    "scheduled": 250
+  },
+  "2013": {
+    "missing": 0,
+    "observed": 252,
+    "off_calendar": 0,
+    "repeats": 0,
+    "scheduled": 252
+  },
+  "2014": {
+    "missing": 3,
+    "observed": 249,
+    "off_calendar": 0,
+    "repeats": 0,
+    "scheduled": 252
+  },
+  "2015": {
+    "missing": 0,
+    "observed": 252,
+    "off_calendar": 0,
+    "repeats": 0,
+    "scheduled": 252
+  },
+  "2016": {
+    "missing": 1,
+    "observed": 251,
+    "off_calendar": 0,
+    "repeats": 0,
+    "scheduled": 252
+  },
+  "2017": {
+    "missing": 1,
+    "observed": 250,
+    "off_calendar": 0,
+    "repeats": 0,
+    "scheduled": 251
+  },
+  "2018": {
+    "missing": 0,
+    "observed": 251,
+    "off_calendar": 1,
+    "repeats": 0,
+    "scheduled": 251
+  },
+  "2019": {
+    "missing": 5,
+    "observed": 247,
+    "off_calendar": 0,
+    "repeats": 0,
+    "scheduled": 252
+  },
+  "2020": {
+    "missing": 3,
+    "observed": 250,
+    "off_calendar": 0,
+    "repeats": 0,
+    "scheduled": 253
+  },
+  "2021": {
+    "missing": 6,
+    "observed": 246,
+    "off_calendar": 0,
+    "repeats": 0,
+    "scheduled": 252
+  },
+  "2022": {
+    "missing": 4,
+    "observed": 247,
+    "off_calendar": 9,
+    "repeats": 0,
+    "scheduled": 251
+  },
+  "2023": {
+    "missing": 1,
+    "observed": 249,
+    "off_calendar": 0,
+    "repeats": 0,
+    "scheduled": 250
+  }
+}
