@@ -51,3 +51,46 @@ class Schedule(unittest.TestCase):
         full = prepare(train,val,.25)[0]
         self.assertEqual(len(np.unique(full['group'])),2)
         self.assertTrue((fit_scaler(full['X'],full['side']).scale>0).all())
+
+    def test_parallel_matches_serial(self):
+        with TemporaryDirectory() as root:
+            ledgers = []
+            for workers in (1, 2):
+                directory = Path(root)/str(workers)
+                rows, winner = schedule(*self.parts, directory, rehearsal=True,
+                                        workers=workers, fit=fixture_trial)
+                self.assertIsNone(winner)
+                self.assertEqual(len(list(directory.glob('*.npz'))), 19)
+                self.assertTrue(all(r['status']=='ok' for r in rows))
+                ledgers.append([{k:v for k,v in row.items() if k!='seconds'} for row in rows])
+            self.assertEqual(*ledgers)
+
+    def test_worker_limits(self):
+        with TemporaryDirectory() as root:
+            for workers in (True, 0, 11, 2.5):
+                with self.assertRaisesRegex(ValueError, 'workers'):
+                    schedule(*self.parts, Path(root)/'models', rehearsal=True, workers=workers)
+
+    def test_parallel_screen_failure(self):
+        with TemporaryDirectory() as root:
+            with self.assertRaisesRegex(ValueError, 'failed'):
+                schedule(*self.parts, Path(root)/'models', rehearsal=True, workers=2,
+                         fit=failed_trial)
+
+
+def failed_trial(train, validation, trial, *, rehearsal):
+    raise ArithmeticError('Synthetic screening failure')
+
+
+def fixture_trial(train, validation, trial, *, rehearsal):
+    from spxv2.mlp_design import fit_scaler, network
+    from spxv2.mlp_fit import prepare
+    data, val = prepare(train, validation, trial.fraction)
+    scaler = fit_scaler(data['X'], data['side'])
+    dims = [10] + [trial.width]*trial.depth + [1]
+    layers = [(np.zeros((a,b)), np.zeros(b)) for a,b in zip(dims, dims[1:])]
+    price, _ = network(val['X'], val['side'], scaler, layers,
+                       trial.activation, trial.kind=='residual')
+    return dict(trial=trial, rehearsal=rehearsal, scaler=scaler, layers=layers,
+                history=np.zeros((1,2)), best_epoch=1,
+                price_mae=float(np.mean(abs(price-val['price']))))
