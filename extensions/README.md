@@ -26,6 +26,7 @@ Read each plan in order. Every listed subtask starts pending unless marked other
 | [C04](plans/C04.md) | 02, 05, 06, 09 | paired sensitivity ledger, failures and intervals | appendix in progress, see executed inventory |
 | [12](plans/12.md) | 06, 10, 11 | GP price, derivative and uncertainty panels | reviewed on macOS and Linux |
 | [13](plans/13.md) | 09, 11, 12 | equal-cost search traces and scores | running on validation dates |
+| [R17](plans/17-diagnostics.md) | 14, 16, 17 | [coupled time steps and a covariance hedge](notebooks/17_controls.ipynb) | supplementary control, 120 verified blocks |
 | [18a](plans/18a.md) | 16, 17 | recurrent and memory-free losses | reviewed on macOS and Linux |
 | [18b](plans/18b.md) | 16, 17 and shared 18a ledger | policy losses and diagnostics | reviewed on macOS and Linux |
 | [19](plans/19.md) | 00 and independent SPY sources | theoretical decisions and regret | reviewed on macOS and Linux under the lagged dividend scenario only |

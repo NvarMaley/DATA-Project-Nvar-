@@ -96,14 +96,19 @@ def describe(row):
     if row.Contrast.startswith('Gap change'):
         sign='gap decreased' if row.Gap<0 else 'gap increased' if row.Gap>0 else 'gap unchanged'
     limits='contains zero' if row.Low<=0<=row.High else 'excludes zero'
-    print(f'{row.Contrast}: {sign} ({row.Gap:+.2f} USD). The marginal interval [{row.Low:.2f}, {row.High:.2f}] {limits}.')
+    decimals=5 if abs(row.Gap)<.01 else 2
+    print(f'{row.Contrast}: {sign} ({row.Gap:+.{decimals}f} USD). The marginal interval [{row.Low:.{decimals}f}, {row.High:.{decimals}f}] {limits}.')
 for index in (0,1,2,4):
     describe(changes.iloc[index])
 for index in (1,2,3,4,5):
     describe(contrasts.iloc[index])
 """),
 ('m',"""
-Three finite grids cannot establish convergence to the continuous-time limit. A different ranking against the projection would demonstrate benchmark sensitivity. It would not identify a causal mechanism for the MLP result. A small bump contrast is a numerical check only. These experiments do not establish an improvement in realised trading outcomes.
+**Grid sensitivity.** On 29,997 common paths, moving from 30 to 120 time steps raises the classical ES95 from 4,523.58 to 4,626.11 USD. The MLP estimate rises as well. Their difference changes by +1.47 USD with a paired interval from −4.03 to +6.94 USD. The sign of the gap persists across the three grids. These finite grids do not establish continuous-time convergence or equivalence.
+
+**Benchmark sensitivity.** On 29,998 paths with both variance bumps available, the MLP reduces ES95 by 240.88 USD against the classical price delta. Relative to the covariance hedge at the smaller bump, the MLP instead increases ES95 by 678.75 USD. The latter interval runs from +635.83 to +719.48 USD. The projection also has lower net loss dispersion and lower average financed fees. Doubling the bump changes the projection ES95 by less than one cent, an economically negligible difference,, despite larger position discrepancies near expiry. This numerical check does not establish optimality.
+
+The choice of hedge matters for interpreting a pricing approximation. The network improves on one price derivative in this scenario, yet a hedge derived from the same Heston model reduces simulated losses in the tail further. This ranking cannot identify why the network changes exposure or establish a reduction in realised trading losses. The projection was tested only on the original grid.
 
 ## Reproduction
 

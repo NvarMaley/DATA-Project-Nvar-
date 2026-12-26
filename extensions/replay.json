@@ -37,7 +37,8 @@
     "evidence/market23/complete.json",
     "evidence/market23/contrasts.csv",
     "evidence/market23/receipts.csv",
-    "evidence/market23/summary.csv"
+    "evidence/market23/summary.csv",
+    "extensions/evidence/17"
   ],
   "notebooks": {
     "extensions/notebooks/00_study.ipynb": {
@@ -67,6 +68,10 @@
     "extensions/notebooks/20b_regimes.ipynb": {
       "sha256": "b593b4f97528b946249dd20c991d4fbad9e7afed412f116e44e3ff5415f8beb6",
       "cells": 6
+    },
+    "extensions/notebooks/17_controls.ipynb": {
+      "sha256": "febe80950ef68acfe0220d7322e3b0ba4d8536e025c2cb1052568d110464ef73",
+      "cells": 4
     }
   }
 }
