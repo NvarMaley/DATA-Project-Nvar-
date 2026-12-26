@@ -9,3 +9,10 @@ Icon?
 # Local editor configuration
 *.code-workspace
 .vscode/
+
+# Independent numerical rebuilds and training environment
+/.training/
+/extensions/replay12/
+/extensions/rebuild13/
+/extensions/rebuild17b/
+/extensions/evidence/18_reconstruction/

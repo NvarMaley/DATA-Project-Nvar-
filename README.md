@@ -6,6 +6,12 @@ We compare classical Heston, optimised numerical Heston and a supervised MLP. Th
 
 ## Start here
 
+For a short review, follow [00](notebooks/00_study.ipynb) → [14](notebooks/14_synthetic.ipynb) → [15](notebooks/15_evaluation.ipynb) → [17](notebooks/17_confirmation.ipynb) → [17b](notebooks/17b_regimes.ipynb) → [22](notebooks/22_audit.ipynb) → [23](notebooks/23_exhibits.ipynb). Start with the accuracy target, then distinguish held-out contract prices from simulated trading losses. Chapter 17b asks how much the hedge result depends on the chosen calibration. The other studies investigate possible explanations or changes to the decision itself.
+
+The original proposal concerned SPY. The main experiment uses European SPX options to separate pricing errors from the early-exercise decision. Chapter 19 retains SPY as a separate application. Active search in chapter 13 targets calibration. Portfolio attribution in chapter 21 covers calibration, premium, hedge and day-ten valuation of the remaining 20-day liability. These analyses have distinct targets and cannot be combined into a single model ranking.
+
+Read 04 before 03 because settlement ambiguity affects the interpretation of the forward panels. In the historical GP plan, the reference to `docs/EXTENSIONS.md` describes an earlier planning document. The operative design and budgets are in the [GP study plan](extensions/plans/12.md).
+
 Open [00 · Study guide and key results](notebooks/00_study.ipynb). Use Python 3.12 and run `./scripts/reproduce.sh` after installing the base requirements. For grading, check out the full 40-character commit identified in the submission email. Start with [25 · Reproduce the SPX study](notebooks/25_reproduction.ipynb) for environment checks and full rebuild commands. The [study scope](SCOPE.md) defines the primary comparison and the [checklist](PROJECT_CHECKLIST.md) distinguishes verified results from outstanding work. The archived [evaluation protocol](config/evaluation.json) governs held-out inference. The original candidate settings in config/acceptance.json remain unchanged so previously recorded computational checks can be verified.
 
 | Question | Evidence |
@@ -37,8 +43,8 @@ For the daily hedge of one short ATM call with a one-basis-point fee, the estima
 | Which search fits Heston best? | [13 · Active calibration](notebooks/13_search.ipynb) compares four strategies on 2020–2022 validation dates. At 100 attempts, exploratory expected improvement beat uniform search but trailed local least squares on classical fit RMSE and distinct-contract MAE. |
 | Does the hedge benchmark matter? | [17 · Time steps and covariance](notebooks/17_controls.ipynb) compares three simulation grids and a hedge that responds to variance shocks. |
 | Does the ranking persist across calibrations? | [17b · Hedge stability](notebooks/17b_regimes.ipynb) compares 30 fitted laws on 900,000 simulated paths. The price-delta comparison varies by date and benchmark. |
-| Can the hedge itself be learned? | [18a · LSTM](notebooks/18a_lstm.ipynb) and [18b · Reinforcement learning](notebooks/18b_policy.ipynb) change the decision rule on common paths. |
-| What changes with early exercise? | [19 · American options](notebooks/19_spy.ipynb) measures theoretical exercise regret on SPY under extrapolation. |
+| Can the hedge itself be learned? | [18a · LSTM](notebooks/18a_lstm.ipynb) and [18b · Reinforcement learning](notebooks/18b_policy.ipynb) change the decision rule on common paths. The selected widths differ across training objectives. Only one of three RL tail-policy seeds improves on the guarded hedge. |
+| What changes with early exercise? | [19 · American options](notebooks/19_spy.ipynb) measures theoretical exercise regret on SPY. Every evaluation record lies outside the training range in spot. |
 | Does projection help in high dimensions? | [20a · Basket](notebooks/20a_basket.ipynb) compares full regression with projected inputs. |
 | Do results vary by regime? | [20b · Mixture](notebooks/20b_mixture.ipynb) complements the lagged VIX analysis with volatility states estimated from past observations. |
 | Which modules move portfolio risk? | [21 · Portfolio attribution](notebooks/21_modules.ipynb) shows that with model-specific premiums and daily hedging, the ordering of absolute hedge and premium contributions reverses between the call and ladder. |
@@ -74,6 +80,8 @@ python -m pip install -r requirements.txt
 export SPX_PYTHON="$PWD/.venv/bin/python"
 ./scripts/reproduce.sh
 ```
+
+The quick checkout includes the reported files. Without the two historical commits, [14A](notebooks/14_freeze.ipynb) checks the snapshot hashes and skips its Git ancestry check. To include that check in the shallow checkout above, run `git fetch --unshallow origin main` and restart the notebook. This may require additional disk space. The optional count of extracted 2023 inputs starts at zero in a fresh checkout. Section C2 of [25](notebooks/25_reproduction.ipynb) reconstructs the 14 files from the included data.
 
 For interactive work, run `python -m ipykernel install --user --name spx-study --display-name "SPX study"` in the activated environment. Select **SPX study**, open a notebook under `notebooks/` and use **Restart Kernel and Run All Cells**. Leave the reconstruction switches off. The scripted review writes copies under `runs/replayed/`. A fresh Linux test checks portability. The course instance itself has not been tested.
 

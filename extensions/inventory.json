@@ -5,7 +5,7 @@
       "cells": 2
     },
     "notebooks/00_study.ipynb": {
-      "sha256": "ad9d2695fabae217f5567ab07976329a6889530da08351abf43735ebe8cdf9c1",
+      "sha256": "ec93de91d11a7cd9b0e554286ccc8e8a841bb61d7c1ab54b5eaddd639efcb3c5",
       "cells": 2
     },
     "notebooks/01_calendar.ipynb": {
@@ -53,11 +53,11 @@
       "cells": 3
     },
     "notebooks/12_gp.ipynb": {
-      "sha256": "d05e8e81c33620e53636673948bf41c751819cbaf02e09d95657aaf73ab0725b",
+      "sha256": "3c06ff3739c9f69e78c0ef9a5db615b2af313d46dc047b14643780b5df4e55be",
       "cells": 7
     },
     "notebooks/13_search.ipynb": {
-      "sha256": "85eef3b515db037991c438e4444ba29164147d47f2b4564ff8378c70b504963c",
+      "sha256": "33446eb92f74b4a90b99d512d68a110bfa54f52a54ada124a418b280c6310826",
       "cells": 6
     },
     "notebooks/14_freeze.ipynb": {
@@ -101,15 +101,15 @@
       "cells": 7
     },
     "notebooks/18a_lstm.ipynb": {
-      "sha256": "799b59f0151a1b60dab7a76ed5c5e44a7dfcc1361af34ce80d81ffc81280c4b6",
+      "sha256": "65d20fba76048180d9fcaa1469704ac3e32de6eab9d80a21f74b4d33a60cffc0",
       "cells": 7
     },
     "notebooks/18b_policy.ipynb": {
-      "sha256": "f2323e5e5a38fa8079d2fe85d3aecff550e0ff53ec90428d0e76121c4373c3ab",
+      "sha256": "2f038a5e706f3803857265f5c6f84436cbf960af080d5559599b25fa4891799d",
       "cells": 7
     },
     "notebooks/19_spy.ipynb": {
-      "sha256": "c49266f2b4c60354e2916a7e43a7e11fac0972e9fbc4cf38e744855e0f3a160e",
+      "sha256": "39d8e54664e848c52a669c70755b425d4a55a71b0799e266648aa7fa21143ed1",
       "cells": 10
     },
     "notebooks/20a_basket.ipynb": {
@@ -133,7 +133,7 @@
       "cells": 3
     },
     "notebooks/22_audit.ipynb": {
-      "sha256": "3ad4ae4f825275463588153fbb9b7ce801f41747279a9d300b9a3f0fd12caf00",
+      "sha256": "5f3515609d682b6bf39c6bf3c6e362b344f262a6dccb897f0be9737f2ffff580",
       "cells": 11
     },
     "notebooks/23_exhibits.ipynb": {
@@ -361,7 +361,7 @@
     "extensions/plans/20b.md": "44ef1d03fd38287e4ad1d918f54309514fca2eb3c5cb14a9d0ec033e9145df93",
     "extensions/plans/21.md": "cb06ca374c5b92a0f8aa62f2c5d14ca8e6e72e06c215e15321a75eed79036bee",
     "extensions/plans/C04.md": "0b24026b0ec1506e0b19985ec2a6559778dd5a49416679634965ebc244acc6ed",
-    "extensions/replay.json": "b7da0392a9fabd400c0a11aa2924d932e6af53b1ce658c64204e829d5cba1e05",
+    "extensions/replay.json": "70aa6171796a8c0c543449a789384bc7f9fce53fc7caec65d7c106ae1b824064",
     "extensions/requirements-18.txt": "23a1c8b8ef231e454a8d9c8dea6ffbff3aa4ff2dfe17db4d44b9735082c4868d",
     "extensions/requirements-19.txt": "be7edda87e8c47c9d00cda747773b55a3bf52662d8bbd5858c8204787c11e6ad",
     "extensions/scripts/basket20.py": "ddefd0516b44f2c05fe4f15c97fa22d4be72fffeb89bc73a3f0fd1e992fe5cf4",
