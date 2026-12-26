@@ -2,6 +2,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+import json
 import numpy as np
 from spxv2.synthetic_design import design
 from spxv2.mlp_schedule import schedule
@@ -62,7 +63,7 @@ class Schedule(unittest.TestCase):
                 self.assertIsNone(winner)
                 self.assertEqual(len(list(directory.glob('*.npz'))), 19)
                 self.assertTrue(all(r['status']=='ok' for r in rows))
-                ledgers.append([{k:v for k,v in row.items() if k!='seconds'} for row in rows])
+                ledgers.append([{k:v for k,v in row.items() if k not in ('seconds','fit_seconds')} for row in rows])
             self.assertEqual(*ledgers)
 
     def test_resume_integrity(self):
@@ -98,6 +99,16 @@ class Schedule(unittest.TestCase):
             self.assertIsNone(winner)
             self.assertEqual(calls[:5], [1,2,3,4,4])
             self.assertEqual(len(calls), 20)
+            logs = [json.loads(path.read_text()) for path in (directory/'attempts').glob('*.json')]
+            self.assertEqual(len(logs), 2)
+            by_mode = {entry['resume']:entry for entry in logs}
+            self.assertEqual(by_mode[False]['status'], 'interrupted')
+            self.assertEqual(by_mode[False]['receipts'], 3)
+            self.assertEqual(by_mode[True]['existing'], ['01','02','03'])
+            self.assertEqual(by_mode[True]['receipts'], 19)
+            self.assertFalse(by_mode[True]['fresh_schedule'])
+            self.assertTrue(all(entry['elapsed_seconds'] > 0 for entry in logs))
+            self.assertTrue(all(0 <= row['fit_seconds'] <= row['seconds'] for row in rows))
 
     def test_worker_limits(self):
         with TemporaryDirectory() as root:

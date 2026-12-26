@@ -1,7 +1,9 @@
 """Registered two-step stage 11 allocation. OpenAI Codex assisted."""
 from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
-from time import perf_counter
+from time import perf_counter, time
+from uuid import uuid4
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import os
@@ -21,6 +23,7 @@ def _run(train, validation, directory, rehearsal, fit, trial, proof):
     row = dict(id=trial.id, trial=trial, split='validation', rehearsal=rehearsal)
     try:
         result = fit(train, validation, trial, rehearsal=rehearsal)
+        row['fit_seconds'] = perf_counter()-start
         if result['trial'] != trial or result['rehearsal'] is not rehearsal:
             raise ValueError('Experiment mode or trial changed')
         checkpoint = directory / f'{trial.id:02d}.npz'
@@ -42,6 +45,7 @@ def _run(train, validation, directory, rehearsal, fit, trial, proof):
         row.update(status='ok', price_mae=error, best_epoch=result['best_epoch'],
                    epochs=len(result['history']))
     except (ArithmeticError, np.linalg.LinAlgError) as exc:
+        row.setdefault('fit_seconds', perf_counter()-start)
         row.update(status='failed', reason=str(exc), price_mae=None)
     row['seconds'] = perf_counter()-start
     record(receipt, row, proof)
@@ -53,6 +57,7 @@ def schedule(train, validation, directory, *, rehearsal, fit=fit_trial, workers=
     if type(rehearsal) is not bool:
         raise ValueError('Specify the experiment mode')
     rows = []
+    started = perf_counter()
     if type(workers) is not int or not 1 <= workers <= 10:
         raise ValueError('Expected one to ten workers')
     prepare(train, validation)
@@ -83,11 +88,39 @@ def schedule(train, validation, directory, *, rehearsal, fit=fit_trial, workers=
                        for trial in trials]
             rows.extend(future.result() for future in futures)
 
-    phase((*candidate_grid(), *residual_grid()))
-    direct = select_trial(rows, 'direct')['id']
-    residual = select_trial(rows, 'residual')['id']
-    phase([trial for trial in complete_grid(direct, residual) if trial.use != 'screen'])
-    rows.sort(key=lambda row: row['id'])
-    if [r['id'] for r in rows] != list(range(1,20)):
-        raise ValueError('Trial ledger incomplete')
-    return rows, None if rehearsal else select_trial(rows)['id']
+    attempts = directory / 'attempts'
+    attempts.mkdir(exist_ok=True)
+    report = attempts / (uuid4().hex + '.json')
+    prior = sorted(p.stem for p in directory.glob('[0-9][0-9].json'))
+    details = dict(started_unix=time(), workers=workers, rehearsal=rehearsal,
+                   resume=resume, existing=prior, proof=proof, status='running')
+
+    def publish():
+        temp = report.with_suffix('.pending')
+        with temp.open('w') as stream:
+            json.dump(details, stream, allow_nan=False, sort_keys=True)
+            stream.flush()
+            os.fsync(stream.fileno())
+        temp.replace(report)
+
+    publish()
+    try:
+        phase((*candidate_grid(), *residual_grid()))
+        direct = select_trial(rows, 'direct')['id']
+        residual = select_trial(rows, 'residual')['id']
+        phase([trial for trial in complete_grid(direct, residual) if trial.use != 'screen'])
+        rows.sort(key=lambda row: row['id'])
+        if [r['id'] for r in rows] != list(range(1,20)):
+            raise ValueError('Trial ledger incomplete')
+        winner = None if rehearsal else select_trial(rows)['id']
+        details.update(status='complete', selected=winner,
+                       fresh_schedule=not resume and not prior,
+                       failed=[row['id'] for row in rows if row['status']=='failed'])
+        return rows, winner
+    except BaseException as error:
+        details.update(status='interrupted', exception=type(error).__name__)
+        raise
+    finally:
+        details.update(elapsed_seconds=perf_counter()-started,
+                       receipts=len(list(directory.glob('[0-9][0-9].json'))))
+        publish()
