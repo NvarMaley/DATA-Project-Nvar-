@@ -65,6 +65,8 @@ def fit_trial(train, validation, trial, *, rehearsal=False):
         if not np.isfinite([loss, validation_loss]).all():
             raise ArithmeticError('Nonfinite training history')
         history.append((epoch, loss, validation_loss))
+        if os.environ.get('SPX_TRIAL_PROGRESS')=='1':
+            print('epoch', trial.id, epoch, flush=True)
         if validation_loss < best:
             best, best_epoch, weights = validation_loss, epoch, model.get_weights()
         if epoch - best_epoch >= trial.patience:
