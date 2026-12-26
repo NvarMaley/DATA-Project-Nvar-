@@ -25,7 +25,7 @@ Read each plan in order. Every listed subtask starts pending unless marked other
 |---|---|---|---|
 | [C04](plans/C04.md) | 02, 05, 06, 09 | paired sensitivity ledger, failures and intervals | appendix in progress, see executed inventory |
 | [12](plans/12.md) | 06, 10, 11 | GP price, derivative and uncertainty panels | reviewed on macOS and Linux |
-| [13](plans/13.md) | 09, 11, 12 | equal-cost search traces and scores | running on validation dates |
+| [13](plans/13.md) | 09, 11, 12 | equal-cost search traces and scores | [2,268 verified records](notebooks/13_search.ipynb), local optimisation beats exploratory search |
 | [R17](plans/17-diagnostics.md) | 14, 16, 17 | [coupled time steps and a covariance hedge](notebooks/17_controls.ipynb) | supplementary control, 120 verified blocks |
 | [17b](plans/17b.md) | 09, 11, 17 controls, lagged VIX from 20b | paired hedge losses across 30 historical calibrations | scheduled after verification of 13 and the portfolio attribution in 21 |
 | [18a](plans/18a.md) | 16, 17 | recurrent and memory-free losses | reviewed on macOS and Linux |
@@ -33,7 +33,7 @@ Read each plan in order. Every listed subtask starts pending unless marked other
 | [19](plans/19.md) | 00 and independent SPY sources | theoretical decisions and regret | reviewed on macOS and Linux under the lagged dividend scenario only |
 | [20a](plans/20a.md) | 08 | gradient spectrum and prediction errors | reviewed on macOS and Linux |
 | [20b](plans/20b.md) | 02, 09, 16, 17 | mixture and conditional diagnostics | reviewed on macOS and Linux |
-| [21](plans/21.md) | 11, 13, 17 | four-module risk game or documented identification failure | waiting for 13 |
+| [21](plans/21.md) | 11, 13, 17 | four-module risk game or documented identification failure | search verified, portfolio experiment in progress |
 
 C04, 12, 18a, 19, 20a and 20b have independent starting points. Prioritise paired hedge risk and numerical robustness. Do not require C04 to train another method. Reuse the existing 19 development fits, calibration panels, 30,000 simulated paths with 29,603 complete three-way matches, original risk and market evaluations where compatible. Never substitute the existing feature attribution for a module switch or the old VIX split for a mixture. The archived notebooks are specifications, not executed evidence.
 
