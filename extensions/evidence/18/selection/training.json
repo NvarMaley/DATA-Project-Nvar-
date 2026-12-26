@@ -1,0 +1,1592 @@
+[
+  {
+    "arm": [
+      "lstm",
+      "es",
+      32,
+      0
+    ],
+    "checkpoints": [
+      {
+        "es95": 6500.662372063921,
+        "es99": 8633.046719879545,
+        "mean_loss": 53.42232350197282,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 2.596020206998219,
+        "threshold": 0.8184145962995906,
+        "turnover": 450228.4716064434
+      },
+      {
+        "es95": 5428.573741249646,
+        "es99": 7408.898350349408,
+        "mean_loss": 64.5811091758977,
+        "paths": 30000,
+        "saturate": 0.0,
+        "seconds": 5.289018804000079,
+        "threshold": 0.4066423396540579,
+        "turnover": 445885.2651312538
+      },
+      {
+        "es95": 5180.814782673012,
+        "es99": 7809.531384432762,
+        "mean_loss": 67.91132803487601,
+        "paths": 100000,
+        "saturate": 2.6666666666666667e-05,
+        "seconds": 14.14348560000144,
+        "threshold": 0.4027649564784878,
+        "turnover": 465075.3370953177
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 0,
+    "numpy": "2.2.5",
+    "parameters": 5281,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "lstm",
+      "es",
+      32,
+      1
+    ],
+    "checkpoints": [
+      {
+        "es95": 5890.796551563682,
+        "es99": 8103.415940761636,
+        "mean_loss": 47.138659231185756,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 2.7505370150029194,
+        "threshold": 0.6898554988681734,
+        "turnover": 467066.3378318394
+      },
+      {
+        "es95": 5516.808451391045,
+        "es99": 7609.5551931000955,
+        "mean_loss": 67.09654476265972,
+        "paths": 30000,
+        "saturate": 0.0,
+        "seconds": 5.453071760002786,
+        "threshold": 0.3888370272711155,
+        "turnover": 437084.2408549668
+      },
+      {
+        "es95": 5262.7462942836555,
+        "es99": 8049.492489855648,
+        "mean_loss": 64.88829757792988,
+        "paths": 100000,
+        "saturate": 0.00010333333333333333,
+        "seconds": 14.390511847002927,
+        "threshold": 0.40585818633061327,
+        "turnover": 457093.3306252077
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 1,
+    "numpy": "2.2.5",
+    "parameters": 5281,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "lstm",
+      "es",
+      32,
+      2
+    ],
+    "checkpoints": [
+      {
+        "es95": 6064.525660770351,
+        "es99": 8300.891929154495,
+        "mean_loss": 49.04675586474259,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 2.5928066579981532,
+        "threshold": 0.637759676477145,
+        "turnover": 441435.9444885034
+      },
+      {
+        "es95": 5397.369329275956,
+        "es99": 7386.4120086197345,
+        "mean_loss": 67.95833711567838,
+        "paths": 30000,
+        "saturate": 0.0,
+        "seconds": 5.3786767399979,
+        "threshold": 0.38744430596864826,
+        "turnover": 448554.5703179157
+      },
+      {
+        "es95": 5242.927488620791,
+        "es99": 7983.580616984129,
+        "mean_loss": 65.84788266048156,
+        "paths": 100000,
+        "saturate": 1.3333333333333333e-05,
+        "seconds": 13.884961661999114,
+        "threshold": 0.40136567968573533,
+        "turnover": 455427.2330808321
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 2,
+    "numpy": "2.2.5",
+    "parameters": 5281,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "lstm",
+      "es",
+      64,
+      0
+    ],
+    "checkpoints": [
+      {
+        "es95": 6052.801701832781,
+        "es99": 8177.823651501265,
+        "mean_loss": 52.225660031668326,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 4.255347619000531,
+        "threshold": 0.6897492236553318,
+        "turnover": 470075.04739304545
+      },
+      {
+        "es95": 5246.815370255482,
+        "es99": 7413.541192932515,
+        "mean_loss": 62.89583279489695,
+        "paths": 30000,
+        "saturate": 2.6666666666666667e-05,
+        "seconds": 9.50395020400174,
+        "threshold": 0.4020210699304097,
+        "turnover": 462082.43278561725
+      },
+      {
+        "es95": 5110.040821253493,
+        "es99": 7785.435019681584,
+        "mean_loss": 66.04557674938651,
+        "paths": 100000,
+        "saturate": 0.0003333333333333333,
+        "seconds": 24.80712230300196,
+        "threshold": 0.3989567966863405,
+        "turnover": 460701.9702883871
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 3,
+    "numpy": "2.2.5",
+    "parameters": 18753,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "lstm",
+      "es",
+      64,
+      1
+    ],
+    "checkpoints": [
+      {
+        "es95": 5993.964405700606,
+        "es99": 8361.692111034492,
+        "mean_loss": 52.6121116675626,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 4.261893672999577,
+        "threshold": 0.6560950627622137,
+        "turnover": 471336.16046658956
+      },
+      {
+        "es95": 5252.42885510678,
+        "es99": 7303.871811628675,
+        "mean_loss": 65.35412633720837,
+        "paths": 30000,
+        "saturate": 9.666666666666667e-05,
+        "seconds": 9.777246793000813,
+        "threshold": 0.3945864555111181,
+        "turnover": 462123.252666771
+      },
+      {
+        "es95": 5175.094081880475,
+        "es99": 7913.616415537404,
+        "mean_loss": 67.51468962345123,
+        "paths": 100000,
+        "saturate": 0.0004566666666666667,
+        "seconds": 25.76904219300195,
+        "threshold": 0.4038799489590526,
+        "turnover": 459073.11494746694
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 4,
+    "numpy": "2.2.5",
+    "parameters": 18753,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "lstm",
+      "es",
+      64,
+      2
+    ],
+    "checkpoints": [
+      {
+        "es95": 6153.432670491862,
+        "es99": 8655.92402959098,
+        "mean_loss": 61.00357849373615,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 4.013735608998104,
+        "threshold": 0.608076883321903,
+        "turnover": 485818.25162343425
+      },
+      {
+        "es95": 5198.326142140687,
+        "es99": 7432.656301727647,
+        "mean_loss": 59.39663625482096,
+        "paths": 30000,
+        "saturate": 3e-05,
+        "seconds": 9.12230522399841,
+        "threshold": 0.40048683395732215,
+        "turnover": 443374.98841615446
+      },
+      {
+        "es95": 5245.299203454759,
+        "es99": 7923.913535387813,
+        "mean_loss": 66.94278593215508,
+        "paths": 100000,
+        "saturate": 0.00024,
+        "seconds": 24.2908274299989,
+        "threshold": 0.41031824708366055,
+        "turnover": 469004.21812014637
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 5,
+    "numpy": "2.2.5",
+    "parameters": 18753,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "lstm",
+      "mse",
+      32,
+      0
+    ],
+    "checkpoints": [
+      {
+        "es95": 5809.45621053359,
+        "es99": 8236.30736916139,
+        "mean_loss": 59.80246754784346,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 2.546173140002793,
+        "threshold": 1.0,
+        "turnover": 497218.17995264404
+      },
+      {
+        "es95": 5613.162785536946,
+        "es99": 8340.67236410892,
+        "mean_loss": 57.42991667431025,
+        "paths": 30000,
+        "saturate": 0.0,
+        "seconds": 5.304782168001111,
+        "threshold": 1.0,
+        "turnover": 554198.9730304226
+      },
+      {
+        "es95": 5498.235933852695,
+        "es99": 8298.13090595185,
+        "mean_loss": 65.2632167607985,
+        "paths": 100000,
+        "saturate": 0.0,
+        "seconds": 13.721406906999619,
+        "threshold": 1.0,
+        "turnover": 575673.6897656244
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 6,
+    "numpy": "2.2.5",
+    "parameters": 5281,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "lstm",
+      "mse",
+      32,
+      1
+    ],
+    "checkpoints": [
+      {
+        "es95": 5606.859601508238,
+        "es99": 8131.578216279002,
+        "mean_loss": 57.98229835824119,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 2.4137561349998577,
+        "threshold": 1.0,
+        "turnover": 525329.9834983922
+      },
+      {
+        "es95": 5556.524929846881,
+        "es99": 8252.92890937401,
+        "mean_loss": 59.302698613771206,
+        "paths": 30000,
+        "saturate": 0.0,
+        "seconds": 5.154607606000354,
+        "threshold": 1.0,
+        "turnover": 575930.5326810805
+      },
+      {
+        "es95": 5471.809677233566,
+        "es99": 8214.046757739443,
+        "mean_loss": 66.6577038738374,
+        "paths": 100000,
+        "saturate": 0.0,
+        "seconds": 13.568822736000584,
+        "threshold": 1.0,
+        "turnover": 581112.0473705902
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 7,
+    "numpy": "2.2.5",
+    "parameters": 5281,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "lstm",
+      "mse",
+      32,
+      2
+    ],
+    "checkpoints": [
+      {
+        "es95": 5643.67670596132,
+        "es99": 8089.273500580187,
+        "mean_loss": 58.23718761720989,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 2.292912365999655,
+        "threshold": 1.0,
+        "turnover": 493838.7720067647
+      },
+      {
+        "es95": 5549.212300107433,
+        "es99": 8142.751045211344,
+        "mean_loss": 58.888767353339134,
+        "paths": 30000,
+        "saturate": 0.0,
+        "seconds": 4.752103476999764,
+        "threshold": 1.0,
+        "turnover": 562836.9880346955
+      },
+      {
+        "es95": 5453.795373477019,
+        "es99": 8203.98687892366,
+        "mean_loss": 65.14594157193395,
+        "paths": 100000,
+        "saturate": 0.0,
+        "seconds": 12.461475436997716,
+        "threshold": 1.0,
+        "turnover": 577791.0094284844
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 8,
+    "numpy": "2.2.5",
+    "parameters": 5281,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "lstm",
+      "mse",
+      64,
+      0
+    ],
+    "checkpoints": [
+      {
+        "es95": 5683.777146657055,
+        "es99": 8265.23838616072,
+        "mean_loss": 58.834628942202215,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 4.12224512299872,
+        "threshold": 1.0,
+        "turnover": 510379.98187268554
+      },
+      {
+        "es95": 5495.942369864451,
+        "es99": 8114.114006611842,
+        "mean_loss": 61.090519221403405,
+        "paths": 30000,
+        "saturate": 0.00012,
+        "seconds": 9.236894493998989,
+        "threshold": 1.0,
+        "turnover": 561673.5185729082
+      },
+      {
+        "es95": 5495.271733818513,
+        "es99": 8336.032076890073,
+        "mean_loss": 66.14289196873628,
+        "paths": 100000,
+        "saturate": 0.0027833333333333334,
+        "seconds": 24.431312893000722,
+        "threshold": 1.0,
+        "turnover": 589432.4464610594
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 9,
+    "numpy": "2.2.5",
+    "parameters": 18753,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "lstm",
+      "mse",
+      64,
+      1
+    ],
+    "checkpoints": [
+      {
+        "es95": 5699.213976656649,
+        "es99": 8275.570987574421,
+        "mean_loss": 55.59985745176128,
+        "paths": 10000,
+        "saturate": 3.3333333333333333e-06,
+        "seconds": 4.09629972699986,
+        "threshold": 1.0,
+        "turnover": 521554.1402401029
+      },
+      {
+        "es95": 5462.788178937633,
+        "es99": 8079.376082458224,
+        "mean_loss": 61.38636945863008,
+        "paths": 30000,
+        "saturate": 0.00015333333333333334,
+        "seconds": 9.351495356000669,
+        "threshold": 1.0,
+        "turnover": 564575.8915459927
+      },
+      {
+        "es95": 5504.092388420355,
+        "es99": 8345.43689915739,
+        "mean_loss": 66.05417845925118,
+        "paths": 100000,
+        "saturate": 0.00216,
+        "seconds": 24.970163480000338,
+        "threshold": 1.0,
+        "turnover": 587484.2797613463
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 10,
+    "numpy": "2.2.5",
+    "parameters": 18753,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "lstm",
+      "mse",
+      64,
+      2
+    ],
+    "checkpoints": [
+      {
+        "es95": 5684.929687029307,
+        "es99": 8484.954762600828,
+        "mean_loss": 52.89024740124101,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 4.169718140998157,
+        "threshold": 1.0,
+        "turnover": 499939.1573630845
+      },
+      {
+        "es95": 5455.949359601038,
+        "es99": 8061.953935928262,
+        "mean_loss": 60.29090717595257,
+        "paths": 30000,
+        "saturate": 3.3333333333333333e-06,
+        "seconds": 9.418607498999336,
+        "threshold": 1.0,
+        "turnover": 561052.622289349
+      },
+      {
+        "es95": 5499.291080490559,
+        "es99": 8351.719971398887,
+        "mean_loss": 65.35974579024908,
+        "paths": 100000,
+        "saturate": 0.002416666666666667,
+        "seconds": 25.58391197599849,
+        "threshold": 1.0,
+        "turnover": 587940.7430548391
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 11,
+    "numpy": "2.2.5",
+    "parameters": 18753,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "ff",
+      "es",
+      32,
+      0
+    ],
+    "checkpoints": [
+      {
+        "es95": 6324.006244652923,
+        "es99": 8643.171546037407,
+        "mean_loss": 55.757984749748175,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 2.1950092500010214,
+        "threshold": 0.5974769391771565,
+        "turnover": 568329.4049691068
+      },
+      {
+        "es95": 6461.138350150623,
+        "es99": 9297.484941771934,
+        "mean_loss": 97.39576327745289,
+        "paths": 30000,
+        "saturate": 0.0,
+        "seconds": 4.481377299001906,
+        "threshold": 0.44258310804020384,
+        "turnover": 772000.768344314
+      },
+      {
+        "es95": 5368.150740559835,
+        "es99": 7836.97414116526,
+        "mean_loss": 61.439415918449185,
+        "paths": 100000,
+        "saturate": 0.0,
+        "seconds": 11.640335289001086,
+        "threshold": 0.41651120623688326,
+        "turnover": 489005.1331518242
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 12,
+    "numpy": "2.2.5",
+    "parameters": 5160,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "ff",
+      "es",
+      32,
+      1
+    ],
+    "checkpoints": [
+      {
+        "es95": 6506.865897974815,
+        "es99": 9047.216807165656,
+        "mean_loss": 56.83969357535875,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 2.4220948410002165,
+        "threshold": 0.6679392520682118,
+        "turnover": 627037.9668690185
+      },
+      {
+        "es95": 6295.357220170401,
+        "es99": 9266.536306513786,
+        "mean_loss": 91.92611404856584,
+        "paths": 30000,
+        "saturate": 0.0,
+        "seconds": 4.63812998800131,
+        "threshold": 0.43431679419273367,
+        "turnover": 751855.6211228538
+      },
+      {
+        "es95": 5406.495789885933,
+        "es99": 7321.160250091226,
+        "mean_loss": 74.42372592135304,
+        "paths": 100000,
+        "saturate": 0.0,
+        "seconds": 11.933957111999916,
+        "threshold": 0.40426452977984995,
+        "turnover": 480129.9204729988
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 13,
+    "numpy": "2.2.5",
+    "parameters": 5160,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "ff",
+      "es",
+      32,
+      2
+    ],
+    "checkpoints": [
+      {
+        "es95": 6466.03474856633,
+        "es99": 8931.735062017182,
+        "mean_loss": 36.75825231119918,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 2.23931435600025,
+        "threshold": 0.5898991324473986,
+        "turnover": 543591.6876780443
+      },
+      {
+        "es95": 6223.427239667168,
+        "es99": 9134.816115946964,
+        "mean_loss": 93.62488076375715,
+        "paths": 30000,
+        "saturate": 0.0,
+        "seconds": 4.520115030998568,
+        "threshold": 0.44842717834786266,
+        "turnover": 710218.8883396743
+      },
+      {
+        "es95": 5387.054845655748,
+        "es99": 7764.0199118105475,
+        "mean_loss": 57.6198572877906,
+        "paths": 100000,
+        "saturate": 0.0,
+        "seconds": 12.01086718499937,
+        "threshold": 0.42883666165853435,
+        "turnover": 446024.6746516604
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 14,
+    "numpy": "2.2.5",
+    "parameters": 5160,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "ff",
+      "es",
+      64,
+      0
+    ],
+    "checkpoints": [
+      {
+        "es95": 6732.931495953237,
+        "es99": 8840.505062013595,
+        "mean_loss": 74.0930196735362,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 3.3399867250009265,
+        "threshold": 0.5765127340066507,
+        "turnover": 557607.1408540413
+      },
+      {
+        "es95": 6068.564797329195,
+        "es99": 8145.497832477101,
+        "mean_loss": 76.84186025011859,
+        "paths": 30000,
+        "saturate": 0.0,
+        "seconds": 7.53065258100105,
+        "threshold": 0.4335787208615749,
+        "turnover": 527001.4697199512
+      },
+      {
+        "es95": 5631.441343193708,
+        "es99": 7473.188424801808,
+        "mean_loss": 79.04983497267925,
+        "paths": 100000,
+        "saturate": 0.0,
+        "seconds": 21.260833218999323,
+        "threshold": 0.3987733612157932,
+        "turnover": 516262.76914685534
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 15,
+    "numpy": "2.2.5",
+    "parameters": 18472,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "ff",
+      "es",
+      64,
+      1
+    ],
+    "checkpoints": [
+      {
+        "es95": 6434.382933745006,
+        "es99": 8860.485898237195,
+        "mean_loss": 64.37082752607667,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 3.4663857189989358,
+        "threshold": 0.6208697338854852,
+        "turnover": 608565.1740747213
+      },
+      {
+        "es95": 6384.151426017478,
+        "es99": 8846.218444970315,
+        "mean_loss": 83.97803161153651,
+        "paths": 30000,
+        "saturate": 0.0,
+        "seconds": 7.731571361997339,
+        "threshold": 0.4124482220760985,
+        "turnover": 590415.1951012413
+      },
+      {
+        "es95": 5257.590802710027,
+        "es99": 7408.54390308345,
+        "mean_loss": 71.31991510413039,
+        "paths": 100000,
+        "saturate": 0.0,
+        "seconds": 21.364062082997407,
+        "threshold": 0.40350792724790757,
+        "turnover": 457769.3522550498
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 16,
+    "numpy": "2.2.5",
+    "parameters": 18472,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "ff",
+      "es",
+      64,
+      2
+    ],
+    "checkpoints": [
+      {
+        "es95": 6422.903385933812,
+        "es99": 9223.354539748503,
+        "mean_loss": 54.3479628531907,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 3.0267898900019645,
+        "threshold": 0.6099659982359052,
+        "turnover": 652096.0495046696
+      },
+      {
+        "es95": 7521.195131409627,
+        "es99": 10908.946455327916,
+        "mean_loss": 96.76213123672635,
+        "paths": 30000,
+        "saturate": 0.0,
+        "seconds": 7.2225477780011715,
+        "threshold": 0.41290696755597633,
+        "turnover": 578514.0182300145
+      },
+      {
+        "es95": 5226.168240595471,
+        "es99": 7402.08116098319,
+        "mean_loss": 76.36701254985473,
+        "paths": 100000,
+        "saturate": 0.0,
+        "seconds": 20.443978184001026,
+        "threshold": 0.39271859349994825,
+        "turnover": 506672.0078063635
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 17,
+    "numpy": "2.2.5",
+    "parameters": 18472,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "rl",
+      "es",
+      32,
+      0
+    ],
+    "checkpoints": [
+      {
+        "es95": 9633.986170296654,
+        "es99": 13375.438651159506,
+        "mean_loss": 84.76941413579888,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 2.5074812320017372,
+        "threshold": 0.9074335086611349,
+        "turnover": 277038.3671166708
+      },
+      {
+        "es95": 6681.390658081614,
+        "es99": 8889.676512311644,
+        "mean_loss": 47.1985171913401,
+        "paths": 30000,
+        "saturate": 0.0,
+        "seconds": 5.125150535001012,
+        "threshold": 0.5681906688907697,
+        "turnover": 408577.75561954535
+      },
+      {
+        "es95": 6106.785362433435,
+        "es99": 8262.275066889977,
+        "mean_loss": 85.83344055041718,
+        "paths": 100000,
+        "saturate": 0.0,
+        "seconds": 13.232490198999585,
+        "threshold": 0.5800062646312752,
+        "turnover": 552533.4235448766
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 18,
+    "numpy": "2.2.5",
+    "parameters": 5281,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "rl",
+      "es",
+      32,
+      1
+    ],
+    "checkpoints": [
+      {
+        "es95": 18156.590654625386,
+        "es99": 26247.99764486243,
+        "mean_loss": 65.86787001765356,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 2.6845977810007753,
+        "threshold": 1.2717926075581543,
+        "turnover": 303254.62063848483
+      },
+      {
+        "es95": 10758.224816944814,
+        "es99": 14906.447833350758,
+        "mean_loss": 62.338845119439476,
+        "paths": 30000,
+        "saturate": 0.0,
+        "seconds": 5.382074721001118,
+        "threshold": 1.0033504950174925,
+        "turnover": 311915.421914789
+      },
+      {
+        "es95": 7245.040587827595,
+        "es99": 10578.272195491434,
+        "mean_loss": 41.96982805188505,
+        "paths": 100000,
+        "saturate": 0.0,
+        "seconds": 13.993005394000647,
+        "threshold": 0.5234389741509512,
+        "turnover": 477309.20947207755
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 19,
+    "numpy": "2.2.5",
+    "parameters": 5281,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "rl",
+      "es",
+      32,
+      2
+    ],
+    "checkpoints": [
+      {
+        "es95": 8986.584608756313,
+        "es99": 13784.888265801526,
+        "mean_loss": 65.95702340375497,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 2.4626472380005,
+        "threshold": 0.9275703391995436,
+        "turnover": 292125.1473383066
+      },
+      {
+        "es95": 8138.759604708416,
+        "es99": 11758.527642705927,
+        "mean_loss": 56.54011019545024,
+        "paths": 30000,
+        "saturate": 0.0,
+        "seconds": 5.100757477001025,
+        "threshold": 0.6267691269197194,
+        "turnover": 306306.8169844206
+      },
+      {
+        "es95": 6091.09573926489,
+        "es99": 8457.174780797057,
+        "mean_loss": 38.204778947822156,
+        "paths": 100000,
+        "saturate": 0.0,
+        "seconds": 13.392153494001832,
+        "threshold": 0.5455422137048498,
+        "turnover": 414403.70719715656
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 20,
+    "numpy": "2.2.5",
+    "parameters": 5281,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "rl",
+      "es",
+      64,
+      0
+    ],
+    "checkpoints": [
+      {
+        "es95": 7265.531221386966,
+        "es99": 10313.874481236237,
+        "mean_loss": 47.21004995120392,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 4.064094747998752,
+        "threshold": 0.7914125526641829,
+        "turnover": 342553.15403134486
+      },
+      {
+        "es95": 6614.2027693235195,
+        "es99": 9390.69473114323,
+        "mean_loss": 51.37946057771028,
+        "paths": 30000,
+        "saturate": 0.0,
+        "seconds": 9.048806807000801,
+        "threshold": 0.5836238080521071,
+        "turnover": 514652.5868132098
+      },
+      {
+        "es95": 5773.294271068479,
+        "es99": 7794.62058828925,
+        "mean_loss": 76.88074357129932,
+        "paths": 100000,
+        "saturate": 0.0,
+        "seconds": 23.918346872000257,
+        "threshold": 0.5629061603388832,
+        "turnover": 533018.1698936438
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 21,
+    "numpy": "2.2.5",
+    "parameters": 18753,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "rl",
+      "es",
+      64,
+      1
+    ],
+    "checkpoints": [
+      {
+        "es95": 17968.288775463112,
+        "es99": 26543.81530180932,
+        "mean_loss": 87.64510428586726,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 3.8637135539975134,
+        "threshold": 1.2396036564528776,
+        "turnover": 304586.2497161285
+      },
+      {
+        "es95": 9837.090138954238,
+        "es99": 14010.952031717752,
+        "mean_loss": 64.20388123571622,
+        "paths": 30000,
+        "saturate": 0.0,
+        "seconds": 9.038485334996949,
+        "threshold": 0.9132944448280532,
+        "turnover": 409186.5262863091
+      },
+      {
+        "es95": 5415.799109092909,
+        "es99": 7901.661616066813,
+        "mean_loss": 54.15449192510069,
+        "paths": 100000,
+        "saturate": 3e-05,
+        "seconds": 23.994040327997936,
+        "threshold": 0.5190618350346571,
+        "turnover": 473169.2447650264
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 22,
+    "numpy": "2.2.5",
+    "parameters": 18753,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "rl",
+      "es",
+      64,
+      2
+    ],
+    "checkpoints": [
+      {
+        "es95": 9071.45340257181,
+        "es99": 14414.191586381665,
+        "mean_loss": 59.498387747332956,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 3.8387116949998017,
+        "threshold": 1.0141693213983054,
+        "turnover": 313616.2330979417
+      },
+      {
+        "es95": 8586.145285717894,
+        "es99": 12679.378919247561,
+        "mean_loss": 55.055464119550415,
+        "paths": 30000,
+        "saturate": 0.0,
+        "seconds": 8.530734852000023,
+        "threshold": 0.6773348769318505,
+        "turnover": 296532.324808205
+      },
+      {
+        "es95": 6149.681462602578,
+        "es99": 8480.010037430668,
+        "mean_loss": 38.76919775566853,
+        "paths": 100000,
+        "saturate": 0.0,
+        "seconds": 23.18365791600081,
+        "threshold": 0.561364259586387,
+        "turnover": 449460.94838598615
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 23,
+    "numpy": "2.2.5",
+    "parameters": 18753,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "rl",
+      "mse",
+      32,
+      0
+    ],
+    "checkpoints": [
+      {
+        "es95": 6936.451653343375,
+        "es99": 9210.894659347032,
+        "mean_loss": 59.53892359363325,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 2.6949422219986445,
+        "threshold": 1.0,
+        "turnover": 418036.6779001337
+      },
+      {
+        "es95": 6127.863731912768,
+        "es99": 8786.700134042761,
+        "mean_loss": 48.00411474504011,
+        "paths": 30000,
+        "saturate": 0.0,
+        "seconds": 5.30658163300177,
+        "threshold": 1.0,
+        "turnover": 482104.6841965646
+      },
+      {
+        "es95": 6040.863535635933,
+        "es99": 8698.184027555664,
+        "mean_loss": 69.71125674332295,
+        "paths": 100000,
+        "saturate": 0.0,
+        "seconds": 13.58040735800023,
+        "threshold": 1.0,
+        "turnover": 582791.543201406
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 24,
+    "numpy": "2.2.5",
+    "parameters": 5281,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "rl",
+      "mse",
+      32,
+      1
+    ],
+    "checkpoints": [
+      {
+        "es95": 11920.072367886618,
+        "es99": 17127.079179020453,
+        "mean_loss": 85.56112199403017,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 2.3950286309991498,
+        "threshold": 1.0,
+        "turnover": 306923.81820261915
+      },
+      {
+        "es95": 6170.503118316611,
+        "es99": 8440.414000101619,
+        "mean_loss": 49.255041656060264,
+        "paths": 30000,
+        "saturate": 0.0,
+        "seconds": 4.88586466599736,
+        "threshold": 1.0,
+        "turnover": 466064.2286157775
+      },
+      {
+        "es95": 5917.380275902714,
+        "es99": 8896.78501187813,
+        "mean_loss": 38.56105440692761,
+        "paths": 100000,
+        "saturate": 0.0,
+        "seconds": 12.97874670300007,
+        "threshold": 1.0,
+        "turnover": 525139.322653402
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 25,
+    "numpy": "2.2.5",
+    "parameters": 5281,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "rl",
+      "mse",
+      32,
+      2
+    ],
+    "checkpoints": [
+      {
+        "es95": 7422.640031072088,
+        "es99": 10549.759639446564,
+        "mean_loss": 44.70128210678049,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 2.4278784429989173,
+        "threshold": 1.0,
+        "turnover": 418671.7191065182
+      },
+      {
+        "es95": 6853.8540430194425,
+        "es99": 9533.20357845929,
+        "mean_loss": 55.77136467342078,
+        "paths": 30000,
+        "saturate": 0.0,
+        "seconds": 4.948223906998464,
+        "threshold": 1.0,
+        "turnover": 398233.2195717494
+      },
+      {
+        "es95": 5502.625744937252,
+        "es99": 7832.015941500047,
+        "mean_loss": 48.581291315344465,
+        "paths": 100000,
+        "saturate": 0.0,
+        "seconds": 12.966378061999421,
+        "threshold": 1.0,
+        "turnover": 466401.8159939524
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 26,
+    "numpy": "2.2.5",
+    "parameters": 5281,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "rl",
+      "mse",
+      64,
+      0
+    ],
+    "checkpoints": [
+      {
+        "es95": 7248.575223337756,
+        "es99": 9730.886264825673,
+        "mean_loss": 50.57933613875096,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 4.144507811997755,
+        "threshold": 1.0,
+        "turnover": 414690.5894262039
+      },
+      {
+        "es95": 6569.76524501151,
+        "es99": 9903.40713767194,
+        "mean_loss": 36.37818772831991,
+        "paths": 30000,
+        "saturate": 4.6666666666666665e-05,
+        "seconds": 9.290224415999546,
+        "threshold": 1.0,
+        "turnover": 485660.25384594535
+      },
+      {
+        "es95": 6029.481780524787,
+        "es99": 8705.06862988465,
+        "mean_loss": 73.26945608811954,
+        "paths": 100000,
+        "saturate": 0.0,
+        "seconds": 24.64106690599874,
+        "threshold": 1.0,
+        "turnover": 625807.1018453983
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 27,
+    "numpy": "2.2.5",
+    "parameters": 18753,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "rl",
+      "mse",
+      64,
+      1
+    ],
+    "checkpoints": [
+      {
+        "es95": 12240.31268752205,
+        "es99": 18706.468150133416,
+        "mean_loss": 91.48024029691419,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 4.219573889000458,
+        "threshold": 1.0,
+        "turnover": 334874.4120239117
+      },
+      {
+        "es95": 6167.555383975742,
+        "es99": 8260.403049509105,
+        "mean_loss": 50.753442696878245,
+        "paths": 30000,
+        "saturate": 0.0,
+        "seconds": 9.326077955000073,
+        "threshold": 1.0,
+        "turnover": 425297.9058499311
+      },
+      {
+        "es95": 6284.87213444288,
+        "es99": 9300.565554220047,
+        "mean_loss": 36.6821026278093,
+        "paths": 100000,
+        "saturate": 0.0,
+        "seconds": 24.348581285001273,
+        "threshold": 1.0,
+        "turnover": 526075.0034425214
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 28,
+    "numpy": "2.2.5",
+    "parameters": 18753,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  },
+  {
+    "arm": [
+      "rl",
+      "mse",
+      64,
+      2
+    ],
+    "checkpoints": [
+      {
+        "es95": 9534.905968376588,
+        "es99": 16156.47179563282,
+        "mean_loss": 39.14274277426455,
+        "paths": 10000,
+        "saturate": 0.0,
+        "seconds": 3.9569803580016014,
+        "threshold": 1.0,
+        "turnover": 367553.8875278762
+      },
+      {
+        "es95": 9117.731249183986,
+        "es99": 13373.996620123531,
+        "mean_loss": 50.26911147680552,
+        "paths": 30000,
+        "saturate": 0.0,
+        "seconds": 8.903313987000729,
+        "threshold": 1.0,
+        "turnover": 271580.71612161095
+      },
+      {
+        "es95": 5480.4658980600425,
+        "es99": 7744.442452459945,
+        "mean_loss": 46.90446583212049,
+        "paths": 100000,
+        "saturate": 0.0,
+        "seconds": 23.798434993001138,
+        "threshold": 1.0,
+        "turnover": 455356.98695694114
+      }
+    ],
+    "cpu": "x86_64",
+    "inputs": {
+      "hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f",
+      "policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415"
+    },
+    "job": 29,
+    "numpy": "2.2.5",
+    "parameters": 18753,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.7.1+cpu"
+  }
+]
