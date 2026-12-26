@@ -1,0 +1,28 @@
+"""Run the saved-label and model notebooks using a clean kernel each. Codex assisted."""
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import sys, json
+import nbformat
+from nbclient import NotebookClient
+
+root = Path(__file__).resolve().parents[1]
+output = root/'runs/replayed'
+output.mkdir(exist_ok=True, parents=True)
+with TemporaryDirectory() as temp:
+    kernel = Path(temp)/'kernels'/'spx-replay'
+    kernel.mkdir(parents=True)
+    (kernel/'kernel.json').write_text(json.dumps(dict(
+        argv=[sys.executable,'-m','ipykernel_launcher','-f','{connection_file}'],
+        display_name='SPX replay',language='python')))
+    os.environ['JUPYTER_PATH']=temp
+    for name in ('10_synthetic','11_mlp'):
+        path = root/'notebooks'/(name+'.ipynb')
+        book = nbformat.read(path,4)
+        for cell in book.cells:
+            if cell.cell_type=='code':
+                cell.outputs=[]
+                cell.execution_count=None
+        NotebookClient(book,timeout=600,kernel_name='spx-replay').execute(cwd=str(root))
+        nbformat.write(book, output/path.name)
+        print(name, 'executed successfully',flush=True)

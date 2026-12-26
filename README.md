@@ -9,7 +9,7 @@ We compare classical Heston, optimised numerical Heston and a supervised MLP. Th
 This is a working submission. See the [checklist](PROJECT_CHECKLIST.md) for the evidence currently available. Only completed analyses support scientific claims.
 
 1. Open [10 · Development labels](notebooks/10_synthetic.ipynb) to inspect the saved training and validation outputs.
-2. Open [11 · Model comparison](notebooks/11_mlp.ipynb) to review the selection procedure. Development experiments are in progress.
+2. Open [11 · Model comparison](notebooks/11_mlp.ipynb) to review the selection procedure. The 19 saved fits can be replayed without TensorFlow.
 
 ## Reproduction
 
@@ -18,3 +18,18 @@ Use Python 3.12. Create a virtual environment, install requirements.txt and sele
 ## Evidence and writing
 
 Run `./python.sh scripts/check_delivery.py` to check notebook links and saved development batches. The [article plan](report/PLAN.md) follows the course order. The main analysis uses a single baseline calibration specification. A planned sensitivity study was stopped for runtime reasons. Its partial observations are excluded from the comparisons.
+
+## Local execution
+
+Choose Python 3.12 in Jupyter or run from the root on macOS or Linux.
+
+    python3.12 -m venv .venv
+    .venv/bin/python -m pip install -r requirements.txt
+    .venv/bin/python scripts/check_delivery.py
+    .venv/bin/python scripts/replay_delivery.py
+
+The replay writes separate notebooks to runs/replayed. The replay reads 213 saved development batches and 19 checkpoints. Use a C++17 compiler for the numerical tests. From a shell with the virtual environment activated, run `./python.sh -m unittest discover -s tests`.
+
+## Full development training
+
+For a fresh fit use Python 3.12 on Linux x86-64 with a C++17 compiler. Install requirements-training.txt, activate the environment and run `TF_ENABLE_ONEDNN_OPTS=0 KERAS_BACKEND=tensorflow ./python.sh scripts/retrain.py --workers 2`. The model search first compares ten networks. The nine checks depend on the best direct and residual networks. Keep outputs under runs/refit11. Pass --resume only for a stopped run in the same environment. The saved inference route uses NumPy and SciPy. Hardware and math library versions can change low-order digits.

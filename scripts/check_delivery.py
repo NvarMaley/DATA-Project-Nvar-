@@ -18,7 +18,7 @@ for path in sorted((root/'notebooks').glob('*.ipynb')):
     book = nbformat.read(path, as_version=4)
     nbformat.validate(book)
     code = [cell for cell in book.cells if cell.cell_type=='code']
-    if not code or any(o.output_type=='error' for c in code for o in c.outputs):
+    if not code or any(c.execution_count is None for c in code) or any(o.output_type=='error' for c in code for o in c.outputs):
         raise ValueError('Invalid code or failed output')
     print(path.stem, len(code), 'code cells', sum(c.execution_count is not None for c in code), 'executed')
 summary = json.loads((root/'evidence/summary.json').read_text())
@@ -35,3 +35,14 @@ for batch in ledger['batches']:
 if len(files)!=213 or set(folder.rglob('*.npz'))!=files:
     raise ValueError('Incomplete development data')
 print('Verified',len(files),'synthetic development files')
+models = root/'evidence/mlp'
+checks = json.loads((models/'checksums.json').read_text())
+if set(checks)!={f'{i:02d}.npz' for i in range(1,20)}:
+    raise ValueError('Incomplete trial ledger')
+for key,sha in checks.items():
+    if sha256((models/key).read_bytes()).hexdigest()!=sha:
+        raise ValueError('Model file differs from saved digest')
+    with np.load(models/key,allow_pickle=False) as checkpoint:
+        if bool(checkpoint['rehearsal']) or json.loads(str(checkpoint['config']))['id']!=int(key[:2]):
+            raise ValueError('Trial identity or mode changed')
+print('Verified 19 development checkpoints')

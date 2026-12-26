@@ -12,7 +12,7 @@ How much does replacing numerical Heston pricing with a faster neural network ch
 - [ ] 06–08 · Benchmark numerical Heston against the other solver, finite differences and Monte Carlo. Keep numerical failure counts.
 - [ ] 09 · Document common calibration inputs and baseline results under identical settings. Restrict conclusions to the baseline settings.
 - [x] 10 · [Synthetic development labels](notebooks/10_synthetic.ipynb). Check 213 files, group separation, parity, validity and exclusions.
-- [ ] 11 · [Network selection](notebooks/11_mlp.ipynb). Compare direct and residual networks with Black–Scholes and a linear control. Audit fixed-strike delta and sensitivity to seeds.
+- [x] 11 · [Network selection](notebooks/11_mlp.ipynb). Compare direct and residual networks with Black–Scholes and a linear control. Audit fixed-strike delta and sensitivity to seeds.
 - [ ] 14 · Freeze source, inputs, statistical design and selected model before reserved access. Report out-of-sample price, delta and timing comparisons.
 - [ ] 15 · Compare the three engines on matched market contracts with fixed parameters and separate refits. Report failures and coverage by session.
 - [ ] 16 · Compare matched self-financing hedges, transaction costs and net losses. Primary endpoint is the paired change in 95% Expected Shortfall. Report the 99% sensitivity.
