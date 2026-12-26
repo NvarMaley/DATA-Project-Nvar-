@@ -101,3 +101,7 @@ Install Clang++ or set CXX to a single executable supporting C++17 and shared li
 ## Heston numerical fixtures
 
 Install a C++17 compiler (tested with Apple clang++) and run `./python.sh scripts/share_run.py 06_heston` in the configured environment. The notebook compiles the callback locally and records the compiler version. Keep runs/heston private. The frozen fixtures need no market quotes.
+
+### Notebook 10 development schedule
+
+Run `./python.sh scripts/plan10.py` after installation. This checks the deterministic input layout before pricing. The default queue has 213 batches with 44,800 training pairs and 9,600 validation pairs. Each of the 3,400 surfaces stays within one batch. Test and stress receive no pricing jobs. The development input digest observed on the reference Mac was `08ef9814d8f1fd5be214960a82dd050adf722fbc5f549b06b021379501425679`. It covers the ordered batch boundaries and the input arrays. Price and delta validation require the subsequent scientific run.
