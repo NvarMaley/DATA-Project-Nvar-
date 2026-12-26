@@ -16,7 +16,7 @@ with TemporaryDirectory() as temp:
         argv=[sys.executable,'-m','ipykernel_launcher','-f','{connection_file}'],
         display_name='SPX replay',language='python')))
     os.environ['JUPYTER_PATH']=temp
-    for name in ('09_calibration','10_synthetic','11_mlp'):
+    for name in ('09_calibration','10_synthetic','11_mlp','16_hedging'):
         path = root/'notebooks'/(name+'.ipynb')
         book = nbformat.read(path,4)
         for cell in book.cells:

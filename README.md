@@ -39,3 +39,12 @@ For a fresh fit use Python 3.12 on Linux x86-64 with a C++17 compiler. Install r
 ## Hedge development check
 
 With the virtual environment active, run `./python.sh scripts/hedge16.py --count 32`. This small development check fixes the first jointly converged development session, 4 January 2010, and uses its guarded parameters for all methods. The simulated short call has spot and strike 2,500 and 30 calendar days to expiry. Rates of 3% and continuous dividend carry of 1.5% are fixed scenario assumptions. The simulation retains negative Euler variance states for diagnostics and uses their nonnegative part for pricing. At zero variance the residual model uses the deterministic Black–Scholes limit, including midpoint delta at the forward strike. Monitor these states separately because the network was trained on positive initial variances. The pilot checks cash accounting only.
+
+## Development hedge results
+
+[16 · Matched hedging](notebooks/16_hedging.ipynb) reads the saved USD losses and reconstructs the paired bootstrap. For full development reproduction, use an activated Python 3.12 environment with a C++17 compiler and run the following commands.
+
+    ./python.sh scripts/paths16.py 0 120 --workers 4
+    ./python.sh scripts/ledger16.py
+
+The recorded calculation used 120 disjoint blocks of 250 paths on 12 Linux CPU instances. Six had 16 vCPUs each and six had four each. The Mac collected and checked all blocks against regenerated paths. The distributed calculation and collection took under two minutes. A four-worker run can take several minutes. The primary interval applies to simulated paths under the specified calibration. Three guarded evaluations failed and their path identifiers are shown. Raw test data are outside this development analysis.

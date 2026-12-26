@@ -16,7 +16,8 @@ How much does replacing numerical Heston pricing with a faster neural network ch
 - [ ] 14 · Freeze source, inputs, statistical design and selected model before reserved access. Report out-of-sample price, delta and timing comparisons.
 - [ ] 15 · Compare the three engines on matched market contracts with fixed parameters and separate refits. Report failures and coverage by session.
 - [x] 16 pilot · Run the three hedge rules on 32 matched development paths and verify the cash identities.
-- [ ] 16 · Compare matched self-financing hedges, transaction costs and net losses. Primary endpoint is the paired change in 95% Expected Shortfall. Report the 99% sensitivity.
+- [x] 16 · [Development hedge ledger](notebooks/16_hedging.ipynb) and paired 95% interval.
+- [ ] 16 · Confirm separately after the freeze. Compare matched self-financing hedges, transaction costs and net losses. Primary endpoint is the paired change in 95% Expected Shortfall. Report the 99% sensitivity.
 - [ ] 17 · Measure ten-day portfolio risk at 97.5% using matched scenarios, nested reference repricing and uncertainty checks.
 - [ ] 22–23 · Audit leakage, paired uncertainty, numerical error, selection and coverage. Generate tables and figures from evidence.
 - [ ] 24–26 · Complete the English SIAM paper, tool disclosure, clean reproduction, presentation and submission.
