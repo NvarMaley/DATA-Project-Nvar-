@@ -76,14 +76,14 @@ git rev-parse HEAD
 python3 -c 'import sys; assert sys.version_info[:2] == (3, 12)'
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install --no-cache-dir -r requirements.txt
 export SPX_PYTHON="$PWD/.venv/bin/python"
 ./scripts/reproduce.sh
 ```
 
 The quick checkout includes the reported files. Without the two historical commits, [14A](notebooks/14_freeze.ipynb) checks the snapshot hashes and skips its Git ancestry check. To include that check in the shallow checkout above, run `git fetch --unshallow origin main` and restart the notebook. This may require additional disk space. The optional count of extracted 2023 inputs starts at zero in a fresh checkout. Section C2 of [25](notebooks/25_reproduction.ipynb) reconstructs the 14 files from the included data.
 
-For interactive work, run `python -m ipykernel install --user --name spx-study --display-name "SPX study"` in the activated environment. Select **SPX study**, open a notebook under `notebooks/` and use **Restart Kernel and Run All Cells**. Leave the reconstruction switches off. The scripted review writes copies under `runs/replayed/`. A fresh Linux test checks portability. The course instance itself has not been tested.
+For interactive work, run `python -m ipykernel install --user --name spx-study --display-name "SPX study"` in the activated environment. Select **SPX study**, open a notebook under `notebooks/` and use **Restart Kernel and Run All Cells**. Leave the reconstruction switches off. The scripted review writes copies under `runs/replayed/`. To check the installation, run `python -m pip check`. The scripted review selects its own kernel and does not require interactive registration.
 
 ### Workload and dependencies
 
@@ -107,7 +107,11 @@ The default replay checks the packaged evidence and recomputes the analyses in f
 | Basket and volatility states | Run the saved comparisons in the notebook review. Time the optional numerical reconstruction separately on the target CPU. | CPU with NumPy and SciPy. The two studies do not require a GPU. |
 | C04 appendix | 63,184 scheduled outcomes. Budget for a multi-day CPU rebuild. No final runtime measured yet. | CPU on macOS and Linux, C++17. The review reads verified monthly tables. |
 
-CPU hours sum work over processes. Parallel elapsed time depends on worker count, contention and collection. These timings describe particular runs. The provided course workspace has not been benchmarked here. The [reproduction guide](notebooks/25_reproduction.ipynb) separates replay, selective rebuilds and fresh training. Keep an untouched checkout for verification because some development merges replace their output tables.
+CPU hours sum work over processes. Parallel elapsed time depends on worker count, contention and collection. These timings describe particular runs.
+
+**Nuvolos check.** On the course instance (JupyterLab 4.5.0, Python 3.12.12), a fresh depth-one checkout of [d22310f](https://github.com/NvarMaley/DATA-Project-Nvar-/commit/d22310f738a6305ef7bd6c1eb7fa398b3e1a7f58) ran `./scripts/reproduce.sh` in 3 min 32 s, excluding download and installation. All 37 output notebooks matched the expected filenames and all 198 code cells executed without errors. The environment passed `pip check` and Git reported a clean working tree. This measured replay used saved fits and the partial C04 inventory. Full recalibration and training were outside this check.
+
+The [reproduction guide](notebooks/25_reproduction.ipynb) separates replay, selective rebuilds and fresh training. Keep an untouched checkout for verification because some development merges replace their output tables.
 
 Full reconstruction uses a POSIX shell, a filesystem supporting symbolic and hard links, bsdtar with 7z support (libarchive-tools on Linux), and a C++17 compiler. If clang++ is unavailable, set `export CXX=g++` before starting the shell recipes or launching Jupyter. Poppler's pdftoppm is optional for regenerating PNG previews with the final figure script. Recorded figures and the default replay need no external renderer.
 
