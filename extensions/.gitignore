@@ -4,3 +4,5 @@ evidence/18/receipt.json
 evidence/18/transfer/positions.parquet
 evidence/*.partial/
 evidence/18/*.partial/
+evidence/13/jobs/
+evidence/21/jobs/

@@ -1,6 +1,17 @@
 # Exploratory studies · SPX Heston
 
-This branch extends submission commit 2694cdda41a97f5483b78ff17dde5779206b2848. Everything outside this directory stays frozen. The public submission remains independently runnable. None of the extensions has passed final acceptance yet. The 2023 outcomes are already known. No new result is a blind confirmation, and no new choice may change release G1 or use its evaluation data for tuning.
+This branch extends submission commit 2694cdda41a97f5483b78ff17dde5779206b2848. Everything outside this directory stays frozen. The public submission remains independently runnable. Five studies have passed independent review and clean replay. Inclusion in the paper remains a separate decision. The 2023 outcomes are already known. No new result is a blind confirmation, and no new choice may change release G1 or use its evaluation data for tuning.
+
+## Reproduce the reviewed studies
+
+Use Python 3.12 with the [root dependencies](../requirements.txt). From a clean checkout of this branch run the following commands. They verify the published notebooks and execute each in a separate fresh kernel on one machine. No cloud accounts are needed.
+
+```bash
+python -m pip install -r requirements.txt
+python extensions/scripts/replay.py
+```
+
+Use `--working-tree` on a source export without Git. Each notebook gives a second, compute-intensive route. For neural policy training use PyTorch 2.7.1 CPU and one BLAS thread per process. The numerical engines require a C++17 compiler. Full experiments write to new directories. The quick route requires neither a pricing cluster nor private training checkpoints. See the [acceptance record](REVIEW.md).
 
 ## Dependency graph and acceptance register
 
@@ -9,13 +20,13 @@ Read each plan in order. Every listed subtask starts pending unless marked other
 | ID and plan | Verified upstream inputs required | Output to review | Status |
 |---|---|---|---|
 | [C04](plans/C04.md) | 02, 05, 06, 09 | paired sensitivity ledger, failures and intervals | in progress, 16,740 verified prior keys |
-| [12](plans/12.md) | 06, 10, 11 | GP price, derivative and uncertainty panels | executed, replay audit pending |
+| [12](plans/12.md) | 06, 10, 11 | GP price, derivative and uncertainty panels | reviewed on macOS and Linux |
 | [13](plans/13.md) | 09, 11, 12 | equal-cost search traces and scores | running on validation dates |
-| [18a](plans/18a.md) | 16, 17 | recurrent and memory-free losses | executed, replay audit pending |
-| [18b](plans/18b.md) | 16, 17 and shared 18a ledger | policy losses and diagnostics | executed, replay audit pending |
+| [18a](plans/18a.md) | 16, 17 | recurrent and memory-free losses | reviewed on macOS and Linux |
+| [18b](plans/18b.md) | 16, 17 and shared 18a ledger | policy losses and diagnostics | reviewed on macOS and Linux |
 | [19](plans/19.md) | 00 and independent SPY sources | theoretical decisions and regret | 24,681,665 rows audited, missing notice vintages |
-| [20a](plans/20a.md) | 08 | gradient spectrum and prediction errors | executed, replay audit pending |
-| [20b](plans/20b.md) | 02, 09, 16, 17 | mixture and conditional diagnostics | executed, replay audit pending |
+| [20a](plans/20a.md) | 08 | gradient spectrum and prediction errors | reviewed on macOS and Linux |
+| [20b](plans/20b.md) | 02, 09, 16, 17 | mixture and conditional diagnostics | reviewed on macOS and Linux |
 | [21](plans/21.md) | 11, 13, 17 | four-module risk game or documented identification failure | waiting for 13 |
 
 C04, 12, 18a, 19, 20a and 20b have independent starting points. Prioritise paired hedge risk and numerical robustness. Do not require C04 to train another method. Reuse the existing 19 development fits, calibration panels, 30,000 simulated paths with 29,603 complete three-way matches, original risk and market evaluations where compatible. Never substitute the existing feature attribution for a module switch or the old VIX split for a mixture. The archived notebooks are specifications, not executed evidence.
