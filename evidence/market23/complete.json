@@ -1,0 +1,15 @@
+{
+  "exposure": "January previously seen",
+  "files": {
+    "contrasts.csv": "f9483937050e6fe2d4ec58453ab7dd4eb02713b03864c3c289f3f20435304989",
+    "receipts.csv": "3971f220b4176085119c3a033af0374b9b964e79dbd8eea2641502bff9798e27",
+    "sessions.csv": "7fff1e13e5b80a159baee8d14a10ebdf38192d707ee210636817f97c9bd1b327",
+    "summary.csv": "04490be147ca3d87d09194971508d471e9a61383aa4874c914924ff5c78089b7"
+  },
+  "model_sha256": "f6c0ec4a8ed47d3563b748c82a2591511749b5cb2e61933e9b7905834e1f27db",
+  "proof": "c9e59c6c879bd76e6889a14f3ea22dda122931b4043cf436bdcd78c861eaecbd",
+  "release_sha256": "8370771b7e2eca170c2e5fdc524b731e135e6736d5d9fae23127e2d6adc135a0",
+  "scheduled": 250,
+  "stage": "score23",
+  "transfer": true
+}

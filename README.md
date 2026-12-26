@@ -28,6 +28,17 @@ Use Python 3.12. Create a virtual environment, install requirements.txt and sele
 
 Run `./python.sh scripts/check_delivery.py` to check notebook links and saved development batches. The [article plan](report/PLAN.md) follows the course order. The main analysis uses a single baseline calibration specification. A planned sensitivity study was stopped for runtime reasons. Its partial observations are excluded from the comparisons.
 
+## SPX market results
+
+[2023 evaluation](notebooks/15_evaluation.ipynb) compares 803,895 matched call or put observations over 249 sessions. January had prior exposure. The 3 January session has no quotes. Each eligible day receives equal weight.
+
+| MLP minus optimised Heston price MAE | Full year, points (95% interval) | February–December, points (95% interval) |
+|---|---:|---:|
+| Shared parameters | +0.992 [0.909, 1.098] | +1.017 [0.924, 1.129] |
+| Separate fits | +0.484 [0.394, 0.597] | +0.519 [0.421, 0.633] |
+
+Both numerical methods had a full-year MAE of 1.710 points. The network's error was 2.702 points at shared parameters and 2.194 after fitting its five inputs. The reported intervals use paired five-session blocks. A usable fit can reach the optimisation budget. The selected MLP fit did so on 27 days and each numerical method on one day. The notebook checks the 221 dates with joint convergence separately. Midpoint agreement and simulated hedge losses answer different questions.
+
 ## Conditional hedge result
 
 In the [post-freeze simulation](notebooks/17_confirmation.ipynb), replacing optimised Heston with the MLP reduced daily net hedging loss ES95 by USD 240.60 per short call (paired 95% interval for MLP minus optimised Heston −255.82 to −224.78). Mean loss changed by −0.64 USD. The first eligible calibration was 1 February 2023. We used 29,603 matched paths out of 30,000. Optimised Heston rejected deltas on 397 paths near maturity. The full-sample MLP minus classical Heston difference was −240.88 USD. The MLP violated delta bounds on 20,255 paths at least once. These conditional simulations cannot establish a trading advantage or lower risk across all dates. A lower static loss estimate can reflect underpricing. At the highest strike (105% of initial spot), 8,147 of 30,000 MLP marks were negative.
@@ -42,11 +53,11 @@ Choose Python 3.12 in Jupyter or run from the root on macOS or Linux.
     .venv/bin/python -m pip install -r requirements.txt
     ./scripts/reproduce.sh
 
-Before executing any notebook the replay checks every file listed in the [evidence manifest](config/evidence_sha256.json) and all local notebook links. Use an untouched checkout for this check. Rebuilt evidence may differ at the byte level, particularly compressed arrays and timings. The replay writes separate notebooks to runs/replayed. The replay reads 213 saved development batches and 19 checkpoints. [Market validation](notebooks/15_market.ipynb) compares common parameters and separate refits on 756 scheduled sessions. Use a C++17 compiler for the numerical tests. From a shell with the virtual environment activated, run `./python.sh -m unittest discover -s tests`.
+Before executing any notebook the replay checks every file listed in the [evidence manifest](config/evidence_sha256.json) and all local notebook links. Use an untouched checkout for this check. Rebuilt evidence may differ at the byte level, particularly compressed arrays and timings. The replay writes separate notebooks to runs/replayed. The replay reads 213 saved development batches and 19 checkpoints. [Market validation](notebooks/15_market.ipynb) compares common parameters and separate refits on 756 scheduled sessions. Use a C++17 compiler for the numerical tests. Set `export CXX=g++` if clang++ is unavailable. From a shell with the virtual environment activated, run `./python.sh -m unittest discover -s tests`.
 
 ## Full development training
 
-For a fresh fit use Python 3.12 on Linux x86-64 with a C++17 compiler. Install requirements-training.txt, activate the environment and run `TF_ENABLE_ONEDNN_OPTS=0 KERAS_BACKEND=tensorflow ./python.sh scripts/retrain.py --workers 2`. The model search first compares ten networks. The nine checks depend on the best direct and residual networks. Keep outputs under runs/refit11. Pass --resume only for a stopped run in the same environment. The saved inference route uses NumPy and SciPy. Hardware and math library versions can change low-order digits.
+For a fresh fit from archived labels use Python 3.12 on Linux x86-64. Check the development inputs with `./python.sh scripts/retrain.py --check-inputs` in the base environment. Install requirements-training.txt, activate the environment and run `TF_ENABLE_ONEDNN_OPTS=0 KERAS_BACKEND=tensorflow ./python.sh scripts/retrain.py --workers 2`. The model search first compares ten networks. The nine checks depend on the best direct and residual networks. Keep outputs under runs/refit11. Pass --resume only for a stopped run in the same environment. The saved inference route uses NumPy and SciPy. Hardware and math library versions can change low-order digits.
 
 ## Hedge development check
 
@@ -73,6 +84,6 @@ Run the following after the base hedge calculation. Rebalancing stays daily as t
 
 ## Order of execution
 
-The default replay is **00, 01, 02, 04, 03, 05, 06, 07, 08, 09, 10, 11, 14 validation, 14 freeze, 14 synthetic, 15, 16, 17 development, 17 confirmation, 20b, 21, 22, 23, 25**. Notebook 04 precedes 03 because the limited settlement match informs contract identifiers. Numbering preserves study identifiers. Only the linked [checklist](PROJECT_CHECKLIST.md) defines the submission.
+The default replay is **00, 01, 02, 04, 03, 05, 06, 07, 08, 09, 10, 11, 14 validation, 14 freeze, 14 synthetic, 15 validation, 15 evaluation, 16, 17 development, 17 confirmation, 20b, 21, 22, 23, 25**. Notebook 04 precedes 03 because the limited settlement match informs contract identifiers. Numbering preserves study identifiers. Only the linked [checklist](PROJECT_CHECKLIST.md) defines the submission.
 
 For a raw-data reproduction start from a fresh working directory. Rebuild quotes in 02, run the settlement check in 04, then run `./python.sh scripts/forward03.py --rebuild`. The panel check must pass before continuing. Run the IV reconstruction in 05. The packaged panels used by 09 are compared with the regenerated panels before the optional recalibration. The historical and held-out routes use separate output directories. Do not overwrite a published result with a new numerical run.
