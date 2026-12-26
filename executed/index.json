@@ -92,9 +92,9 @@
   },
   {
     "notebook": "13_search.ipynb",
-    "source_sha256": "8625c2610f01c1372f858fa32dc73749de515255bcfa7cb799c2039218e33491",
-    "public_sha256": "841b83dccfa37ddd57e754ec08381275a1dda856a148d969976f3360b8610009",
-    "code_cells": 4,
+    "source_sha256": "06691373f1a8c658ea62d5fc26230c341ba2032eb1ab19695a8d2da0ae9ba553",
+    "public_sha256": "c4c0b44dc77abe5f130dbf3059cdf696168930b8f17a56410b04db43a4f5c790",
+    "code_cells": 7,
     "scientific_result": false
   },
   {
