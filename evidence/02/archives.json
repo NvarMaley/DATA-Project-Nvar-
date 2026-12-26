@@ -1,0 +1,382 @@
+{
+  "spx_eod_2010.7z": {
+    "member": "ADA_OptionsDX_SPX_2010_2017/raw/spx_eod_2010.7z",
+    "months": [
+      "201001",
+      "201002",
+      "201003",
+      "201004",
+      "201005",
+      "201006",
+      "201007",
+      "201008",
+      "201009",
+      "201010",
+      "201011",
+      "201012"
+    ],
+    "parent": "6d5a672ec705354ddfe65d2df07f78f0589c4740127cac276a5d9148cf0cfa02",
+    "parts": [
+      "source/spx_eod_2010.7z.00"
+    ],
+    "sha256": "0eb8925dce3db6c2ca60fca56b9a24b9d707f364093023c4f0167bb038bdff3c",
+    "size": 10062621,
+    "source": "ADA_OptionsDX_SPX_2010_2017.zip"
+  },
+  "spx_eod_2011.7z": {
+    "member": "ADA_OptionsDX_SPX_2010_2017/raw/spx_eod_2011.7z",
+    "months": [
+      "201101",
+      "201102",
+      "201103",
+      "201104",
+      "201105",
+      "201106",
+      "201107",
+      "201108",
+      "201109",
+      "201110",
+      "201111",
+      "201112"
+    ],
+    "parent": "6d5a672ec705354ddfe65d2df07f78f0589c4740127cac276a5d9148cf0cfa02",
+    "parts": [
+      "source/spx_eod_2011.7z.00"
+    ],
+    "sha256": "0ddd52e6bc110374dadf945d76199258de5485ceb72519ccbd6343cf06d85941",
+    "size": 10974757,
+    "source": "ADA_OptionsDX_SPX_2010_2017.zip"
+  },
+  "spx_eod_2012.7z": {
+    "member": "ADA_OptionsDX_SPX_2010_2017/raw/spx_eod_2012.7z",
+    "months": [
+      "201201",
+      "201202",
+      "201203",
+      "201204",
+      "201205",
+      "201206",
+      "201207",
+      "201208",
+      "201209",
+      "201210",
+      "201211",
+      "201212"
+    ],
+    "parent": "6d5a672ec705354ddfe65d2df07f78f0589c4740127cac276a5d9148cf0cfa02",
+    "parts": [
+      "source/spx_eod_2012.7z.00"
+    ],
+    "sha256": "0a31da35a27d2c8afdeed7f27b352a1eb7c5b94a56381d386c06ecb5ad62bcbd",
+    "size": 13841109,
+    "source": "ADA_OptionsDX_SPX_2010_2017.zip"
+  },
+  "spx_eod_2013.7z": {
+    "member": "ADA_OptionsDX_SPX_2010_2017/raw/spx_eod_2013.7z",
+    "months": [
+      "201301",
+      "201302",
+      "201303",
+      "201304",
+      "201305",
+      "201306",
+      "201307",
+      "201308",
+      "201309",
+      "201310",
+      "201311",
+      "201312"
+    ],
+    "parent": "6d5a672ec705354ddfe65d2df07f78f0589c4740127cac276a5d9148cf0cfa02",
+    "parts": [
+      "source/spx_eod_2013.7z.00"
+    ],
+    "sha256": "669d5bad2f929b7bed9f637fce43f1cd4b12e367847a7ae013f18e305dd02820",
+    "size": 16832845,
+    "source": "ADA_OptionsDX_SPX_2010_2017.zip"
+  },
+  "spx_eod_2014.7z": {
+    "member": "ADA_OptionsDX_SPX_2010_2017/raw/spx_eod_2014.7z",
+    "months": [
+      "201401",
+      "201402",
+      "201403",
+      "201404",
+      "201405",
+      "201406",
+      "201407",
+      "201408",
+      "201409",
+      "201410",
+      "201411",
+      "201412"
+    ],
+    "parent": "6d5a672ec705354ddfe65d2df07f78f0589c4740127cac276a5d9148cf0cfa02",
+    "parts": [
+      "source/spx_eod_2014.7z.00"
+    ],
+    "sha256": "d681ff30aa2858d721115bacedc7e314b01d7a625cd41da86a755b7883c16f33",
+    "size": 25533415,
+    "source": "ADA_OptionsDX_SPX_2010_2017.zip"
+  },
+  "spx_eod_2015.7z": {
+    "member": "ADA_OptionsDX_SPX_2010_2017/raw/spx_eod_2015.7z",
+    "months": [
+      "201501",
+      "201502",
+      "201503",
+      "201504",
+      "201505",
+      "201506",
+      "201507",
+      "201508",
+      "201509",
+      "201510",
+      "201511",
+      "201512"
+    ],
+    "parent": "6d5a672ec705354ddfe65d2df07f78f0589c4740127cac276a5d9148cf0cfa02",
+    "parts": [
+      "source/spx_eod_2015.7z.00",
+      "source/spx_eod_2015.7z.01"
+    ],
+    "sha256": "2f6fbfe66575ceb7bc7b980396499bcb802e6b0950134b422faeee0dd89f620c",
+    "size": 41049379,
+    "source": "ADA_OptionsDX_SPX_2010_2017.zip"
+  },
+  "spx_eod_2016.7z": {
+    "member": "ADA_OptionsDX_SPX_2010_2017/raw/spx_eod_2016.7z",
+    "months": [
+      "201601",
+      "201602",
+      "201603",
+      "201604",
+      "201605",
+      "201606",
+      "201607",
+      "201608",
+      "201609",
+      "201610",
+      "201611",
+      "201612"
+    ],
+    "parent": "6d5a672ec705354ddfe65d2df07f78f0589c4740127cac276a5d9148cf0cfa02",
+    "parts": [
+      "source/spx_eod_2016.7z.00",
+      "source/spx_eod_2016.7z.01"
+    ],
+    "sha256": "affa507d701369fcebcb9028a0a7578ae92b53dbe705bfbc872ceb3beaf77199",
+    "size": 40484608,
+    "source": "ADA_OptionsDX_SPX_2010_2017.zip"
+  },
+  "spx_eod_2017.7z": {
+    "member": "ADA_OptionsDX_SPX_2010_2017/raw/spx_eod_2017.7z",
+    "months": [
+      "201701",
+      "201702",
+      "201703",
+      "201704",
+      "201705",
+      "201706",
+      "201707",
+      "201708",
+      "201709",
+      "201710",
+      "201711",
+      "201712"
+    ],
+    "parent": "6d5a672ec705354ddfe65d2df07f78f0589c4740127cac276a5d9148cf0cfa02",
+    "parts": [
+      "source/spx_eod_2017.7z.00",
+      "source/spx_eod_2017.7z.01"
+    ],
+    "sha256": "5a33be9b47d0a9c3aa2faf73838b9a79b25a6c4032c80dee97c64583336d4cfb",
+    "size": 44644336,
+    "source": "ADA_OptionsDX_SPX_2010_2017.zip"
+  },
+  "spx_eod_2018.7z": {
+    "member": "ADA_OptionsDX_SPX_2018_2023/raw/spx_eod_2018.7z",
+    "months": [
+      "201801",
+      "201802",
+      "201803",
+      "201804",
+      "201805",
+      "201806",
+      "201807",
+      "201808",
+      "201809",
+      "201810",
+      "201811",
+      "201812"
+    ],
+    "parent": "4a7c16131e81c0655c64db85554acfcad79e0aebe417bf27a319e477f7a77eb6",
+    "parts": [
+      "source/spx_eod_2018.7z.00",
+      "source/spx_eod_2018.7z.01"
+    ],
+    "sha256": "8347100aa6da7037083d404ab6d31055acfe4798d81a75f77b1c6ba030e1a80d",
+    "size": 66011849,
+    "source": "ADA_OptionsDX_SPX_2018_2023.zip"
+  },
+  "spx_eod_2019.7z": {
+    "member": "ADA_OptionsDX_SPX_2018_2023/raw/spx_eod_2019.7z",
+    "months": [
+      "201901",
+      "201902",
+      "201903",
+      "201904",
+      "201905",
+      "201906",
+      "201907",
+      "201908",
+      "201909",
+      "201910",
+      "201911",
+      "201912"
+    ],
+    "parent": "4a7c16131e81c0655c64db85554acfcad79e0aebe417bf27a319e477f7a77eb6",
+    "parts": [
+      "source/spx_eod_2019.7z.00",
+      "source/spx_eod_2019.7z.01"
+    ],
+    "sha256": "78ce6a9742aab1898f7f0be0d805388449ea82dbb03bb11ede5bbade51098c4d",
+    "size": 69094858,
+    "source": "ADA_OptionsDX_SPX_2018_2023.zip"
+  },
+  "spx_eod_2020.7z": {
+    "member": "ADA_OptionsDX_SPX_2018_2023/raw/spx_eod_2020.7z",
+    "months": [
+      "202001",
+      "202002",
+      "202003",
+      "202004",
+      "202005",
+      "202006",
+      "202007",
+      "202008",
+      "202009",
+      "202010",
+      "202011",
+      "202012"
+    ],
+    "parent": "4a7c16131e81c0655c64db85554acfcad79e0aebe417bf27a319e477f7a77eb6",
+    "parts": [
+      "source/spx_eod_2020.7z.00",
+      "source/spx_eod_2020.7z.01",
+      "source/spx_eod_2020.7z.02"
+    ],
+    "sha256": "fb168391dc42b9540c0360645a275d66a353143bae600db2b4573d576e8900ce",
+    "size": 87337248,
+    "source": "ADA_OptionsDX_SPX_2018_2023.zip"
+  },
+  "spx_eod_2021q1_2.7z": {
+    "member": "ADA_OptionsDX_SPX_2018_2023/raw/spx_eod_2021q1_2.7z",
+    "months": [
+      "202101",
+      "202102",
+      "202103",
+      "202104",
+      "202105",
+      "202106"
+    ],
+    "parent": "4a7c16131e81c0655c64db85554acfcad79e0aebe417bf27a319e477f7a77eb6",
+    "parts": [
+      "source/spx_eod_2021q1_2.7z.00",
+      "source/spx_eod_2021q1_2.7z.01"
+    ],
+    "sha256": "4c948258caceb221ff7d98c310f5e3fde55ab8089d8e7517e1796aa27ba1bf00",
+    "size": 47391710,
+    "source": "ADA_OptionsDX_SPX_2018_2023.zip"
+  },
+  "spx_eod_2021q3.7z": {
+    "member": "ADA_OptionsDX_SPX_2018_2023/raw/spx_eod_2021q3.7z",
+    "months": [
+      "202107",
+      "202108",
+      "202109"
+    ],
+    "parent": "4a7c16131e81c0655c64db85554acfcad79e0aebe417bf27a319e477f7a77eb6",
+    "parts": [
+      "source/spx_eod_2021q3.7z.00"
+    ],
+    "sha256": "71b81b566f98028fbf014dcf67335c1c1fb8fb1ee230190844736c26b7961089",
+    "size": 25318037,
+    "source": "ADA_OptionsDX_SPX_2018_2023.zip"
+  },
+  "spx_eod_2021q4.7z": {
+    "member": "ADA_OptionsDX_SPX_2018_2023/raw/spx_eod_2021q4.7z",
+    "months": [
+      "202110",
+      "202111",
+      "202112"
+    ],
+    "parent": "4a7c16131e81c0655c64db85554acfcad79e0aebe417bf27a319e477f7a77eb6",
+    "parts": [
+      "source/spx_eod_2021q4.7z.00"
+    ],
+    "sha256": "2411138a34893448acade612fc3a69c6bc0ef2a84087aedfadbe030378392d16",
+    "size": 29074003,
+    "source": "ADA_OptionsDX_SPX_2018_2023.zip"
+  },
+  "spx_eod_2022q1.7z": {
+    "member": "ADA_OptionsDX_SPX_2018_2023/raw/spx_eod_2022q1.7z",
+    "months": [
+      "202201",
+      "202202",
+      "202203"
+    ],
+    "parent": "4a7c16131e81c0655c64db85554acfcad79e0aebe417bf27a319e477f7a77eb6",
+    "parts": [
+      "source/spx_eod_2022q1.7z.00"
+    ],
+    "sha256": "774b7f7f8d76cfddfeb9539008b8c61105495f2731d4d085d0bbc33de5112268",
+    "size": 26627327,
+    "source": "ADA_OptionsDX_SPX_2018_2023.zip"
+  },
+  "spx_eod_2022q2.7z": {
+    "member": "ADA_OptionsDX_SPX_2018_2023/raw/spx_eod_2022q2.7z",
+    "months": [
+      "202204",
+      "202205",
+      "202206"
+    ],
+    "parent": "4a7c16131e81c0655c64db85554acfcad79e0aebe417bf27a319e477f7a77eb6",
+    "parts": [
+      "source/spx_eod_2022q2.7z.00"
+    ],
+    "sha256": "54324c81c839f55dac0120b67680f41e8193935af9d993e41d73d41023c500a3",
+    "size": 24615507,
+    "source": "ADA_OptionsDX_SPX_2018_2023.zip"
+  },
+  "spx_eod_2022q3.7z": {
+    "member": "ADA_OptionsDX_SPX_2018_2023/raw/spx_eod_2022q3.7z",
+    "months": [
+      "202207",
+      "202208",
+      "202209"
+    ],
+    "parent": "4a7c16131e81c0655c64db85554acfcad79e0aebe417bf27a319e477f7a77eb6",
+    "parts": [
+      "source/spx_eod_2022q3.7z.00"
+    ],
+    "sha256": "a69b2c7a583588c5d9c5c756659d4157eab823b503185df81dd1e1c19a149f51",
+    "size": 25370865,
+    "source": "ADA_OptionsDX_SPX_2018_2023.zip"
+  },
+  "spx_eod_2022q4.7z": {
+    "member": "ADA_OptionsDX_SPX_2018_2023/raw/spx_eod_2022q4.7z",
+    "months": [
+      "202210",
+      "202211",
+      "202212"
+    ],
+    "parent": "4a7c16131e81c0655c64db85554acfcad79e0aebe417bf27a319e477f7a77eb6",
+    "parts": [
+      "source/spx_eod_2022q4.7z.00"
+    ],
+    "sha256": "128d740e910e291b8d84c0709434a817dff6fd81d7a0f8acd2c24c32d7b40f1f",
+    "size": 25302991,
+    "source": "ADA_OptionsDX_SPX_2018_2023.zip"
+  }
+}

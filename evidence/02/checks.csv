@@ -1,0 +1,11 @@
+criterion,metric,value
+D05,monthly_headers_and_lineage,156
+D05,distinct_authorised_archives,18
+D06,sides_without_valid_midpoint_retained,0
+D07,accounted,27094788
+D07,retained,16503010
+D07,removed,10591778
+D08,max_decimal_error,5.000062146382454e-07
+D08,knots_and_boundaries,19632
+D08,max_discount_error,1.1102230246251565e-16
+D08,unknown_release_dates,3272
