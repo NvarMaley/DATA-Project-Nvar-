@@ -1,0 +1,5 @@
+id,evidence,source,outcome
+H05,"Causality, padding, reset, path permutation, gradients and ledger",test_policies18.py,independent test suite
+H06,"Validation winner, 18 jobs, 54 checkpoints, matched deltas and ES",evaluate18.py and review18.py,passed
+H07,"Action bounds, baseline, score, terminal cash and RL gradients",test_policies18.py,independent test suite
+H08,"12 jobs, 36 checkpoints, 1.2 million rewards, training and matched risk",evaluate18.py and review18.py,passed

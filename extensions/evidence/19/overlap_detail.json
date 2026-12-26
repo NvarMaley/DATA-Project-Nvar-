@@ -1,0 +1,24 @@
+{
+  "stock_sha": "3640e34b8de32d86a3e1fd83e68e99013e5c130f72ed3a93287a2b651b24f843",
+  "days": 127,
+  "max_spot_gap": 0.0,
+  "max_cash_gap": 2.0000000000575113e-06,
+  "ex_dates": [
+    "2022-09-16",
+    "2022-12-16"
+  ],
+  "quote_sha": "8517b069f4d41e44f950dc79a3cdab694359b0fae91664190011e39dd8e48b76",
+  "mirror_extra": 82578,
+  "mirror_extra_valid": 0,
+  "equal_bid_and_ask": 1003910,
+  "max_bid_gap": 0.0,
+  "max_ask_gap": 0.0,
+  "missing_reference_id": "SPY220906C00300000",
+  "missing_date": "2022-08-03",
+  "valid": 1003911,
+  "matched": 1003910,
+  "within_015": 1003910,
+  "american": 1003911,
+  "pm": 1003911,
+  "unique": 1003911
+}

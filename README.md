@@ -6,7 +6,7 @@ We compare classical Heston, optimised numerical Heston and a supervised MLP. Th
 
 ## Start here
 
-Use the **submission** branch. For grading, check out the full 40-character commit identified in the submission email. Start with [25 · Reproduce the SPX study](notebooks/25_reproduction.ipynb) for environment checks and full rebuild commands. The [study scope](SCOPE.md) defines the primary comparison and the [checklist](PROJECT_CHECKLIST.md) distinguishes verified results from outstanding work. The archived [evaluation protocol](config/evaluation.json) governs held-out inference. The original candidate settings in config/acceptance.json remain unchanged so previously recorded computational checks can be verified.
+Open [00 · Study guide and key results](notebooks/00_study.ipynb) on the **integrated** branch. Use Python 3.12 and run `./scripts/reproduce.sh` after installing the base requirements. For grading, check out the full 40-character commit identified in the submission email. Start with [25 · Reproduce the SPX study](notebooks/25_reproduction.ipynb) for environment checks and full rebuild commands. The [study scope](SCOPE.md) defines the primary comparison and the [checklist](PROJECT_CHECKLIST.md) distinguishes verified results from outstanding work. The archived [evaluation protocol](config/evaluation.json) governs held-out inference. The original candidate settings in config/acceptance.json remain unchanged so previously recorded computational checks can be verified.
 
 | Question | Evidence |
 |---|---|
@@ -23,13 +23,28 @@ The selected network missed the joint accuracy target on 19,200 held-out synthet
 
 The synthetic test bootstrap resamples all 16 strike and maturity cells of a parameter group together, preserving paired calls and puts. The 600 test groups come from one partition of a shared Latin hypercube design. The intervals describe sensitivity to group composition for this fitted model. They do not capture variability from regenerating the entire design or retraining the network.
 
+The [G1 scope](SCOPE.md) is the historical protocol for the primary comparison. Its original scope restrictions apply to that comparison. The integrated edition also includes exploratory studies in the same reading order. [Chapter 00](notebooks/00_protocol.ipynb) records which outcomes were visible and how the analyses are separated. The reading order starts with results for review. A fresh reconstruction follows the chronological training, validation and evaluation instructions in chapter 25.
+
+## From prices to risk
+
+For the daily hedge of one short ATM call with a one-basis-point fee, the estimated 95% Expected Shortfall difference between the MLP and optimised Heston was −240.60 USD per contract. The paired 95% interval was −255.82 to −224.78 USD over 29,603 matched paths. The mean difference depends on exclusions. The experiment conditions on 1 February 2023 parameters and does not establish a reduction in realised losses. The compatible market sample gives an MLP price MAE gap of +0.992 points over 2023 and +1.017 from February through December.
+
+| Study question | Notebook and interpretation |
+|---|---|
+| How much does a second approximation help? | [12 · Gaussian process regression](notebooks/12_gp.ipynb) evaluates interpolation, Greeks and uncertainty under a smaller training budget. |
+| Can the hedge itself be learned? | [18a · LSTM](notebooks/18a_lstm.ipynb) and [18b · Reinforcement learning](notebooks/18b_policy.ipynb) change the decision rule on common paths. |
+| What changes with early exercise? | [19 · American options](notebooks/19_spy.ipynb) measures theoretical exercise regret on SPY under extrapolation. |
+| Does projection help in high dimensions? | [20a · Basket](notebooks/20a_basket.ipynb) compares full regression with projected inputs. |
+| Do results vary by regime? | [20b · Mixture](notebooks/20b_mixture.ipynb) complements the lagged VIX analysis with causal volatility states. |
+| How sensitive is calibration? | [Appendix C04](notebooks/C04_sensitivity.ipynb) audits complete monthly results. Partial coverage cannot support pooled conclusions. |
+
 ## Reproduction and resources
 
 The default replay checks the packaged evidence and recomputes the analyses in fresh kernels. It uses the saved market fits, synthetic labels, final fitted models and simulated losses. No cloud account, GPU, original provider ZIP or training framework is required. Start in the repository root or its notebooks directory. Keep held-out outcomes out of model selection. The [freeze record](evidence/G1/release.json) predates the reported test scoring. Earlier January 2023 exposure is disclosed separately.
 
 | Task | Recorded workload or planning estimate | Resources and evidence |
 |---|---|---|
-| Review all 25 notebooks | About 2 minutes after installation. Before the latest diagnostics, the 25-notebook replay took 107 seconds on macOS and 98 seconds on Linux. | Python 3.12 and [base requirements](requirements.txt). Allow about 5 GiB free for a checkout, Git history, environment and replay files. The evidence alone occupies about 1.5 GiB. |
+| Review all 33 notebooks | Allow several minutes after installation. Each chapter runs in a fresh kernel. | Python 3.12 and [base requirements](requirements.txt). Allow about 5 GiB free for a checkout, Git history, environment and replay files. The evidence alone occupies about 1.5 GiB. |
 | Rebuild quotes, settlement, forwards and implied volatilities | 156 monthly partitions. Allow several additional GiB for extracted files and intermediate tables. | Local CPU, bsdtar and C++17. The observed quote and forward directories occupied about 1.2 GiB and 838 MiB respectively. |
 | Recalibrate both numerical engines for 2010–2022 | 581.03 CPU hours across fits, equivalent to about 24 days of serial CPU time. | Mac and Linux CPU workers. Sum the cpu column in [the calibration ledger](evidence/calibration/fits.csv) and divide by 3,600. |
 | Generate development labels and retrain | Labels took about 35 seconds on six Mac processes. Training is a separate 19-trial search in two phases. | C++17 for new labels. Use Linux x86-64 and [training requirements](requirements-training.txt) for new fits. No comparable end-to-end training time was retained. |
@@ -42,7 +57,7 @@ Full reconstruction uses a POSIX shell, a filesystem supporting symbolic and har
 
 ## Evidence, attribution and writing
 
-Run `./python.sh scripts/check_delivery.py` to check the manifest, notebook links and saved evidence. The [article plan](report/PLAN.md) follows the course order. The main analysis uses a single baseline calibration specification. A planned sensitivity study was stopped for runtime reasons. Its partial observations are excluded from the comparisons.
+Run `./python.sh scripts/check_delivery.py` to check the manifest, notebook links and saved evidence. The [article plan](report/PLAN.md) follows the course order. The main analysis uses a single baseline calibration specification. C04 varies calibration choices separately. It cannot change the primary comparison.
 
 The [19 fitted models](evidence/mlp/checksums.json) are scientific outputs. Each contains the final retained parameters for one trial, the feature transformation, configuration and training history. Notebook 11 uses them to compare validation performance and independently recover the selected trial. They contain no optimiser state for resuming training.
 
@@ -113,6 +128,6 @@ Run the following after the base hedge calculation. Rebalancing stays daily as t
 
 ## Order of execution
 
-The default replay is **00, 01, 02, 04, 03, 05, 06, 07, 08, 09, 10, 11, 14 validation, 14 freeze, 14 synthetic, 15 validation, 15 evaluation, 16, 17 development, 17 confirmation, 20b, 21, 22, 23, 25**. Notebook 04 precedes 03 because the limited settlement match informs contract identifiers. Numbering preserves study identifiers. Only the linked [checklist](PROJECT_CHECKLIST.md) defines the submission.
+The default replay is **00 guide, 00 protocol, 01, 02, 04, 03, 05, 06, 07, 08, 09, 10, 11, 12, 14 validation, 14 freeze, 14 synthetic, 15 validation, 15 evaluation, 16, 17 development, 17 confirmation, 18a, 18b, 19, 20a, 20b VIX, 20b mixture, 21, 22, 23, C04, 25**. Notebook 04 precedes 03 because the limited settlement match informs contract identifiers. Numbering preserves study identifiers. Only the linked [checklist](PROJECT_CHECKLIST.md) defines the submission.
 
 For a raw-data reproduction start from a fresh working directory. Rebuild quotes in 02, run the settlement check in 04, then run `./python.sh scripts/forward03.py --rebuild`. The panel check must pass before continuing. Run the IV reconstruction in 05. The packaged panels used by 09 are compared with the regenerated panels before the optional recalibration. The historical and held-out routes use separate output directories. Do not overwrite a published result with a new numerical run.

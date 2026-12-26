@@ -3,6 +3,7 @@ from pathlib import Path
 from hashlib import sha256, file_digest
 import json
 import re
+import ast
 import numpy as np
 import nbformat
 
@@ -23,9 +24,33 @@ links = (root/'PROJECT_CHECKLIST.md').read_text() + (root/'README.md').read_text
 for target in re.findall(r'\]\(([^)]+)\)', links):
     if not (root/target).is_file():
         raise FileNotFoundError(target)
-allowed = {'00','01','02','03','04','05','06','07','08','09','10','11','14','15','16','17','20b','21','22','23','24','25','26'}
+allowed = {'00','01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18a','18b','19','20a','20b','C04','21','22','23','24','25','26'}
 notebooks = set((root/'notebooks').glob('*.ipynb'))
 linked = {root/name for name in re.findall(r'\]\((notebooks/[^)]+\.ipynb)\)',links)}
+tree=ast.parse((root/'scripts/replay_delivery.py').read_text())
+order,=[ast.literal_eval(node.iter) for node in ast.walk(tree)
+        if isinstance(node,ast.For) and isinstance(node.target,ast.Name) and node.target.id=='name']
+if len(order)!=len(set(order)) or set(order)!={p.stem for p in notebooks}:
+    raise ValueError('Replay order and notebook inventory differ')
+for manifest_path in ('extensions/replay.json','extensions/inventory.json'):
+    registry=json.loads((root/manifest_path).read_text())
+    for name,record in registry['notebooks'].items():
+        path=root/name
+        if path not in notebooks or sha256(path.read_bytes()).hexdigest()!=record['sha256']:
+            raise ValueError('Notebook digest changed '+name)
+        if sum(c.cell_type=='code' for c in nbformat.read(path,as_version=4).cells)!=record['cells']:
+            raise ValueError('Cell count changed '+name)
+    if 'evidence' in registry:
+        if set(registry['notebooks'])!={str(p.relative_to(root)) for p in notebooks}:
+            raise ValueError('Incomplete notebook inventory')
+        for name,digest in registry['evidence'].items():
+            path=root/name
+            if not path.resolve().is_relative_to(root/'extensions') or path.is_symlink():
+                raise ValueError('Invalid supplementary path')
+            with path.open('rb') as stream:
+                if file_digest(stream,'sha256').hexdigest()!=digest:
+                    raise ValueError('Changed study file '+name)
+        print('Verified',len(registry['evidence']),'study files')
 if linked != notebooks:
     raise ValueError('Notebook links differ from the submission tree')
 for path in sorted(notebooks):

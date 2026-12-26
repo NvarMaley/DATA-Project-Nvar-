@@ -10,6 +10,15 @@ See the [scope and interpretation rules](SCOPE.md).
 
 ## Required evidence
 
+- [x] 00 · [Study guide](notebooks/00_study.ipynb). Verify frozen identities, reaggregate all market windows and recompute the paired tail interval.
+- [x] 12 · [Gaussian processes](notebooks/12_gp.ipynb). Retain all 28 fit outcomes and identify unequal budgets.
+- [x] 18a and 18b · [Sequence models](notebooks/18a_lstm.ipynb) and [learned policies](notebooks/18b_policy.ipynb). Preserve the paired mask, validation selection and seed sensitivity.
+- [x] 19 · [SPY](notebooks/19_spy.ipynb). Reconcile 204 monthly receipts, frozen action thresholds, ambiguity and extrapolation under the lagged scenario. Actual exercise is unobserved.
+- [x] 20a · [Basket](notebooks/20a_basket.ipynb). Check gradients, random control and full-dimensional performance.
+- [x] 20b · [Mixture](notebooks/20b_mixture.ipynb). Check lagged features and matched regime contrasts.
+- [ ] C04 · [Sensitivity appendix](notebooks/C04_sensitivity.ipynb). Require all 156 months before reporting full-period contrasts.
+
+
 - [x] 00 · [Protocol](notebooks/00_protocol.ipynb), primary outcomes and prior exposure.
 - [x] 01 · [Date coverage](notebooks/01_calendar.ipynb), exceptions and split reconciliation.
 - [x] 02 · [Rebuild the pretest quote screens](notebooks/02_quotes.ipynb) and reconcile monthly attrition.
@@ -36,7 +45,7 @@ See the [scope and interpretation rules](SCOPE.md).
 - [x] 21 · [Grouped SHAP](notebooks/21_shapley.ipynb) for network errors and background sensitivity.
 - [x] 22 · [Audit](notebooks/22_audit.ipynb) completed for development and synthetic tests. Confirmation and annual reserved market results checked.
 - [x] 23 · [Tables and figures](notebooks/23_exhibits.ipynb) generated for development and synthetic tests. Includes confirmation and 2023 results.
-- [x] 25 · [Reproduction guide](notebooks/25_reproduction.ipynb). Replayed all 25 notebooks on macOS and Linux. The [README](README.md) records costs, dependencies and the scope of AI assistance. Reconciled the [evidence manifest](config/evidence_sha256.json) and restored the annual market archives to an empty directory. Reaggregation reproduced the published table hashes.
+- [x] 25 · [Reproduction guide](notebooks/25_reproduction.ipynb). Compare the command order with the complete notebook inventory on macOS and Linux. The [README](README.md) records costs, dependencies and the scope of AI assistance. Reconciled the [evidence manifest](config/evidence_sha256.json) and restored the annual market archives to an empty directory. Reaggregation reproduced the published table hashes.
 
 ## Author and submission checks
 

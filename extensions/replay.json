@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "paths": [
+    "src",
+    "config",
+    "scripts",
+    "requirements.txt",
+    "python.sh",
+    "extensions/scripts",
+    "extensions/plans",
+    "extensions/inputs/20b",
+    "extensions/evidence/12",
+    "extensions/evidence/18",
+    "extensions/evidence/20a",
+    "extensions/evidence/20b",
+    "evidence/01/calendar.csv",
+    "evidence/summary.json",
+    "evidence/G1/release.json",
+    "evidence/mlp/14.npz",
+    "evidence/confirmation",
+    "evidence/market15/sessions.csv",
+    "evidence/market23/sessions.csv",
+    "evidence/hedge16.npz",
+    "evidence/risk17.npz",
+    "evidence/8990e2ebcc33fbda9bb632f1849a2233eaac41e354d88209b0c4e21d8bf4a8c6",
+    "extensions/evidence/19",
+    "extensions/inputs/19",
+    "SCOPE.md",
+    "evidence/02/hashes.json",
+    "evidence/04/source/manifest.json",
+    "evidence/09/manifest.json",
+    "evidence/14/validation.json",
+    "evidence/calibration/fits.csv",
+    "evidence/market15/receipts.csv",
+    "evidence/mlp/checksums.json",
+    "evidence/2023/release.json",
+    "evidence/market23/complete.json",
+    "evidence/market23/contrasts.csv",
+    "evidence/market23/receipts.csv",
+    "evidence/market23/summary.csv"
+  ],
+  "notebooks": {
+    "notebooks/00_study.ipynb": {
+      "sha256": "e108305a723318c9dae01da9b25e8636852c17c24c7ef51f2f03d9adc33cb37a",
+      "cells": 2
+    },
+    "notebooks/12_gp.ipynb": {
+      "sha256": "d05e8e81c33620e53636673948bf41c751819cbaf02e09d95657aaf73ab0725b",
+      "cells": 7
+    },
+    "notebooks/18a_lstm.ipynb": {
+      "sha256": "cf7f18aa3d4079946fcbf48ef134746926ac64253bb2973835b06902bee2ea0e",
+      "cells": 7
+    },
+    "notebooks/18b_policy.ipynb": {
+      "sha256": "6681672d01c34537f91c6a84ac46fe194af5ff1dc75e3e79045ae54004310ee2",
+      "cells": 7
+    },
+    "notebooks/19_spy.ipynb": {
+      "sha256": "c49266f2b4c60354e2916a7e43a7e11fac0972e9fbc4cf38e744855e0f3a160e",
+      "cells": 10
+    },
+    "notebooks/20a_basket.ipynb": {
+      "sha256": "adc5d0beca45ab0b5059ee3c234e5087378d5288a92b7d7ab2cedcd9700dd87a",
+      "cells": 5
+    },
+    "notebooks/20b_mixture.ipynb": {
+      "sha256": "ce568a80dc41ed3510e78737e2755b9ff7e49e2d1eddb339c6ecee5f1ce9e854",
+      "cells": 6
+    }
+  }
+}

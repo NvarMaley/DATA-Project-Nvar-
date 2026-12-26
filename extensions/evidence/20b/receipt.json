@@ -1,0 +1,21 @@
+{
+  "inputs": {
+    "extensions/scripts/mixture20.py": "4d30994dfa2614261048c0f6636dcc21a4a6f7ac782fb866fd1acb88de27ce84",
+    "extensions/plans/20b.md": "44ef1d03fd38287e4ad1d918f54309514fca2eb3c5cb14a9d0ec033e9145df93",
+    "extensions/inputs/20b/sources.json": "cf055d42173849cc56c1bc65f4d889d5021a281ea2d16c2b0b433a04d503af24",
+    "evidence/01/calendar.csv": "d219c1d3c217e5180066b5284bcfbf850a02b0a97110797ea8baa015a9c6426f",
+    "evidence/market15/sessions.csv": "3fac2af169cf99677a994bfc6d7ba3eddbee566d62a3338ae0caaa7baaf39582",
+    "evidence/market23/sessions.csv": "7fff1e13e5b80a159baee8d14a10ebdf38192d707ee210636817f97c9bd1b327",
+    "evidence/confirmation/params.json": "5ccbf0ae6e4c10e05b3e49a08e33f534e3b12e411e8e8946eced9b0b48c4a1e2",
+    "evidence/confirmation/hedge16.npz": "b5dece51576a1a06bb677e826cdfe0929f8902851aef6d902521788f51b0e6b9",
+    "evidence/confirmation/risk17.npz": "dbd1ea568b18bee7f87c5f0ae4e87f94a8c1f4c421973a07d4ef9ee2629e2168"
+  },
+  "files": {
+    "intervals.csv": "fdb35b62b4ded1a2f4c0cb666622f31cfdaf85a5f034a54c0f44c95a0c7b068b",
+    "model.json": "8db7d267c53fcdbe7d9042c48f48c8b85e3b9c3c105bfa8cd3ce777170e8179d",
+    "portfolio.csv": "a92aee1e9c14b4415d5a625154b78850b65938cde8f3da1b170ca015c110d35f",
+    "regime_weights.parquet": "5382e298dbbc0eb59b34ca3dc1dc2a21b2376b7da8960d6761e950f08ec8451e",
+    "bic.csv": "6f7621caf449907d0c9974bce5e498a8c1abde218eaf4dc77f352e65cbd05870",
+    "conditional_errors.csv": "f43c0de540c052d599bfe11e2f9636c17c89457454072f8310269fb321aa3ae0"
+  }
+}

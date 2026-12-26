@@ -16,7 +16,7 @@ with TemporaryDirectory() as temp:
         argv=[sys.executable,'-m','ipykernel_launcher','-f','{connection_file}'],
         display_name='SPX replay',language='python')))
     os.environ['JUPYTER_PATH']=temp
-    for name in ('00_protocol','01_calendar','02_quotes','04_settlement','03_forward','05_iv','06_heston','07_pde','08_mc','09_calibration','10_synthetic','11_mlp','14_validation','14_freeze','14_synthetic','15_market','15_evaluation','16_hedging','17_nested','17_confirmation','20b_regimes','21_shapley','22_audit','23_exhibits','25_reproduction'):
+    for name in ('00_study','00_protocol','01_calendar','02_quotes','04_settlement','03_forward','05_iv','06_heston','07_pde','08_mc','09_calibration','10_synthetic','11_mlp','12_gp','14_validation','14_freeze','14_synthetic','15_market','15_evaluation','16_hedging','17_nested','17_confirmation','18a_lstm','18b_policy','19_spy','20a_basket','20b_regimes','20b_mixture','21_shapley','22_audit','23_exhibits','C04_sensitivity','25_reproduction'):
         path = root/'notebooks'/(name+'.ipynb')
         book = nbformat.read(path,4)
         for cell in book.cells:

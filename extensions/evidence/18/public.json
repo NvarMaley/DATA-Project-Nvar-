@@ -1,0 +1,16 @@
+{
+  "files": {
+    "checks.csv": "d7e14e2559acd9d8c335f5a0426a17cb5613b523a3d449d96b85ca5daa9cf9d0",
+    "final.npz": "d1acca93e1962ace2dd60d347e35436d11e2f4712cf1c419bc7a442565bb2d21",
+    "selection/lstm_history.csv": "4a8081ebf020e49f0a0e91acae120cbc22037ab74eb6c5fbea8812ed952780c5",
+    "selection/reward_checks.csv": "4ae864df52346110dfd227b703c76efafc104a8e82a6fbf2fc5abec75cafe72a",
+    "selection/selection.json": "b3548fec1631479b208adc91b4a506cc83c3f9074ca1613b68b75c39e215d797",
+    "selection/training.json": "35150952a66685b0836093f3f9aff39f5c554620661ea533358dba702321b37a",
+    "transfer/environment.json": "0bd6536e7ac0d90581321c48270d463b18c5bf610af6d32b5568fe172a50e1f6",
+    "transfer/intervals.csv": "fd4eb5c305b1187ecb9cafcf31e2d46e874eefd7eb8356004694719bb2f8008f",
+    "transfer/paths.parquet": "68dda1e55fa57687939485e56c489de773942dc3e682b5c172402c314591049c",
+    "transfer/policy_costs.csv": "2a0e5289919ae2b4d5f678d9eed1c926d2bb4b904964cdd387107cf46c737744",
+    "transfer/policy_results.csv": "b12302ddf993e9c96396a343c97bc37b6adf9081adef304c209f474739f96ec5"
+  },
+  "private_receipt": "4aada23e845a65c6c79ad7a7da21126656230995eec42bf3607264858cb3e1be"
+}
