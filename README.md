@@ -28,6 +28,10 @@ Use Python 3.12. Create a virtual environment, install requirements.txt and sele
 
 Run `./python.sh scripts/check_delivery.py` to check notebook links and saved development batches. The [article plan](report/PLAN.md) follows the course order. The main analysis uses a single baseline calibration specification. A planned sensitivity study was stopped for runtime reasons. Its partial observations are excluded from the comparisons.
 
+## Conditional hedge result
+
+In the [post-freeze simulation](notebooks/17_confirmation.ipynb), replacing optimised Heston with the MLP reduced daily net hedging loss ES95 by USD 240.60 per short call (paired 95% interval for MLP minus optimised Heston −255.82 to −224.78). Mean loss changed by −0.64 USD. The first eligible calibration was 1 February 2023. We used 29,603 matched paths out of 30,000. Optimised Heston rejected deltas on 397 paths near maturity. The full-sample MLP minus classical Heston difference was −240.88 USD. The MLP violated delta bounds on 20,255 paths at least once. These conditional simulations cannot establish a trading advantage or lower risk across all dates. A lower static loss estimate can reflect underpricing. At the highest strike (105% of initial spot), 8,147 of 30,000 MLP marks were negative.
+
 ## Local execution
 
 Open SPX.code-workspace in VS Code to work from the project root. For the fast path run the command below after creating the environment. The notebooks also contain their recorded outputs.
@@ -69,6 +73,6 @@ Run the following after the base hedge calculation. Rebalancing stays daily as t
 
 ## Order of execution
 
-The default replay is **00, 01, 02, 04, 03, 05, 06, 07, 08, 09, 10, 11, 14 validation, 14 freeze, 14 synthetic, 15, 16, 17, 20b, 21, 22, 23, 25**. Notebook 04 precedes 03 because the limited settlement match informs contract identifiers. Numbering preserves study identifiers. Only the linked [checklist](PROJECT_CHECKLIST.md) defines the submission.
+The default replay is **00, 01, 02, 04, 03, 05, 06, 07, 08, 09, 10, 11, 14 validation, 14 freeze, 14 synthetic, 15, 16, 17 development, 17 confirmation, 20b, 21, 22, 23, 25**. Notebook 04 precedes 03 because the limited settlement match informs contract identifiers. Numbering preserves study identifiers. Only the linked [checklist](PROJECT_CHECKLIST.md) defines the submission.
 
 For a raw-data reproduction start from a fresh working directory. Rebuild quotes in 02, run the settlement check in 04, then run `./python.sh scripts/forward03.py --rebuild`. The panel check must pass before continuing. Run the IV reconstruction in 05. The packaged panels used by 09 are compared with the regenerated panels before the optional recalibration. The historical and held-out routes use separate output directories. Do not overwrite a published result with a new numerical run.

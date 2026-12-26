@@ -29,13 +29,13 @@ See the [scope and interpretation rules](SCOPE.md).
 - [ ] 15 · For 2023 compare the three engines on matched market contracts with fixed parameters and separate refits. Report failures and coverage by session.
 - [x] 16 pilot · Run the three hedge rules on 32 matched development paths and verify the cash identities.
 - [x] 16 · [Development hedge ledger](notebooks/16_hedging.ipynb) and paired 95% interval. Check 30, 60 and 120 simulation steps.
-- [ ] 16 · Confirm separately after the freeze. Compare matched self-financing hedges, transaction costs and net losses. Primary endpoint is the paired change in 95% Expected Shortfall. Report the 99% sensitivity.
+- [x] 16 · [Confirm separately after the freeze](notebooks/17_confirmation.ipynb). Compare matched self-financing hedges, transaction costs and net losses. Primary endpoint is the paired change in 95% Expected Shortfall. Report the 99% sensitivity.
 - [x] 17 · [Development simulation](notebooks/17_nested.ipynb) with two independent nested replications.
-- [ ] 17 · Confirm after the freeze. Measure ten-day portfolio risk at 97.5% using matched scenarios, nested reference repricing and uncertainty checks.
+- [x] 17 · [Confirm after the freeze](notebooks/17_confirmation.ipynb). Measure ten-day portfolio risk at 97.5% using matched scenarios, nested reference repricing and uncertainty checks.
 - [x] 20b · [Market regimes](notebooks/20b_regimes.ipynb) using lagged VIX.
 - [x] 21 · [Grouped SHAP](notebooks/21_shapley.ipynb) for network errors and background sensitivity.
-- [ ] 22 · [Audit](notebooks/22_audit.ipynb) completed for development and synthetic tests. Extend to the reserved market and confirmation results.
-- [ ] 23 · [Tables and figures](notebooks/23_exhibits.ipynb) generated for development and synthetic tests. Add final market and simulation results.
+- [ ] 22 · [Audit](notebooks/22_audit.ipynb) completed for development and synthetic tests. Confirmation checked. Extend to the annual reserved market results.
+- [ ] 23 · [Tables and figures](notebooks/23_exhibits.ipynb) generated for development and synthetic tests. Confirmation added. Add final market results.
 - [ ] 25 · [Reproduction guide](notebooks/25_reproduction.ipynb). The initial 20 notebooks passed a clean checkout replay. Repeat with the completed release.
 - [ ] 24 and 26 · Author responsibilities include the English SIAM paper, tool disclosure, presentation and submission.
 

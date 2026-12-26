@@ -1,0 +1,46 @@
+{
+  "date": "2023-02-01",
+  "freeze_sha256": "22014c4eb8f2056f676000f114d519e557d608820ce054f8e58ee15c6540a415",
+  "history": [
+    {
+      "date": "2023-02-01",
+      "sha256": {
+        "guarded": "499d56287038536817fe56326df12531b7afdc652e9079f562f2575b43823bfc",
+        "scalar": "9d2a18243e2f00a0f797a2fe81f8be6425c20ef4c107f67ef5e47df2aee566d6"
+      },
+      "statuses": {
+        "guarded": "converged",
+        "scalar": "converged"
+      }
+    }
+  ],
+  "params": [
+    0.029476930989222782,
+    1.7041440827745091,
+    0.06461438861147785,
+    0.7923750890450191,
+    -0.705789275776943
+  ],
+  "release_sha256": "8370771b7e2eca170c2e5fdc524b731e135e6736d5d9fae23127e2d6adc135a0",
+  "rule": {
+    "bootstrap": 371010,
+    "carry": 0.015,
+    "hedge": "Daily 1 bp net loss ES95, MLP minus guarded. Also report scalar, mean, ES99, five-day and fee-free checks.",
+    "hedging_seeds": [
+      371005,
+      371006,
+      371007
+    ],
+    "inner": 371009,
+    "maturity_days": 30,
+    "measure": "Q",
+    "multiplier": 100,
+    "outer": 371008,
+    "paths": 30000,
+    "premium": "common scalar",
+    "rate": 0.03,
+    "risk": "Day 10 static short ATM and 95/100/105 percent ladder. ES97.5 primary. Two nested replications with 256, 1024 and 4096 prefixes.",
+    "rule": "First date on or after 2023-02-01 on which both numerical fits converge. Use its guarded parameter vector. If none exists, report non-availability.",
+    "spot": 2500
+  }
+}

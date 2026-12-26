@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="410" viewBox="0 0 720 410" role="img"><title>Expected Shortfall under two market calibrations</title><desc>MLP minus optimised Heston in USD. Each pair compares the same position under different fitted dynamics.</desc><rect width="100%" height="100%" fill="white"/>
+<text x="24.000" y="24.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#065F9D">05   /   CONDITIONAL SIMULATIONS   /   TWO CALIBRATIONS</text>
+<text x="24.000" y="53.000" font-family="Helvetica,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#132D43">Expected Shortfall under two market calibrations</text>
+<text x="24.000" y="75.000" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#36506A">MLP minus optimised Heston in USD. Each pair compares the same position under different fitted dynamics.</text>
+<polyline points="24.000,90.000 696.000,90.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<circle cx="29.000" cy="111.000" r="4" fill="#065F9D"/>
+<text x="40.000" y="115.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#132D43">Development   /   2010-01-04</text>
+<rect x="294.000" y="107.000" width="8" height="8" fill="#BB4A18"/>
+<text x="309.000" y="115.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#132D43">Confirmation   /   2023-02-01</text>
+<text x="542.000" y="115.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#132D43">Gap and 95% interval</text>
+<polyline points="256.890,137.000 256.890,342.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="256.890" y="358.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#53697B">-300</text>
+<polyline points="327.909,137.000 327.909,342.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="327.909" y="358.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#53697B">-200</text>
+<polyline points="398.927,137.000 398.927,342.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="398.927" y="358.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#53697B">-100</text>
+<polyline points="469.946,137.000 469.946,342.000" stroke="#132D43" stroke-width="1.3" fill="none"/>
+<text x="469.946" y="358.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#53697B">0</text>
+<text x="24.000" y="166.000" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#132D43">Daily hedge, 30 days</text>
+<text x="24.000" y="183.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start" fill="#53697B">ES 95%   /   1 bp fee</text>
+<polyline points="287.728,157.000 318.289,157.000" stroke="#065F9D" stroke-width="1.9" fill="none"/>
+<polyline points="287.728,152.000 287.728,162.000" stroke="#065F9D" stroke-width="1.4" fill="none"/>
+<polyline points="318.289,152.000 318.289,162.000" stroke="#065F9D" stroke-width="1.4" fill="none"/>
+<circle cx="302.893" cy="157.000" r="3.8" fill="#065F9D"/>
+<text x="542.000" y="160.500" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#065F9D">-235.2</text>
+<text x="599.000" y="160.500" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" text-anchor="start" fill="#36506A">[-256.6, -213.5]</text>
+<polyline points="288.265,179.000 310.308,179.000" stroke="#BB4A18" stroke-width="1.9" fill="none"/>
+<polyline points="288.265,174.000 288.265,184.000" stroke="#BB4A18" stroke-width="1.4" fill="none"/>
+<polyline points="310.308,174.000 310.308,184.000" stroke="#BB4A18" stroke-width="1.4" fill="none"/>
+<rect x="295.277" y="175.200" width="7.6" height="7.6" fill="#BB4A18"/>
+<text x="542.000" y="182.500" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#BB4A18">-240.6</text>
+<text x="599.000" y="182.500" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" text-anchor="start" fill="#36506A">[-255.8, -224.8]</text>
+<text x="24.000" y="237.000" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#132D43">Static ATM call, 10 days</text>
+<text x="24.000" y="254.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start" fill="#53697B">ES 97.5%   /   1 call</text>
+<polyline points="469.441,228.000 497.254,228.000" stroke="#065F9D" stroke-width="1.9" fill="none"/>
+<polyline points="469.441,223.000 469.441,233.000" stroke="#065F9D" stroke-width="1.4" fill="none"/>
+<polyline points="497.254,223.000 497.254,233.000" stroke="#065F9D" stroke-width="1.4" fill="none"/>
+<circle cx="483.556" cy="228.000" r="3.8" fill="#065F9D"/>
+<text x="542.000" y="231.500" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#065F9D">+19.2</text>
+<text x="599.000" y="231.500" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" text-anchor="start" fill="#36506A">[-0.7, +38.5]</text>
+<polyline points="448.907,250.000 464.724,250.000" stroke="#BB4A18" stroke-width="1.9" fill="none"/>
+<polyline points="448.907,245.000 448.907,255.000" stroke="#BB4A18" stroke-width="1.4" fill="none"/>
+<polyline points="464.724,245.000 464.724,255.000" stroke="#BB4A18" stroke-width="1.4" fill="none"/>
+<rect x="453.047" y="246.200" width="7.6" height="7.6" fill="#BB4A18"/>
+<text x="542.000" y="253.500" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#BB4A18">-18.4</text>
+<text x="599.000" y="253.500" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" text-anchor="start" fill="#36506A">[-29.6, -7.4]</text>
+<text x="24.000" y="308.000" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#132D43">Static ladder, 10 days</text>
+<text x="24.000" y="325.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start" fill="#53697B">ES 97.5%   /   3 calls</text>
+<polyline points="243.746,299.000 261.703,299.000" stroke="#065F9D" stroke-width="1.9" fill="none"/>
+<polyline points="243.746,294.000 243.746,304.000" stroke="#065F9D" stroke-width="1.4" fill="none"/>
+<polyline points="261.703,294.000 261.703,304.000" stroke="#065F9D" stroke-width="1.4" fill="none"/>
+<circle cx="252.813" cy="299.000" r="3.8" fill="#065F9D"/>
+<text x="542.000" y="302.500" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#065F9D">-305.7</text>
+<text x="599.000" y="302.500" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" text-anchor="start" fill="#36506A">[-318.5, -293.2]</text>
+<polyline points="369.974,321.000 381.327,321.000" stroke="#BB4A18" stroke-width="1.9" fill="none"/>
+<polyline points="369.974,316.000 369.974,326.000" stroke="#BB4A18" stroke-width="1.4" fill="none"/>
+<polyline points="381.327,316.000 381.327,326.000" stroke="#BB4A18" stroke-width="1.4" fill="none"/>
+<rect x="371.470" y="317.200" width="7.6" height="7.6" fill="#BB4A18"/>
+<text x="542.000" y="324.500" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#BB4A18">-133.3</text>
+<text x="599.000" y="324.500" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" text-anchor="start" fill="#36506A">[-140.8, -124.8]</text>
+<polyline points="24.000,376.000 696.000,376.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="24.000" y="397.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start" fill="#53697B">Paired path bootstrap with 2,000 draws per calibration. Intervals omit uncertainty in the fitted parameters.</text>
+</svg>
