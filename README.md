@@ -6,13 +6,15 @@ We compare classical Heston, optimised numerical Heston and a supervised MLP. Th
 
 ## Start here
 
-Use the submission branch for the current study. This is a working submission. See the [checklist](PROJECT_CHECKLIST.md) for the evidence currently available. Only completed analyses support scientific claims.
+Use the submission branch for the current study. This is a working submission. The [scope](SCOPE.md) separates the primary question from the exploratory analyses. See the [checklist](PROJECT_CHECKLIST.md) for the evidence currently available. Only completed analyses support scientific claims.
 
 Start with the [protocol](notebooks/00_protocol.ipynb) and the [session inventory](notebooks/01_calendar.ipynb).
 
 1. Open [09 · Calibration](notebooks/09_calibration.ipynb) to reconcile saved baseline fits and matched validation errors. The daily ledgers support offline review. The default route verifies 8,056 receipts in approximately 40 seconds and uses about 225 MiB of cache. For complete recalibration from prepared inputs, use `./python.sh scripts/export09.py --rebuild` with a C++17 compiler. Archived starts used approximately 581 CPU hours in total.
 2. Open [10 · Development labels](notebooks/10_synthetic.ipynb) to inspect the saved training and validation outputs.
 3. Open [11 · Model comparison](notebooks/11_mlp.ipynb) to review the selection procedure. The 19 saved fits can be replayed without TensorFlow.
+
+The three explanatory analyses cover [financial restrictions](notebooks/14_validation.ipynb), [lagged market regimes](notebooks/20b_regimes.ipynb) and [grouped SHAP](notebooks/21_shapley.ipynb). They use validation evidence. They do not select the network.
 
 ## Reproduction
 

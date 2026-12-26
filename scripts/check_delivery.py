@@ -11,7 +11,7 @@ links = (root/'PROJECT_CHECKLIST.md').read_text() + (root/'README.md').read_text
 for target in re.findall(r'\]\(([^)]+)\)', links):
     if not (root/target).is_file():
         raise FileNotFoundError(target)
-allowed = {'00','01','02','03','04','05','06','07','08','09','10','11','14','15','16','17','22','23','24','25','26'}
+allowed = {'00','01','02','03','04','05','06','07','08','09','10','11','14','15','16','17','20b','21','22','23','24','25','26'}
 notebooks = set((root/'notebooks').glob('*.ipynb'))
 linked = {root/name for name in re.findall(r'\]\((notebooks/[^)]+\.ipynb)\)',links)}
 if linked != notebooks:
