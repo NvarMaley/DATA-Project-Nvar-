@@ -45,8 +45,6 @@ def run(job):
         options = [Option(str(i),*row,'C') for i,row in enumerate(X)]
         scalar = [adaptive(o,compiler) for o in options]
         fast, events, _ = guarded(options,compiler)
-        if day==0:
-            premium = scalar[0]['price']
         for i,o in enumerate(options):
             s=scalar[i]
             if s['warnings'] or not legal(o,s['price'],s['delta']):
@@ -54,6 +52,10 @@ def run(job):
                 s=adaptive(o,compiler,tight=True)
             rejected[0,i,day] = bool(s['warnings']) or not legal(o,s['price'],s['delta'])
             rejected[1,i,day] = not fast[i]['valid']
+            if day==0:
+                if rejected[0,i,day]:
+                    raise ArithmeticError('No valid scalar premium after retry')
+                premium = s['price']
             if not rejected[0,i,day]:
                 delta[0,i,day]=s['delta']
             if not rejected[1,i,day]:

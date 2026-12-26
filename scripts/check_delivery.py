@@ -50,3 +50,34 @@ for key,sha in checks.items():
         if bool(checkpoint['rehearsal']) or json.loads(str(checkpoint['config']))['id']!=int(key[:2]):
             raise ValueError('Trial identity or mode changed')
 print('Verified 19 development checkpoints')
+
+# Match the development hedge archive to the study design and recorded failures.
+hedge_seeds = json.loads((root/'config/acceptance.json').read_text())['seeds']['hedging']
+with np.load(root/'evidence/hedge16.npz', allow_pickle=False) as hedge:
+    seeds, paths = hedge['seeds'], hedge['path']
+    losses, rejected = hedge['losses'], hedge['rejected']
+    if any(a.dtype.kind not in 'iu' for a in (seeds, paths, rejected)):
+        raise ValueError('Hedge identifiers must be integers')
+    if (len(set(hedge_seeds)) != 3 or len(hedge_seeds) != 3
+            or not np.array_equal(seeds, np.repeat(hedge_seeds, 10000))
+            or not np.array_equal(paths, np.tile(np.arange(10000), 3))):
+        raise ValueError('Missing, duplicated or misordered hedge paths')
+    if losses.shape != (3, 2, 2, 30000) or losses.dtype.kind != 'f' or np.isinf(losses).any():
+        raise ValueError('Invalid hedge loss panel')
+    if (rejected.shape != (3, 3) or np.any(rejected < 0)
+            or np.any(rejected >= [2, 30000, 30])):
+        raise ValueError('Invalid hedge rejection ledger')
+    identities = {(engine, seeds[i], paths[i], day) for engine, i, day in rejected}
+    if identities != {(1, 271007, path, 29) for path in (5697, 5844, 9581)}:
+        raise ValueError('Rejected hedge states differ from the recorded development run')
+    missing = np.zeros(losses.shape, dtype=bool)
+    for engine, i, day in rejected:
+        for schedule, step in enumerate((1, 5)):
+            if day % step == 0:
+                missing[engine, schedule, :, i] = True
+    if not np.array_equal(np.isnan(losses), missing):
+        raise ValueError('Unavailable hedge losses disagree with rejection days')
+    coverage = np.isfinite(losses).all(axis=0).sum(axis=-1)
+    if not np.array_equal(coverage, [[29997, 29997], [30000, 30000]]):
+        raise ValueError('Unexpected matched coverage by hedge schedule and fee')
+print('Verified 30,000 hedge paths, three rejections and matched coverage')

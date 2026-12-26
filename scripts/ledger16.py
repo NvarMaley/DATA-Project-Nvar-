@@ -15,6 +15,9 @@ def build():
         return np.concatenate([r[key] for r in records],axis=axis)
     spots,variance=combine('spots'),combine('variance')
     delta=combine('delta',1)
+    np.testing.assert_array_equal(~np.isfinite(delta[:2]),combine('rejected',1))
+    if not np.isfinite(delta[2]).all() or not np.isfinite(delta[0,:,0]).all():
+        raise ValueError('Incomplete network positions or invalid initial reference')
     premium=float(records[0]['premium'])
     np.testing.assert_allclose([r['premium'] for r in records],premium,rtol=0,atol=1e-8)
     for index in range(3):
@@ -33,9 +36,17 @@ def build():
                 result=ledger(spots[keep],trade,premium,SPOT,RATE,CARRY,interval=step,fee_bps=fee)
                 losses[engine,j,k,keep]=result['loss']
                 errors[engine,j,k]=abs(result['discrepancy']).max()
+    # Post hoc diagnostic only. Keep the unmodified hedge as the primary comparison.
+    upper=np.exp(-CARRY*np.arange(30,0,-1)/365)
+    below,above=delta[2]<0,delta[2]>upper
+    bounded=ledger(spots,np.clip(delta[2],0,upper),premium,SPOT,RATE,CARRY,interval=1,fee_bps=1)
     output=ROOT/'evidence/hedge16.npz'
     with output.with_suffix('.pending').open('wb') as stream:
         np.savez_compressed(stream,losses=losses,errors=errors,premium=premium,
+            bounded_loss=bounded['loss'],bounded_error=abs(bounded['discrepancy']).max(),
+            below=below.sum(axis=0),above=above.sum(axis=0),
+            affected_paths=(below|above).any(axis=1).sum(),
+            delta_range=np.array([delta[2].min(),delta[2].max()]),
             rejected=np.argwhere(combine('rejected',1)),retry=combine('retry').sum(),
             fallback=combine('fallback').sum(),negative=(variance[:,:-1]<0).sum(),
             zero=(variance[:,:-1]<=0).sum(),seeds=np.repeat(np.arange(271005,271008),10000),
