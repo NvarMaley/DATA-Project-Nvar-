@@ -67,6 +67,19 @@ print('Months outside the embargo',len(review.p.MONTHS))
 print('Cum-dividend example',review.p.dates('2008-03-19','2008-03-22'))
 print('Execution source identifiers',review.p.proof())""")]
 classified=[
+('m',"""#### From market quotes to decision labels
+
+Each contract-day enters one branch of the filtering sequence. First remove quotes that fail basic eligibility, then observations without a usable trading session. Resolve expiration, remove contracts with no positive exercise horizon and purge maturities spanning sample boundaries. Check the monthly totals against the original daily audit and the input hashes of all three classifier stages. The 2023 embargo is absent from this table.
+
+Among accepted rows, distinguish numerical failures, unresolved choices within the tolerance band, clear continuation and clear exercise. Exercise frequency below is conditional on a clear decision. A low rate can make accuracy misleading. The separately reported ambiguous share measures the scale of the selection problem. Worker seconds sum elapsed solver jobs, including input and output, and depend on hardware and concurrency."""),
+('c',"""monthly=review.monthly(dest)
+by_phase=monthly.groupby('phase',sort=False).sum(numeric_only=True)
+by_phase['clear']=by_phase.hold+by_phase.exercise
+by_phase['exercise_pct_clear']=100*by_phase.exercise/by_phase.clear
+by_phase['ambiguous_pct_accepted']=100*by_phase.ambiguous/by_phase.accepted
+display(by_phase.T)
+annual=monthly.groupby(monthly.index.str[:4]).sum(numeric_only=True)
+chart((100*annual.ambiguous/annual.accepted).to_dict(),'Numerically ambiguous decisions','Percent of accepted contract-days by year, excluding the embargo')"""),
 ('m',r"""### 5 · Paired classification and validation freeze
 See [the fixed classification protocol](../plans/19-classification.md) and `learn19.py`. Fit on clear decisions with actual prevalence. The features are known scenario inputs. They exclude the solver margin, future quotes, decision, censoring and eventual dividends. Fit the transformations separately in each fold. Use forecasts from 2016–17 after fitting through 2015, and from 2018–19 after fitting through 2017. Use these out-of-fold scores for logistic recalibration. Then fit both models through 2019.
 

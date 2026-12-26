@@ -75,3 +75,63 @@ def classifiers(root=OUT):
     if (root/'freeze/thresholds.json').read_bytes()!=(root/'evaluate/thresholds.json').read_bytes():
         raise ValueError('Changed action threshold')
     return tables
+
+
+def monthly(root=OUT):
+    """Reconcile raw quote counts, disjoint exclusions and classifier inputs."""
+    import hashlib
+    saved=(json.loads((OUT/'months.json').read_text()) if root==OUT else
+           {m:(root.parent/'panels'/m/'receipt.json').read_text() for m in p.MONTHS})
+    if set(saved)!=set(p.MONTHS):
+        raise ValueError('Incomplete monthly record')
+    rows=[]
+    digests=set()
+    for stage in ('train','freeze','evaluate'):
+        inputs=json.loads((root/stage/'receipt.json').read_text())['inputs']
+        for key,sha in sorted(inputs.items()):
+            if hashlib.sha256(saved[key].encode()).hexdigest()!=sha:
+                raise ValueError('Changed solver receipt '+key)
+            r=json.loads(saved[key])
+            rows.append(account(key,r))
+            digests.add(r['sha'])
+    if len(digests)!=len(p.MONTHS):
+        raise ValueError('Repeated monthly label file')
+    df=pd.DataFrame(rows).set_index('month').sort_index()
+    if list(df.index)!=p.MONTHS:
+        raise ValueError('Missing or repeated month')
+    dates=pd.read_csv(p.AUDIT/'dates.csv')
+    raw=dates.groupby(dates.date.str[:7])[['n','basic']].sum().loc[p.MONTHS]
+    np.testing.assert_array_equal(raw.n,df.total)
+    np.testing.assert_array_equal(raw.basic,df.total-df.quote)
+    folds=json.loads((root/'train/models.json').read_text())['fold']
+    fit=df.loc[df.phase=='fit']
+    if ([row['last'] for row in folds]!=[2015,2017,2019] or
+        folds[-1]['n']!=(fit.hold+fit.exercise).sum() or folds[-1]['positives']!=fit.exercise.sum()):
+        raise ValueError('Final training sample differs from the clear decisions')
+    for stage,period in [('freeze','validation'),('evaluate','evaluation')]:
+        coverage=pd.read_csv(root/stage/'coverage.csv')
+        actual=coverage.groupby([coverage.date.str[:7],'decision']).n.sum().unstack(fill_value=0)
+        expected=df.loc[df.phase==period,['failed','ambiguous','hold','exercise']]
+        if not set(actual.columns)<=set(range(-2,2)) or list(actual.index)!=list(expected.index):
+            raise ValueError('Unexpected classifier coverage')
+        np.testing.assert_array_equal(actual.reindex(columns=range(-2,2),fill_value=0),expected)
+    return df
+
+
+def account(key,r):
+    counts=r['counts']
+    labels=r['labels']
+    error,jump=r['solver_checks']
+    if (len(r['sha'])!=64 or any(c not in '0123456789abcdef' for c in r['sha']) or
+        not 0<=error<=.01 or not 0<=jump<10):
+        raise ValueError('Invalid digest or numerical controls '+key)
+    if (key!=r['month'] or r['proof']!=p.proof() or
+        set(counts)!={'total','quote','no_spot','expired','cross_split','unresolved_expiration','accepted'} or
+        not set(labels)<={'-2','-1','0','1'} or
+        any(type(n)!=int or n<0 for n in [*counts.values(),*labels.values()]) or
+        sum(counts.values())!=2*counts['total'] or sum(labels.values())!=counts['accepted'] or
+        not np.isfinite(r['seconds']) or r['seconds']<=0):
+        raise ValueError('Invalid monthly counts '+key)
+    return dict(month=key,phase=p.phase(int(key[:4])),**counts,
+                failed=labels.get('-2',0),ambiguous=labels.get('-1',0),
+                hold=labels.get('0',0),exercise=labels.get('1',0),worker_seconds=r['seconds'])
