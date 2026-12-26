@@ -6,7 +6,7 @@ We compare classical Heston, optimised numerical Heston and a supervised MLP. Th
 
 ## Start here
 
-Open [00 · Study guide and key results](notebooks/00_study.ipynb) on the **integrated** branch. Use Python 3.12 and run `./scripts/reproduce.sh` after installing the base requirements. For grading, check out the full 40-character commit identified in the submission email. Start with [25 · Reproduce the SPX study](notebooks/25_reproduction.ipynb) for environment checks and full rebuild commands. The [study scope](SCOPE.md) defines the primary comparison and the [checklist](PROJECT_CHECKLIST.md) distinguishes verified results from outstanding work. The archived [evaluation protocol](config/evaluation.json) governs held-out inference. The original candidate settings in config/acceptance.json remain unchanged so previously recorded computational checks can be verified.
+Open [00 · Study guide and key results](notebooks/00_study.ipynb). Use Python 3.12 and run `./scripts/reproduce.sh` after installing the base requirements. For grading, check out the full 40-character commit identified in the submission email. Start with [25 · Reproduce the SPX study](notebooks/25_reproduction.ipynb) for environment checks and full rebuild commands. The [study scope](SCOPE.md) defines the primary comparison and the [checklist](PROJECT_CHECKLIST.md) distinguishes verified results from outstanding work. The archived [evaluation protocol](config/evaluation.json) governs held-out inference. The original candidate settings in config/acceptance.json remain unchanged so previously recorded computational checks can be verified.
 
 | Question | Evidence |
 |---|---|
@@ -23,7 +23,7 @@ The selected network missed the joint accuracy target on 19,200 held-out synthet
 
 The synthetic test bootstrap resamples all 16 strike and maturity cells of a parameter group together, preserving paired calls and puts. The 600 test groups come from one partition of a shared Latin hypercube design. The intervals describe sensitivity to group composition for this fitted model. They do not capture variability from regenerating the entire design or retraining the network.
 
-The [G1 scope](SCOPE.md) is the historical protocol for the primary comparison. Its original scope restrictions apply to that comparison. The integrated edition also includes exploratory studies in the same reading order. [Chapter 00](notebooks/00_protocol.ipynb) records which outcomes were visible and how the analyses are separated. The reading order starts with results for review. A fresh reconstruction follows the chronological training, validation and evaluation instructions in chapter 25.
+The [G1 scope](SCOPE.md) is the historical protocol for the primary comparison. Its original scope restrictions apply to that comparison. The other studies are exploratory. Follow the [checklist](PROJECT_CHECKLIST.md) for current coverage. The dated plans are preserved with their original annotations so the calculations remain verifiable. [Chapter 00](notebooks/00_protocol.ipynb) records which outcomes were visible and how the analyses are separated. The reading order starts with results for review. A fresh reconstruction follows the chronological training, validation and evaluation instructions in chapter 25.
 
 ## From prices to risk
 
@@ -35,21 +35,61 @@ For the daily hedge of one short ATM call with a one-basis-point fee, the estima
 | Can the hedge itself be learned? | [18a · LSTM](notebooks/18a_lstm.ipynb) and [18b · Reinforcement learning](notebooks/18b_policy.ipynb) change the decision rule on common paths. |
 | What changes with early exercise? | [19 · American options](notebooks/19_spy.ipynb) measures theoretical exercise regret on SPY under extrapolation. |
 | Does projection help in high dimensions? | [20a · Basket](notebooks/20a_basket.ipynb) compares full regression with projected inputs. |
-| Do results vary by regime? | [20b · Mixture](notebooks/20b_mixture.ipynb) complements the lagged VIX analysis with causal volatility states. |
+| Do results vary by regime? | [20b · Mixture](notebooks/20b_mixture.ipynb) complements the lagged VIX analysis with volatility states estimated from past observations. |
 | How sensitive is calibration? | [Appendix C04](notebooks/C04_sensitivity.ipynb) audits complete monthly results. Partial coverage cannot support pooled conclusions. |
 
+### Comparisons awaiting complete evidence
+
+| Analysis | Comparison to report | Evidence required before interpretation |
+|---|---|---|
+| 13 · Parameter search | Expected improvement with exploration versus uniform sampling and local optimisation | All 2,268 validation jobs. Compare fit loss, errors on distinct same-day contracts, elapsed time and matched dates under identical call budgets. |
+| 21 · Portfolio attribution | Allocate tail differences to premium, fitted parameters, hedge and residual valuation | Verified search records, 120 common path blocks and 16 combinations per reference. Keep this separate from the completed feature SHAP analysis. |
+| C04 · Appendix | Alternative calibration rules versus each engine’s baseline | All 156 months. The notebook reports only the inventory of complete months until the full comparison is verified. |
+
+None of these pending comparisons contributes to the reported estimates.
+
 ## Reproduction and resources
+
+See [Data sources and extraction](SOURCES.md) before attempting a raw rebuild. The packaged inputs suffice to run the notebooks in review mode. A fresh SPY reconstruction requires additional downloads. Chapter 15 reads the registered chapter 09 calibration ledger. Recomputing 09 separately does not automatically replace that ledger. Keep each numerical replication separate from the recorded analysis.
+
+### Quick start in a JupyterLab terminal
+
+In the course workspace, use a writable folder under `/files` outside the weekly materials. Start the Python 3.12 application. Use the following commands for the current version. To inspect a specific graded revision, use the full commit identifier in place of `main` in the fetch command.
+
+```sh
+git init spx-study
+cd spx-study
+git remote add origin https://github.com/NvarMaley/DATA-Project-Nvar-.git
+git fetch --depth 1 origin main
+git checkout --detach FETCH_HEAD
+git rev-parse HEAD
+python3 -c 'import sys; assert sys.version_info[:2] == (3, 12)'
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+export SPX_PYTHON="$PWD/.venv/bin/python"
+./scripts/reproduce.sh
+```
+
+For interactive work, run `python -m ipykernel install --user --name spx-study --display-name "SPX study"` in the activated environment. Select **SPX study**, open a notebook under `notebooks/` and use **Restart Kernel and Run All Cells**. Leave the reconstruction switches off. The scripted review writes copies under `runs/replayed/`. A fresh Linux test checks portability. The course instance itself has not been tested.
+
+### Workload and dependencies
 
 The default replay checks the packaged evidence and recomputes the analyses in fresh kernels. It uses the saved market fits, synthetic labels, final fitted models and simulated losses. No cloud account, GPU, original provider ZIP or training framework is required. Start in the repository root or its notebooks directory. Keep held-out outcomes out of model selection. The [freeze record](evidence/G1/release.json) predates the reported test scoring. Earlier January 2023 exposure is disclosed separately.
 
 | Task | Recorded workload or planning estimate | Resources and evidence |
 |---|---|---|
-| Review all 33 notebooks | Allow several minutes after installation. Each chapter runs in a fresh kernel. | Python 3.12 and [base requirements](requirements.txt). Allow about 5 GiB free for a checkout, Git history, environment and replay files. The evidence alone occupies about 1.5 GiB. |
+| Review all 33 notebooks | Allow several minutes after installation. Each chapter runs in a fresh kernel. | Python 3.12 and [base requirements](requirements.txt). Allow about 5 GiB free for a checkout, Git history, environment and replay files. The evidence occupies about 1.6 GiB. |
 | Rebuild quotes, settlement, forwards and implied volatilities | 156 monthly partitions. Allow several additional GiB for extracted files and intermediate tables. | Local CPU, bsdtar and C++17. The observed quote and forward directories occupied about 1.2 GiB and 838 MiB respectively. |
 | Recalibrate both numerical engines for 2010–2022 | 581.03 CPU hours across fits, equivalent to about 24 days of serial CPU time. | Mac and Linux CPU workers. Sum the cpu column in [the calibration ledger](evidence/calibration/fits.csv) and divide by 3,600. |
 | Generate development labels and retrain | Labels took about 35 seconds on six Mac processes. Training is a separate 19-trial search in two phases. | C++17 for new labels. Use Linux x86-64 and [training requirements](requirements-training.txt) for new fits. No comparable end-to-end training time was retained. |
 | Rebuild 2023 | 88.70 CPU hours across numerical starts. The MLP fitting and scoring pass used about 0.66 CPU hours. | Linux CPU workers. Sum the cpu fields of the starts in the [monthly archives](evidence/market23/archives.json). For the network use mlp_cpu in [the session receipts](evidence/market23/receipts.csv). Transfers and packaging are separate. |
 | Hedge and nested risk | The development base hedge ran in under two minutes distributed. Each confirmation experiment uses 120 blocks of 250 scenarios. | Twelve Linux CPU instances for the distributed base hedge, with collection on the Mac. For an estimate on another host, time a first batch of blocks, then scale by the remaining batches at the same concurrency. The base hedge timing excludes nested valuation. |
+| Gaussian processes | About 80 seconds summed over the 28 reported fits, excluding input preparation and review. | Linux CPU, [fit diagnostics](extensions/evidence/12/diagnostics.csv). Six fits did not converge. |
+| Learned hedges | About 555 summed job seconds across 30 training and validation jobs. Transfer and evaluation are separate. | Linux CPU, [PyTorch environment](extensions/requirements-18.txt) for training only. |
+| SPY exercise | About 8.8 summed job hours for 204 monthly panels, excluding classifier fitting. | Linux CPU with C++17, [classifier environment](extensions/requirements-19.txt) and external sources for a fresh fit. |
+| Basket and volatility states | Run the saved comparisons in the notebook review. Time the optional numerical reconstruction separately on the target CPU. | CPU with NumPy and SciPy. The two studies do not require a GPU. |
+| C04 appendix | 63,184 scheduled outcomes. Budget for a multi-day CPU rebuild. No final runtime measured yet. | CPU on macOS and Linux, C++17. The review reads verified monthly tables. |
 
 CPU hours sum work over processes. Parallel elapsed time depends on worker count, contention and collection. These timings describe particular runs. The provided course workspace has not been benchmarked here. The [reproduction guide](notebooks/25_reproduction.ipynb) separates replay, selective rebuilds and fresh training. Keep an untouched checkout for verification because some development merges replace their output tables.
 
@@ -72,11 +112,13 @@ The [19 fitted models](evidence/mlp/checksums.json) are scientific outputs. Each
 | Shared parameters | +0.992 [0.909, 1.098] | +1.017 [0.924, 1.129] |
 | Separate fits | +0.484 [0.394, 0.597] | +0.519 [0.421, 0.633] |
 
+The 2023 score set contains 823,762 quoted sides. Of these, 823,540 have paired prices and 803,895 also satisfy the compatibility screen. The latter is conditional on the observed quote. This is a comparison on held-out contracts within a session, not a forecast from the preceding close. The shared-parameter daily gap has strong persistence (lag-one correlation 0.856). Increasing the primary block length from five to twenty sessions gives [0.869, 1.190] points for the full year. These intervals do not capture uncertainty over future market regimes.
+
 Both numerical methods had a full-year MAE of 1.710 points. The network's error was 2.702 points at shared parameters and 2.194 after fitting its five inputs. The reported intervals use paired five-session blocks. A usable fit can reach the optimisation budget. The selected MLP fit did so on 27 days and each numerical method on one day. The notebook checks the 221 dates with joint convergence separately. Midpoint agreement and simulated hedge losses answer different questions.
 
 ## Conditional hedge result
 
-The [post-freeze simulation](notebooks/17_confirmation.ipynb) uses the first eligible calibration, 1 February 2023. On 29,603 matched paths, the daily net hedging loss ES95 difference was **−USD 240.60** per short call for MLP minus optimised Heston (paired 95% interval −255.82 to −224.78). Optimised Heston rejected deltas near maturity on 397 paths. Their optimised losses are unavailable. The following supplementary check uses classical Heston as a common benchmark on both samples.
+The [post-freeze simulation](notebooks/17_confirmation.ipynb) uses the first eligible calibration, 1 February 2023. On 29,603 matched paths, the daily net hedging loss ES95 difference was **−USD 240.60** per short call for MLP minus optimised Heston (paired 95% interval −255.82 to −224.78). Optimised Heston rejected deltas near maturity on 397 paths. Their optimised losses are unavailable. The following supplementary check uses classical Heston as a common benchmark on both samples. Guarded Heston falls back to the scalar reference in 567,412 of 900,000 decision states. Agreement there cannot independently validate the two implementations. These are state counts, not distinct solver invocations. Both numerical deltas hold variance fixed. They do not directly minimise tail loss in a discrete hedge with trading costs and residual variance risk.
 
 | Daily net loss difference per short call | Paths | Mean in USD (paired 95% interval) | ES95 difference in USD |
 |---|---:|---:|---:|
@@ -98,6 +140,19 @@ Run these commands from the repository root on macOS or Linux. To work interacti
     ./scripts/reproduce.sh
 
 Before executing any notebook the replay checks every file listed in the [evidence manifest](config/evidence_sha256.json) and all local notebook links. Use an untouched checkout for this check. Rebuilt evidence may differ at the byte level, particularly compressed arrays and timings. The replay writes separate notebooks to runs/replayed. The replay reads 213 development batches and 19 fitted models. [Market validation](notebooks/15_market.ipynb) compares common parameters and separate refits on 756 scheduled sessions. Use a C++17 compiler for the numerical tests. Set `export CXX=g++` if clang++ is unavailable. From a shell with the virtual environment activated, run `./python.sh -m unittest discover -s tests`.
+
+### Test environments
+
+Run the core tests with the command above. For the additional review checks, use the base environment with a C++17 compiler.
+
+```sh
+for suite in c04 evaluate18 fd19 gp12
+do
+    ./python.sh -m unittest discover -s extensions/tests -p "test_${suite}.py" || exit 1
+done
+```
+
+The optional training tests import packages outside the review environment. For `test_policies18.py` install `extensions/requirements-18.txt`. For `test_learn19.py` install `extensions/requirements-19.txt`. Use separate Python 3.12 environments, set `SPX_PYTHON` to the matching executable and run the relevant test with the same discovery command. OpenAI Codex also assisted with both policy test modules.
 
 ## Full development training
 

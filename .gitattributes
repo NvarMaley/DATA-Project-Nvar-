@@ -1,0 +1,2 @@
+# Preserve registered bytes under all core.autocrlf settings.
+* -text

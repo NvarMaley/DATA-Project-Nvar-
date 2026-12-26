@@ -41,7 +41,7 @@
   ],
   "notebooks": {
     "notebooks/00_study.ipynb": {
-      "sha256": "e108305a723318c9dae01da9b25e8636852c17c24c7ef51f2f03d9adc33cb37a",
+      "sha256": "f4e92554d7e1d88ed1ee09daf6044f04f1febc3bae3306b2a5ea425a3641768d",
       "cells": 2
     },
     "notebooks/12_gp.ipynb": {
@@ -49,11 +49,11 @@
       "cells": 7
     },
     "notebooks/18a_lstm.ipynb": {
-      "sha256": "cf7f18aa3d4079946fcbf48ef134746926ac64253bb2973835b06902bee2ea0e",
+      "sha256": "799b59f0151a1b60dab7a76ed5c5e44a7dfcc1361af34ce80d81ffc81280c4b6",
       "cells": 7
     },
     "notebooks/18b_policy.ipynb": {
-      "sha256": "6681672d01c34537f91c6a84ac46fe194af5ff1dc75e3e79045ae54004310ee2",
+      "sha256": "f2323e5e5a38fa8079d2fe85d3aecff550e0ff53ec90428d0e76121c4373c3ab",
       "cells": 7
     },
     "notebooks/19_spy.ipynb": {

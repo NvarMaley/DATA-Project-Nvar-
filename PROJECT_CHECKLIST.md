@@ -8,22 +8,16 @@ How much does replacing numerical Heston pricing with a faster neural network ch
 
 See the [scope and interpretation rules](SCOPE.md).
 
-## Required evidence
+## Evidence in reading order
+
+The [data guide](SOURCES.md) distinguishes included inputs, frozen extracts and independent source checks. Checkmarks below refer to the evidence in this checkout. The analysis plans preserve the decisions recorded when the methods were specified. Their original task annotations are historical.
 
 - [x] 00 · [Study guide](notebooks/00_study.ipynb). Verify frozen identities, reaggregate all market windows and recompute the paired tail interval.
-- [x] 12 · [Gaussian processes](notebooks/12_gp.ipynb). Retain all 28 fit outcomes and identify unequal budgets.
-- [x] 18a and 18b · [Sequence models](notebooks/18a_lstm.ipynb) and [learned policies](notebooks/18b_policy.ipynb). Preserve the paired mask, validation selection and seed sensitivity.
-- [x] 19 · [SPY](notebooks/19_spy.ipynb). Reconcile 204 monthly receipts, frozen action thresholds, ambiguity and extrapolation under the lagged scenario. Actual exercise is unobserved.
-- [x] 20a · [Basket](notebooks/20a_basket.ipynb). Check gradients, random control and full-dimensional performance.
-- [x] 20b · [Mixture](notebooks/20b_mixture.ipynb). Check lagged features and matched regime contrasts.
-- [ ] C04 · [Sensitivity appendix](notebooks/C04_sensitivity.ipynb). Require all 156 months before reporting full-period contrasts.
-
-
 - [x] 00 · [Protocol](notebooks/00_protocol.ipynb), primary outcomes and prior exposure.
 - [x] 01 · [Date coverage](notebooks/01_calendar.ipynb), exceptions and split reconciliation.
 - [x] 02 · [Rebuild the pretest quote screens](notebooks/02_quotes.ipynb) and reconcile monthly attrition.
-- [x] 03 · [Forward panels](notebooks/03_forward.ipynb). Reconstruct fit-only carry, freeze roles and verify panel identities.
 - [x] 04 · [Settlement and contract ambiguity](notebooks/04_settlement.ipynb) in the labelled overlap.
+- [x] 03 · [Forward panels](notebooks/03_forward.ipynb). Reconstruct fit-only carry, freeze roles and verify panel identities.
 - [x] 05 · [Implied volatility](notebooks/05_iv.ipynb) and independent Black–Scholes inversion checks.
 - [x] 06 · [Numerical Heston](notebooks/06_heston.ipynb) including fallbacks, parity and delta checks.
 - [x] 07 · [PDE benchmark](notebooks/07_pde.ipynb) including mesh and boundary error.
@@ -31,6 +25,8 @@ See the [scope and interpretation rules](SCOPE.md).
 - [x] 09 · [Baseline results](notebooks/09_calibration.ipynb) with saved session evidence and full recalibration from prepared panels. Restrict conclusions to the baseline settings.
 - [x] 10 · [Synthetic development labels](notebooks/10_synthetic.ipynb). Check 213 files, group separation, parity, validity and exclusions.
 - [x] 11 · [Network selection](notebooks/11_mlp.ipynb). Compare direct and residual networks with Black–Scholes and a linear control. Audit fixed-strike delta and sensitivity to seeds.
+- [x] 12 · [Gaussian processes](notebooks/12_gp.ipynb). Retain all 28 fit outcomes and identify unequal budgets.
+- [ ] 13 · Compare four parameter searches on the same 2020–2022 sessions at 25, 50 and 100 calls. Require all 2,268 job receipts, matched scalar fit and separate score errors, timing, exclusions, paired block intervals and Holm adjustment.
 - [x] 14 · [Validation accuracy, financial restrictions and timing](notebooks/14_validation.ipynb).
 - [x] 14 · [Freeze and exposure audit](notebooks/14_freeze.ipynb) before reserved evaluation.
 - [x] 14 · [Synthetic test and stress](notebooks/14_synthetic.ipynb) with price and delta errors, exclusions and surface uncertainty. Resample complete groups within the fixed synthetic design. Interpret intervals conditionally on the design and fitted network.
@@ -41,10 +37,16 @@ See the [scope and interpretation rules](SCOPE.md).
 - [x] 16 · [Confirm separately after the freeze](notebooks/17_confirmation.ipynb). Compare matched self-financing hedges, transaction costs and net losses. Primary endpoint is the paired change in 95% Expected Shortfall. Report the 99% sensitivity. Compare mean MLP minus classical losses on matched paths (−USD 0.64) and all paths (+USD 2.33). Report how often the hedge extrapolates. Both paired mean intervals include zero.
 - [x] 17 · [Development simulation](notebooks/17_nested.ipynb) with two independent nested replications.
 - [x] 17 · [Confirm after the freeze](notebooks/17_confirmation.ipynb). Measure ten-day portfolio risk at 97.5% using matched scenarios, nested reference repricing and uncertainty checks.
+- [x] 18a and 18b · [Sequence models](notebooks/18a_lstm.ipynb) and [learned policies](notebooks/18b_policy.ipynb). Preserve the paired mask, validation selection and seed sensitivity.
+- [x] 19 · [SPY](notebooks/19_spy.ipynb). Reconcile 204 monthly receipts, frozen action thresholds, ambiguity and extrapolation under the lagged scenario. Actual exercise is unobserved.
+- [x] 20a · [Basket](notebooks/20a_basket.ipynb). Check gradients, random control and full-dimensional performance.
 - [x] 20b · [Market regimes](notebooks/20b_regimes.ipynb) using lagged VIX.
+- [x] 20b · [Mixture](notebooks/20b_mixture.ipynb). Check lagged features and matched regime contrasts.
 - [x] 21 · [Grouped SHAP](notebooks/21_shapley.ipynb) for network errors and background sensitivity.
+- [ ] 21 · Attribute portfolio tail discrepancies across premium, calibration, hedge and residual mark. Require verified chapter 13, the frozen confirmation paths, 120 blocks and all 16 coalitions. Check additivity and paired uncertainty.
 - [x] 22 · [Audit](notebooks/22_audit.ipynb) completed for development and synthetic tests. Confirmation and annual reserved market results checked.
 - [x] 23 · [Tables and figures](notebooks/23_exhibits.ipynb) generated for development and synthetic tests. Includes confirmation and 2023 results.
+- [ ] C04 · [Sensitivity appendix](notebooks/C04_sensitivity.ipynb). Require all 156 months before reporting full-period contrasts.
 - [x] 25 · [Reproduction guide](notebooks/25_reproduction.ipynb). Compare the command order with the complete notebook inventory on macOS and Linux. The [README](README.md) records costs, dependencies and the scope of AI assistance. Reconciled the [evidence manifest](config/evidence_sha256.json) and restored the annual market archives to an empty directory. Reaggregation reproduced the published table hashes.
 
 ## Author and submission checks
@@ -57,4 +59,4 @@ See the [scope and interpretation rules](SCOPE.md).
 
 ## Interpretation
 
-Estimate each difference as MLP minus optimised Heston. Retain classical Heston as an independent numerical benchmark. Hold initial premium, contract, scenario and trading costs fixed for the delta comparison. Report estimates and confidence intervals even when zero is included. Use the same scenarios for the tail comparison and recompute tail membership by method. Distinguish model training cost from inference and full calibration time.
+Estimate each difference as MLP minus optimised Heston. Use classical Heston as the scalar reference. The guarded engine also uses that solver for fallback states. Agreement on those states cannot validate two independent implementations. Hold initial premium, contract, scenario and trading costs fixed for the delta comparison. Report estimates and confidence intervals even when zero is included. Use the same scenarios for the tail comparison and recompute tail membership by method. Distinguish model training cost from inference and full calibration time.

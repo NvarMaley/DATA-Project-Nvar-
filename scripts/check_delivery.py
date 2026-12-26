@@ -20,9 +20,12 @@ for name,expected in manifest.items():
         if file_digest(stream,'sha256').hexdigest()!=expected:
             raise ValueError('Changed evidence '+name)
 print('Verified',len(manifest),'published evidence files')
-links = (root/'PROJECT_CHECKLIST.md').read_text() + (root/'README.md').read_text()
+links = '\n'.join((root/name).read_text() for name in ('PROJECT_CHECKLIST.md','README.md','SOURCES.md'))
 for target in re.findall(r'\]\(([^)]+)\)', links):
-    if not (root/target).is_file():
+    if target.startswith(('https://','http://','#')):
+        continue
+    path=(root/target.split('#',1)[0]).resolve()
+    if not path.is_relative_to(root) or not path.is_file():
         raise FileNotFoundError(target)
 allowed = {'00','01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18a','18b','19','20a','20b','C04','21','22','23','24','25','26'}
 notebooks = set((root/'notebooks').glob('*.ipynb'))
@@ -68,7 +71,7 @@ for path in sorted(notebooks):
             if not target.is_relative_to(root) or not target.exists():
                 raise ValueError(f'Broken relative link in {path.name}: {ref}')
     code = [cell for cell in book.cells if cell.cell_type=='code']
-    if not code or any(c.execution_count is None for c in code) or any(o.output_type=='error' for c in code for o in c.outputs):
+    if not code or [c.execution_count for c in code]!=list(range(1,len(code)+1)) or any(o.output_type=='error' for c in code for o in c.outputs):
         raise ValueError('Invalid code or failed output')
     print(path.stem, len(code), 'code cells', sum(c.execution_count is not None for c in code), 'executed')
 summary = json.loads((root/'evidence/summary.json').read_text())
@@ -95,7 +98,7 @@ for key,sha in checks.items():
     with np.load(models/key,allow_pickle=False) as checkpoint:
         if bool(checkpoint['rehearsal']) or json.loads(str(checkpoint['config']))['id']!=int(key[:2]):
             raise ValueError('Trial identity or mode changed')
-print('Verified 19 development checkpoints')
+print('Verified 19 fitted development models')
 
 # Match the development hedge archive to the study design and recorded failures.
 hedge_seeds = json.loads((root/'config/acceptance.json').read_text())['seeds']['hedging']
