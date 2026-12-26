@@ -45,6 +45,7 @@ def verify(folder=FOLDER, restore=None):
         raise ValueError('Incomplete year')
     daily = []
     prior = '2022-12-30'
+    previous = score23.prior_params(None,prior,proof)
     for name in sorted(index):
         path = folder/name
         if digest(path)!=index[name]:
@@ -59,15 +60,22 @@ def verify(folder=FOLDER, restore=None):
                 hashes = [sha256(b).hexdigest() for b in blobs]
                 if hashes[2:]!=[row.output_sha256,row.transfer_sha256] or row.prior!=prior:
                     raise ValueError('Wrong daily file or lag')
+                current={}
                 for m,blob in zip(('scalar','guarded'),blobs):
                     fit = json.loads(gzip.decompress(blob))
+                    current[m]=fit['params']
                     if (fit['date'],fit['engine'],fit['release_sha256'],fit['status'])!=(
                             row.date,m,MARKET,getattr(row,m+'_status')):
                         raise ValueError('Wrong fit')
                 for i,blob in enumerate(blobs[2:]):
                     with np.load(io.BytesIO(blob),allow_pickle=False) as zdata:
                         record=json.loads(str(zdata['receipt']))
+                        if i and record['prior_params']!=previous:
+                            raise ValueError('Wrong prior parameters')
                         if not i:
+                            if record['params']!=current:
+                                raise ValueError('Wrong numerical parameters')
+                            current['mlp']=record['fit']['params']
                             mid,bid,ask,ok=[zdata[k] for k in ('mid','bid','ask','compatible')]
                             if len(mid)!=row.n_score or ok.sum()!=row.compatible or record['score_ready']!=row.score_ready:
                                 raise ValueError('Quote inventory')
@@ -89,6 +97,7 @@ def verify(folder=FOLDER, restore=None):
                         target.parent.mkdir(parents=True,exist_ok=True)
                         with target.open('xb') as f:
                             f.write(b)
+                previous=current
                 prior=row.date
     sessions=pd.DataFrame(daily)
     published=pd.read_csv(folder/'sessions.csv',float_precision='round_trip')
@@ -120,6 +129,17 @@ def package():
             raise FileExistsError(FOLDER)
         dst.rename(FOLDER)
 
+def restore_to(target):
+    if target.exists() or target.is_symlink():
+        raise FileExistsError(target)
+    target.parent.mkdir(parents=True,exist_ok=True)
+    with TemporaryDirectory(dir=target.parent) as tmp:
+        stage=Path(tmp)/'restored'
+        verify(FOLDER,restore=stage)
+        for f in TABLES|{'complete.json'}:
+            shutil.copyfile(FOLDER/f,stage/'score23'/f)
+        stage.rename(target)
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     group=parser.add_mutually_exclusive_group()
@@ -129,9 +149,6 @@ if __name__=='__main__':
     if args.pack:
         package()
     elif args.restore:
-        args.restore.mkdir(parents=True,exist_ok=False)
-        verify(restore=args.restore)
-        for f in TABLES|{'complete.json'}:
-            shutil.copyfile(FOLDER/f,args.restore/'score23'/f)
+        restore_to(args.restore)
     else:
         verify()
