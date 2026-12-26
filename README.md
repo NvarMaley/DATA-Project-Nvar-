@@ -6,19 +6,22 @@ We compare classical Heston, optimised numerical Heston and a supervised MLP. Th
 
 ## Start here
 
-Use the submission branch for the current study. This is a working submission. The [scope](SCOPE.md) separates the primary question from the exploratory analyses. See the [checklist](PROJECT_CHECKLIST.md) for the evidence currently available. Only completed analyses support scientific claims.
+Use the **submission** branch. The [study scope](SCOPE.md) defines the primary comparison and the [checklist](PROJECT_CHECKLIST.md) distinguishes verified results from outstanding work. The archived [evaluation protocol](config/evaluation.json) governs held-out inference. The original candidate settings in config/acceptance.json remain unchanged so previously recorded computational checks can be verified.
 
-Start with the [protocol](notebooks/00_protocol.ipynb) and the [session inventory](notebooks/01_calendar.ipynb).
+| Question | Evidence |
+|---|---|
+| Which dates and quotes enter the comparison? | [Protocol](notebooks/00_protocol.ipynb), [calendar](notebooks/01_calendar.ipynb), [cleaning](notebooks/02_quotes.ipynb), [settlement](notebooks/04_settlement.ipynb), [forwards](notebooks/03_forward.ipynb), [implied volatility](notebooks/05_iv.ipynb) |
+| Are the numerical benchmarks credible? | [Numerical integration](notebooks/06_heston.ipynb), [finite differences](notebooks/07_pde.ipynb), [Monte Carlo](notebooks/08_mc.ipynb), [daily calibration](notebooks/09_calibration.ipynb) |
+| How was the network chosen? | [Synthetic data](notebooks/10_synthetic.ipynb), [network selection](notebooks/11_mlp.ipynb), [validation and timing](notebooks/14_validation.ipynb) |
+| Does it meet both accuracy targets? | [Freeze and exposure audit](notebooks/14_freeze.ipynb), [held-out accuracy](notebooks/14_synthetic.ipynb) |
+| Does substitution change economic outcomes? | [Validation market fit](notebooks/15_market.ipynb), [hedging](notebooks/16_hedging.ipynb), [repricing risk](notebooks/17_nested.ipynb) |
+| Where are errors concentrated? | [Financial restrictions](notebooks/14_validation.ipynb), [lagged market regimes](notebooks/20b_regimes.ipynb), [grouped SHAP](notebooks/21_shapley.ipynb) |
 
-1. Open [09 · Calibration](notebooks/09_calibration.ipynb) to reconcile saved baseline fits and matched validation errors. The daily ledgers support offline review. The default route verifies 8,056 receipts in approximately 40 seconds and uses about 225 MiB of cache. For complete recalibration from prepared inputs, use `./python.sh scripts/export09.py --rebuild` with a C++17 compiler. Archived starts used approximately 581 CPU hours in total.
-2. Open [10 · Development labels](notebooks/10_synthetic.ipynb) to inspect the saved training and validation outputs.
-3. Open [11 · Model comparison](notebooks/11_mlp.ipynb) to review the selection procedure. The 19 saved fits can be replayed without TensorFlow.
-
-The three explanatory analyses cover [financial restrictions](notebooks/14_validation.ipynb), [lagged market regimes](notebooks/20b_regimes.ipynb) and [grouped SHAP](notebooks/21_shapley.ipynb). They use validation evidence. They do not select the network.
+The selected network missed the joint accuracy target on 19,200 held-out synthetic sides. Mean absolute price error was 1.293 points at spot 2,500, above the 1-point threshold. Delta MAE was 0.00604, below 0.01. Its inference advantage depends on workload. These results do not establish equivalence, faster calibration or lower realised risk.
 
 ## Reproduction
 
-Use Python 3.12. Create a virtual environment, install requirements.txt and select its kernel in Jupyter. Start each notebook from the repository root or its notebooks folder. The default route reads stored development evidence. Use REBUILD in notebook 10 for fresh pricing with a C++17 compiler. The recorded run took about 35 seconds on six Mac processes. Runtime varies by hardware. Keep evaluation data sealed until the experimental design is frozen.
+Use Python 3.12. Create a virtual environment, install requirements.txt and select its kernel in Jupyter. Start each notebook from the repository root or its notebooks folder. The default route reads stored development evidence. Use REBUILD in notebook 10 for fresh pricing with a C++17 compiler. The recorded run took about 35 seconds on six Mac processes. Runtime varies by hardware. The G1 record was committed before held-out scoring. Prior January 2023 exposure is disclosed. Do not use held-out results for tuning.
 
 ## Evidence and writing
 
@@ -65,6 +68,6 @@ Run the following after the base hedge calculation. Rebalancing stays daily as t
 
 ## Order of execution
 
-The default replay is **00, 01, 02, 04, 03, 05, 06, 07, 08, 09, 10, 11, 14, 15, 16, 17, 20b, 21**. Notebook 04 precedes 03 because the limited settlement match informs contract identifiers. Numbering preserves study identifiers. Only the linked [checklist](PROJECT_CHECKLIST.md) defines the submission.
+The default replay is **00, 01, 02, 04, 03, 05, 06, 07, 08, 09, 10, 11, 14 validation, 14 freeze, 14 synthetic, 15, 16, 17, 20b, 21**. Notebook 04 precedes 03 because the limited settlement match informs contract identifiers. Numbering preserves study identifiers. Only the linked [checklist](PROJECT_CHECKLIST.md) defines the submission.
 
 For a raw-data reproduction start from a fresh working directory. Rebuild quotes in 02, run the settlement check in 04, then run `./python.sh scripts/forward03.py --rebuild`. The panel check must pass before continuing. Run the IV reconstruction in 05. The packaged panels used by 09 are compared with the regenerated panels before the optional recalibration. The historical and held-out routes use separate output directories. Do not overwrite a published result with a new numerical run.

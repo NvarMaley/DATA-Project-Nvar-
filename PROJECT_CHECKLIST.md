@@ -23,7 +23,8 @@ See the [scope and interpretation rules](SCOPE.md).
 - [x] 10 · [Synthetic development labels](notebooks/10_synthetic.ipynb). Check 213 files, group separation, parity, validity and exclusions.
 - [x] 11 · [Network selection](notebooks/11_mlp.ipynb). Compare direct and residual networks with Black–Scholes and a linear control. Audit fixed-strike delta and sensitivity to seeds.
 - [x] 14 · [Validation accuracy, financial restrictions and timing](notebooks/14_validation.ipynb).
-- [ ] 14 · Freeze source, inputs, statistical design and selected model before reserved access. Report out-of-sample price, delta and timing comparisons.
+- [x] 14 · [Freeze and exposure audit](notebooks/14_freeze.ipynb) before reserved evaluation.
+- [x] 14 · [Synthetic test and stress](notebooks/14_synthetic.ipynb) with price and delta errors, exclusions and surface uncertainty.
 - [x] 15 · [Validation on 2020–2022 market contracts](notebooks/15_market.ipynb) with matched pricing and independent refits.
 - [ ] 15 · For 2023 compare the three engines on matched market contracts with fixed parameters and separate refits. Report failures and coverage by session.
 - [x] 16 pilot · Run the three hedge rules on 32 matched development paths and verify the cash identities.
