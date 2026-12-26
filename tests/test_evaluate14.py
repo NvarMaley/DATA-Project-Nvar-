@@ -37,10 +37,14 @@ class SyntheticEvaluation(unittest.TestCase):
         names = adapter.required_files()
         hashes = {name:adapter.digest(adapter.ROOT/name) for name in names}
         now = datetime.now(timezone.utc)
-        manifest = dict(files=hashes, released_at=now.isoformat(), splits=['test'],
+        manifest = dict(stage='G1',approved=True,files=hashes, released_at=now.isoformat(), splits=['test'],
                         inputs={'test':'0'*64})
         with TemporaryDirectory() as folder:
             path = Path(folder)/'fixture.json'
+            path.write_text(json.dumps(manifest))
+            path.write_text(json.dumps(dict(manifest,approved=False)))
+            with self.assertRaises(PermissionError):
+                adapter.release_for('test',False,path)
             path.write_text(json.dumps(manifest))
             self.assertEqual(adapter.release_for('test', False, path), '0'*64)
             with self.assertRaises(PermissionError):

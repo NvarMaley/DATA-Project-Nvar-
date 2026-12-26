@@ -45,6 +45,8 @@ def release_for(split, pilot, path):
     if split not in ('test', 'stress') or pilot or path is None:
         raise PermissionError('Use validation for pilots. Reserved evaluation requires release.')
     manifest = json.loads(path.read_text())
+    if manifest.get('stage')!='G1' or manifest.get('approved') is not True:
+        raise PermissionError('Missing approval')
     when = datetime.fromisoformat(manifest['released_at'])
     if (when.tzinfo is None or when > datetime.now(timezone.utc)
             or not isinstance(manifest['splits'], list) or split not in manifest['splits']):
@@ -194,6 +196,9 @@ def execute(split, folder, workers=1, pilot=False, release=None):
     if workers < 1:
         raise ValueError('Positive worker count required')
     expected = release_for(split, pilot, release)
+    if release is not None:
+        from release14 import verify
+        verify(release)
     folder.mkdir(exist_ok=True, parents=True)
     name = split+('_pilot' if pilot else '')
     output = folder/(name+'.npz')
@@ -206,7 +211,14 @@ def execute(split, folder, workers=1, pilot=False, release=None):
                                          release_sha256=digest(release)))+'\n')
             stream.flush()
             os.fsync(stream.fileno())
-    source = design()[split]
+    if release is None:
+        source = design()[split]
+    else:
+        # Frozen float64 vectors avoid last-bit differences across architectures.
+        with np.load(release.parent/(split+'.npz'),allow_pickle=False) as z:
+            source=dict(z)
+        if len(source['pair'])!={'test':9600,'stress':1024}[split]:
+            raise ValueError('Unexpected held-out count')
     if release is not None and expected != input_hash(source):
         raise PermissionError('Design differs from frozen input')
     if pilot:
