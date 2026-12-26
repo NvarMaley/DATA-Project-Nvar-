@@ -1,12 +1,24 @@
 """Check the student submission independently of the working repository. Codex assisted."""
 from pathlib import Path
-from hashlib import sha256
+from hashlib import sha256, file_digest
 import json
 import re
 import numpy as np
 import nbformat
 
 root = Path(__file__).resolve().parents[1]
+# Verify published artifacts even when reviewing a downloaded archive without Git.
+manifest=json.loads((root/'config/evidence_sha256.json').read_text())
+if not manifest:
+    raise ValueError('Empty evidence manifest')
+for name,expected in manifest.items():
+    path=root/name
+    if not path.resolve().is_relative_to(root/'evidence') or path.is_symlink():
+        raise ValueError('Unexpected evidence path '+name)
+    with path.open('rb') as stream:
+        if file_digest(stream,'sha256').hexdigest()!=expected:
+            raise ValueError('Changed evidence '+name)
+print('Verified',len(manifest),'published evidence files')
 links = (root/'PROJECT_CHECKLIST.md').read_text() + (root/'README.md').read_text()
 for target in re.findall(r'\]\(([^)]+)\)', links):
     if not (root/target).is_file():
@@ -21,6 +33,15 @@ for path in sorted(notebooks):
         raise ValueError('Notebook outside the submission route')
     book = nbformat.read(path, as_version=4)
     nbformat.validate(book)
+    for cell in book.cells:
+        if cell.cell_type!='markdown':
+            continue
+        for ref in re.findall(r'\]\(([^)]+)\)',cell.source):
+            if ref.startswith(('https://','http://','#')):
+                continue
+            target=(path.parent/ref.split('#',1)[0]).resolve()
+            if not target.is_relative_to(root) or not target.exists():
+                raise ValueError(f'Broken relative link in {path.name}: {ref}')
     code = [cell for cell in book.cells if cell.cell_type=='code']
     if not code or any(c.execution_count is None for c in code) or any(o.output_type=='error' for c in code for o in c.outputs):
         raise ValueError('Invalid code or failed output')

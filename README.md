@@ -42,7 +42,7 @@ Choose Python 3.12 in Jupyter or run from the root on macOS or Linux.
     .venv/bin/python -m pip install -r requirements.txt
     ./scripts/reproduce.sh
 
-The replay writes separate notebooks to runs/replayed. The replay reads 213 saved development batches and 19 checkpoints. [Market validation](notebooks/15_market.ipynb) compares common parameters and separate refits on 756 scheduled sessions. Use a C++17 compiler for the numerical tests. From a shell with the virtual environment activated, run `./python.sh -m unittest discover -s tests`.
+Before executing any notebook the replay checks every file listed in the [evidence manifest](config/evidence_sha256.json) and all local notebook links. Use an untouched checkout for this check. Rebuilt evidence may differ at the byte level, particularly compressed arrays and timings. The replay writes separate notebooks to runs/replayed. The replay reads 213 saved development batches and 19 checkpoints. [Market validation](notebooks/15_market.ipynb) compares common parameters and separate refits on 756 scheduled sessions. Use a C++17 compiler for the numerical tests. From a shell with the virtual environment activated, run `./python.sh -m unittest discover -s tests`.
 
 ## Full development training
 
