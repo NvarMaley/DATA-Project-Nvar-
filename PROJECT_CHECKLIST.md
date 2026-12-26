@@ -10,7 +10,7 @@ How much does replacing numerical Heston pricing with a faster neural network ch
 
 - [ ] 00–05 · Protocol and SPX data. Reconcile 2010–2023 coverage, splits, quotes, settlement, forwards and implied volatilities. Disclose prior January 2023 exposure.
 - [ ] 06–08 · Benchmark numerical Heston against the other solver, finite differences and Monte Carlo. Keep numerical failure counts.
-- [ ] 09 · Document common calibration inputs and baseline results under identical settings. Restrict conclusions to the baseline settings.
+- [ ] 09 · [Baseline results](notebooks/09_calibration.ipynb) verified. Include the full raw-input calibration route. Restrict conclusions to the baseline settings.
 - [x] 10 · [Synthetic development labels](notebooks/10_synthetic.ipynb). Check 213 files, group separation, parity, validity and exclusions.
 - [x] 11 · [Network selection](notebooks/11_mlp.ipynb). Compare direct and residual networks with Black–Scholes and a linear control. Audit fixed-strike delta and sensitivity to seeds.
 - [ ] 14 · Freeze source, inputs, statistical design and selected model before reserved access. Report out-of-sample price, delta and timing comparisons.

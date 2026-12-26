@@ -8,8 +8,9 @@ We compare classical Heston, optimised numerical Heston and a supervised MLP. Th
 
 Use the submission branch for the current study. This is a working submission. See the [checklist](PROJECT_CHECKLIST.md) for the evidence currently available. Only completed analyses support scientific claims.
 
-1. Open [10 · Development labels](notebooks/10_synthetic.ipynb) to inspect the saved training and validation outputs.
-2. Open [11 · Model comparison](notebooks/11_mlp.ipynb) to review the selection procedure. The 19 saved fits can be replayed without TensorFlow.
+1. Open [09 · Calibration](notebooks/09_calibration.ipynb) to reconcile saved baseline fits and matched validation errors. The daily ledgers support offline review. The raw-input route is still being integrated.
+2. Open [10 · Development labels](notebooks/10_synthetic.ipynb) to inspect the saved training and validation outputs.
+3. Open [11 · Model comparison](notebooks/11_mlp.ipynb) to review the selection procedure. The 19 saved fits can be replayed without TensorFlow.
 
 ## Reproduction
 
