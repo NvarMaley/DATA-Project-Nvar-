@@ -2,7 +2,7 @@
 
 ## What runs today
 
-A preparation replay launches a new kernel per stage. Notebooks 00–05 and 09 require private inputs or upstream receipts for the full route. For the public stage 09 example use ./python.sh scripts/run_review.py 09_calibration. See [the fresh checkout audit](NOTEBOOK_REVIEW.md). Local evidence remains private. For GitHub use the reviewed copies in executed/. The optional 01_calendar inventory reads calendar metadata only when both private ZIP archives and the session calendar are available. No individual quote file is opened or model trained. Without them the reserved-data rehearsal is marked fixture only. Scientific reconstruction has separate acceptance tests. No empirical result has been released.
+A preparation replay launches a new kernel per stage. Notebooks 00–05 and 09 require private inputs or upstream receipts for the full route. For the public stage 09 example use `./python.sh scripts/run_review.py 09_calibration` after installation./python.sh scripts/run_review.py 09_calibration. See [the fresh checkout audit](NOTEBOOK_REVIEW.md). Local evidence remains private. For GitHub use the reviewed copies in executed/. The optional 01_calendar inventory reads calendar metadata only when both private ZIP archives and the session calendar are available. No individual quote file is opened or model trained. Without them the reserved-data rehearsal is marked fixture only. Scientific reconstruction has separate acceptance tests. No empirical result has been released.
 
 ### A. Create a new environment
 

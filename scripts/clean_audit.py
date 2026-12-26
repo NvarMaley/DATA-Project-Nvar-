@@ -37,7 +37,7 @@ def review():
             raise RuntimeError('Expected a checkout without private inputs or caches')
         results={}
         for name,cmd in [('manifest',['./python.sh','scripts/verify_evidence.py']),
-                         ('public09',[sys.executable,'-I','scripts/review09.py']),
+                         ('reader',[sys.executable,'-I','scripts/read_results.py']),
                          ('review09',['./python.sh','scripts/run_review.py','09_calibration'])]:
             results[name]=run(checkout,cmd,env,90)
             print(name,results[name],flush=True)

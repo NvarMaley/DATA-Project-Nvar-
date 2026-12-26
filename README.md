@@ -2,7 +2,17 @@
 
 **How much of a pricing speedup survives calibration, and where do approximation errors change tail losses?** The study compares classical scalar Heston, optimised numerical Heston and a supervised MLP. The first two implement the same model. Pricing accuracy, end-to-end cost, held-out quotes, hedging and nested Expected Shortfall are separate outcomes.
 
-**Current state: preparation.** The 31 English notebooks explain the methods, run worked examples and specify required evidence. Notebook 01 additionally audits the supplied real date inventory. The scientific pipeline, approved empirical decisions, acquisition adapters, market experiments, trained models, SIAM paper and recording remain pending. The notebooks do not report experimental results. Research and test access are closed. January 2023 has been seen. No date is described as untouched without a verified access history.
+## Instructor quick start
+
+Open [saved notebook 09](executed/09_calibration.ipynb) on GitHub or download this branch as a ZIP, extract it and run one command from the project directory with Python 3.12.
+
+    python3 -I scripts/read_results.py
+
+Open **runs/offline09/index.html** in a browser. The local reader checks both notebook copies against the saved index, displays all 31 stages with their recorded outputs and rebuilds the calibration tables. It requires no cluster, network or package installation. A missing or changed notebook stops the build. Only use the page after a successful command.
+
+**Evidence status** — The calendar and development calibration baseline contain observed counts. Notebook 09 sensitivity checks are ongoing. Subsequent examples illustrate the design. The final comparison and 2023 evaluation are pending. January 2023 was previously seen.
+
+**Independent execution** — Follow [the kernel example](#start-from-an-empty-checkout) for a fresh calibration. See [reproduction coverage](docs/REPRODUCTION.md) before rerunning the market pipeline. A complete end-to-end replay from this checkout alone is pending.
 
 | Start here | Purpose |
 |---|---|
