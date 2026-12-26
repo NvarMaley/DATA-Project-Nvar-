@@ -1,5 +1,4 @@
 """Small analytic fixtures for 12; no stored surfaces. OpenAI Codex assisted."""
-from pathlib import Path
 from unittest import TestCase, main
 from unittest.mock import patch
 import numpy as np
@@ -130,6 +129,24 @@ class GPDesign(TestCase):
         with self.assertRaises(ValueError):
             gp.lecture_grids(.9)
 
+    def test_derivative_covariance(self):
+        # Independent covariance assembled by perturbing the two normalised log coordinates.
+        x=np.array([[-.8,.1],[.5,.7],[.2,-.6]])
+        z=np.array([[.32,.3]])
+        step=np.array([[1e-4,0.]])
+        width=.32
+        for kind in gp.KERNELS:
+            model=gp.Exact(x,np.array([-1.,.8,1.1]),kind,iterations=0)
+            def op(a,b):
+                c=gp.kernel(a,b,model.logs,kind)
+                return c-(gp.kernel(a+step,b,model.logs,kind)-gp.kernel(a-step,b,model.logs,kind))/(2*step[0,0]*width)
+            cross=op(z,x)
+            prior=op(z,z)-(op(z,z+step)-op(z,z-step))/(2*step[0,0]*width)
+            v=np.linalg.solve(model.L,cross.T)
+            mu,sd=model.predict(z,derivative=width)
+            np.testing.assert_allclose(mu,model.bias+model.unit*cross@model.alpha,rtol=2e-6)
+            np.testing.assert_allclose(sd**2,model.unit**2*(prior[0]-np.sum(v*v)),rtol=2e-6)
+
     def test_fixture_comparison(self):
         # No label file or held-out population is opened by this path.
         with patch('numpy.load',side_effect=AssertionError('No reader')):
@@ -140,8 +157,8 @@ class GPDesign(TestCase):
         self.assertEqual(set(result['coverage'].level),set(gp.LEVELS))
         self.assertEqual(len(result['validation']),32)
         self.assertEqual(result['groups'].group.nunique(),8)
-        self.assertTrue(result['coverage'].coverage.between(0,1).all())
-        self.assertTrue(np.isfinite(result['coverage'].width).all())
+        self.assertTrue(result['coverage'].coverage.dropna().between(0,1).all())
+        self.assertTrue(np.isfinite(result['coverage'].width.dropna()).all())
         priced=result['gp_accuracy'].query("region=='all'")
         self.assertTrue((priced.n==32).all())
         self.assertEqual(len(priced),72)

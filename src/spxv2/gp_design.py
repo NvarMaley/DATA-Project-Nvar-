@@ -318,6 +318,8 @@ def metrics(pred,truth,group,meta,summary,intervals):
                   interval='latent' if j==2 else 'observation')
         if not n:
             summary.append(info)
+            for level in LEVELS:
+                intervals.append(dict(**info,level=level,hits=0,coverage=np.nan,width=np.nan))
             continue
         err=pred[:,j]-truth[:,k]
         sd=pred[:,j+1]
@@ -381,9 +383,16 @@ def compare(train,validation,*,budgets=GROUPS,iterations=20,fixture=False):
         for frame,name in [(train,'train'),(validation,'validation')]:
             if 'split' not in frame:
                 raise ValueError('Missing development role '+name)
+            groups,counts=np.unique(frame['group'],return_counts=True)
+            if not np.all(counts==16) or len(groups)!={'train':2800,'validation':600}[name]:
+                raise ValueError('Expected the complete development surface design')
+            if 'cell' not in frame or not np.array_equal(np.sort(frame['cell'][np.argsort(frame['group'])].reshape(-1,16),axis=1),
+                                                          np.broadcast_to(np.arange(16),(len(groups),16))):
+                raise ValueError('Missing maturity or strike cell')
     if not fixture and (tuple(budgets)!=GROUPS or iterations<=0):
         raise ValueError('Use registered development budgets')
-    if not budgets or tuple(sorted(set(budgets)))!=tuple(budgets) or max(budgets)>1024:
+    if (not len(budgets) or tuple(sorted(set(budgets)))!=tuple(budgets) or max(budgets)>1024
+            or min(budgets)<1 or iterations<0):
         raise ValueError('Require increasing budgets of at most 1024 groups')
     examples=selected_ids(train,max(budgets))
     wanted=(max(budgets),'analytic','matern52')
@@ -397,6 +406,7 @@ def compare(train,validation,*,budgets=GROUPS,iterations=20,fixture=False):
             for mean in MEANS:
                 key=dict(panel='varying',groups=n,kernel=kernel_name,mean=mean,
                          model_id=f'price12-{n}-{kernel_name}-{mean}',fixture=fixture,
+                         train_groups_available=len(np.unique(train['group'][paired_mask(train)])),
                          train_total=len(train['X']),train_invalid=int((~paired_mask(train)).sum()),
                          validation_total=len(validation['X']),validation_invalid=int((~paired_mask(validation)).sum()))
                 model,elapsed=train_surface(train['X'][rows],train['price'][rows,0],train['delta'][rows,0],
