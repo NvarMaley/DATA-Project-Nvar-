@@ -11,7 +11,7 @@ def assembled():
 
 For saved replay leave both switches off. For a new numerical run first complete chapter 13 in `extensions/rebuild13`, including its merge and verification. Its 2,268 job files are required for recomputation. The compact tables alone support the saved route. Start a fresh kernel and set `REBUILD=True` below. To use another completed 13 run, point `search_folder` at that directory.
 
-The workspace helper verifies the task and table digests, copies the rebuilt 13 results and code into a fresh directory under `runs`, and links the shared data, configuration and chapter 12 evidence. Use a local POSIX filesystem with symbolic and hard link support. Leave the original checkout untouched during the run. The gate reaggregates the traces and checks the numerical design before the first of 120 blocks can run. The same rebuilt parent receipt governs attribution and verification. All numerical outputs stay in the new workspace. Keep the printed directory and the original checkout to audit the run.
+The workspace helper verifies the task and table digests, copies the rebuilt 13 results and code into a fresh directory under `runs`, and links the shared data, configuration and chapter 12 evidence. Use a local POSIX filesystem with symbolic and hard link support. Leave the original checkout untouched during the run. The gate reaggregates the traces and checks the numerical design before the first of 120 blocks can run. The same rebuilt parent receipt governs attribution and verification. All numerical outputs stay in the new workspace. Keep the printed directory and the original checkout to audit the run. When moving between machines, transfer the verified chapter 13 outputs unchanged and regenerate the workspace on the destination because the links are absolute.
 """)
     head=cells[1][1]
     anchor="sys.path[:0]=[str(root/'src'),str(root/'extensions/scripts')]"
@@ -21,16 +21,19 @@ The workspace helper verifies the task and table digests, copies the rebuilt 13 
 search_folder=root/'extensions/rebuild13'
 if REBUILD:
     import runpy
-    if any(k in sys.modules for k in ('spxv2','gp_core','worker21','merge21','search13')):
+    if any(k in sys.modules for k in ('spxv2','game21','gp_core','worker21','merge21','search13')):
         raise RuntimeError('Restart this kernel before changing the reconstruction mode')
     create=runpy.run_path(str(root/'extensions/scripts/rebuild_workspace.py'))['prepare']
     root=create(search_folder)
     print('Independent reconstruction directory',root)
 """+anchor)
-    head=head.replace('g.isolate()',"""if not (w.ROOT==m.ROOT==root):
+    head=head.replace('g.isolate()',"""if not (w.ROOT==m.ROOT==root) or Path(g.__file__).resolve().parent!=root/'extensions/scripts':
     raise ValueError('Modules from different workspaces. Restart the kernel.')
 g.isolate()""")
     cells[1]=('c',head)
+    for i,(kind,code) in enumerate(cells):
+        if kind=='c' and "folder=w.OUT" in code:
+            cells[i]=(kind,code.replace("    def call(", "    print('Attribution output directory',folder)\n    def call("))
     return cells
 
 

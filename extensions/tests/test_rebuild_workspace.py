@@ -43,6 +43,18 @@ class TestRebuild(unittest.TestCase):
             with patch.object(bridge,'ROOT',home),patch.object(bridge,'scaffold',layout):
                 target=bridge.prepare(source)/'extensions/evidence/13'
             self.assertEqual(bridge.inputs(source),bridge.inputs(target))
+            # Exercise the generated first cell in a fresh interpreter. Fixtures
+            # test paths and integrity only and never reach the scientific gate.
+            from assemble_attribution import assembled
+            with tempfile.TemporaryDirectory() as tmp:
+                checkout=Path(tmp).resolve()
+                bridge.scaffold(checkout)
+                first=assembled()[1][1].replace('REBUILD=False','REBUILD=True')
+                first=first.replace("search_folder=root/'extensions/rebuild13'",
+                                    'search_folder=Path('+repr(str(source))+')')
+                script=first+"\nassert root.parent==Path.cwd()/'runs'\nassert (root/'extensions/evidence/13/complete.json').is_file()"
+                subprocess.run([sys.executable,'-B','-c',script],cwd=checkout,
+                               stdout=subprocess.DEVNULL,check=True)
             (target/'jobs/0123.json.gz').write_bytes(b'tampered')
             with self.assertRaisesRegex(ValueError,'trace changed'):
                 bridge.inputs(target)

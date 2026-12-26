@@ -44,7 +44,7 @@ cells=[
 ('m',r"""
 # 13 · Does active sampling improve Heston calibration?
 
-Can we find a better parameter vector with 100 attempts on the same daily option surface? The primary comparison is the difference between expected improvement with periodic exploration and uniform search, scored with classical Heston on the fit quotes at 100 calls. All other comparisons help diagnose where differences arise.
+Can we find a better parameter vector with 100 attempts on the same daily option surface? The primary comparison is the difference between expected improvement with periodic exploration and uniform search, using classical scalar Heston for both search and audit on the fit quotes at 100 calls. Pool 2020–2022 sessions and use five-session blocks for the primary comparison. All other comparisons help diagnose where differences arise.
 
 This **exploratory** study uses the 2020–2022 validation calendar only. The selected pricing network and the original evaluation were already known when this extension was designed. The GP predicts the objective of a search, whereas stage 12 modelled prices. Follow the [locked plan](../plans/13.md) and course lectures 10–11. OpenAI Codex assisted with implementation, orchestration and verification.
 
@@ -100,7 +100,7 @@ assert receipt['proof']==proof and receipt['parent']==key
 assert set(receipt['tasks'])=={s.path(out,i).name for i in range(2268)}
 for name,value in receipt['files'].items():
     assert s.digest(out/name)==value
-sessions,coverage,cost,pred,gaps,events=[pd.read_csv(out/(k+'.csv')) for k in
+sessions,coverage,cost,pred,gaps,events=[pd.read_csv(out/(k+'.csv'),float_precision='round_trip') for k in
     ('sessions','coverage','cost','calibration','contrasts','events')]
 assert coverage.id.tolist()==list(range(2268))
 assert coverage.date.tolist()==np.repeat(calendar.d,3).tolist()
@@ -117,13 +117,17 @@ if events.event.eq('no_gp_review').any():
     print('Review required. At least one adaptive run never produced a GP prediction.')
 """),
 ('m',r"""
-## 3 · Fit, independent marks and generalisation
+## 3 · Fit and same-day transfer to distinct contracts
 
 Read the best finite vector available by calls 25, 50 and 100. Reprice it with scalar Heston on the fit sample (ref_fit). The score metrics measure unweighted mean absolute error on distinct compatible quotes, using the search engine (score) and the scalar engine (ref_score). A missing incumbent, inadequate score sample or failed reprice leaves a missing entry. Distinguish missing entries from observed zero errors.
 
-The matching rule requires all four strategies for this engine, metric and budget. The contrast is first arm minus control. Negative gaps favour the first arm. Sessions receive equal weight. The quote-weighted score sensitivity averages session gaps with compatible quote counts as weights. Different metrics and budgets can have different matched dates.
+The matching rule requires all four strategies for this engine, metric and budget. The contrast is first arm minus control. Negative gaps favour the first arm. Sessions receive equal weight. The quote-weighted score sensitivity averages session gaps with compatible quote counts as weights. The fit audit uses the same quotes as the optimisation, so it measures in-sample performance. The score audit uses distinct contracts from the same sessions. Compatibility depends in part on observed midpoints passing no-arbitrage bounds. Score MAE therefore describes that filtered population only. Neither audit predicts future sessions.
+
+Different metrics and budgets can have different matched dates. If those dates change, a difference between budget columns can reflect composition as well as additional calls. The intervals reflect calendar variation conditional on one seeded trajectory per strategy and session. They do not include search-seed uncertainty.
 """),
 ('c',"""
+print('Scheduled score quotes passing compatibility',int(calendar.score_ok.sum()),'of',int(calendar.score_total.sum()))
+print('Sessions without an eligible fit, including missing sources',int((~calendar.fit_ready).sum()))
 def compare(engine,budget,metric):
     part=sessions.loc[(sessions.engine==engine)&(sessions.budget==budget)]
     table=part.pivot(index='date',columns='arm',values=metric)
@@ -155,6 +159,9 @@ direction=('below zero' if saved.hi<0 else 'above zero' if saved.lo>0 else
            'includes zero' if np.isfinite(saved.lo) else 'unavailable')
 print(f"Exploration minus uniform, {saved.matched} matched sessions. Gap {saved.gap:.5g} index points. Marginal interval {direction}.")
 detail=gaps.query("period=='all' and length==5")
+head_to_head=detail.query("budget==100 and arm=='explore' and metric in ['ref_fit','ref_score','timed']").copy()
+head_to_head['excluded']=head_to_head.scheduled-head_to_head.matched
+display(head_to_head[['engine','metric','control','matched','excluded','gap','lo','hi','holm']].sort_values(['engine','metric','control']))
 display(detail.query("budget==100 and metric in ['ref_fit','ref_score']")[
     ['engine','metric','arm','control','matched','gap','quote_gap','lo','hi','holm']])
 display(detail.query("arm=='explore' and control=='random'").pivot(
