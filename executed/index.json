@@ -64,9 +64,9 @@
   },
   {
     "notebook": "09_calibration.ipynb",
-    "source_sha256": "c224b3f9b4e126c3ac6a9e7ba3582f99c0f6912112e18694003322a6b52dd4dc",
-    "public_sha256": "8dd36b8d9ab1511c5f3d56d4006372c5f381339c0f1a4c15bb49bdcacd0e8fcc",
-    "code_cells": 8,
+    "source_sha256": "e1f79f0bf71bf3f39a5b7fd1d1114ece944d7ebfbbd91969fae4716f372ecf4e",
+    "public_sha256": "07d33ebc147f036a2553880ba2438b57e3f169faad046af3f56173158d27f50e",
+    "code_cells": 11,
     "scientific_result": false
   },
   {

@@ -15,7 +15,7 @@
 | [06](executed/06_heston.ipynb) | B04–B07 numerical preparation on 838 sides | B08 pilot on 205 scenarios complete. Full synthetic and hedge ledgers pending. | [Two Codex reviewers](docs/REVIEWS.md) |
 | [07](executed/07_pde.ipynb) | B09–B11 independent PDE convergence on 44 synthetic surfaces | Joint refinement improves both quantities. Accuracy outside the tested states remains open. | [Two Codex reviewers](docs/REVIEWS.md) |
 | [08](executed/08_mc.ipynb) | B12–B14 coupled Monte Carlo grid, four streams, pilot and stress controls | Synthetic only. Unresolved wing intervals retained. | [Two Codex reviewers](docs/REVIEWS.md) |
-| [09](executed/09_calibration.ipynb) | C01 verified. Both engines fitted the first development date. C02–C03 in progress. | Historical ledger incomplete. C04–C05 open. | [Two Codex reviewers](docs/REVIEWS.md) |
+| [09](executed/09_calibration.ipynb) | C01–C03 and C05 verified. Both engines reconciled 3,272 dates and 18,804 starts. Validation retained 743 observed sessions. | C04 remains open until all 63,184 sensitivity tasks reconcile. The market test remains sealed. | [Two Codex reviewers](docs/REVIEWS.md) |
 
 - [x] Reconcile the synthetic settlement example, including source denominators, ambiguous keys and timestamp differences.
 - [x] Independent controls for 02 on 38 constructed sides, with 32 regression tests and a documented audit.
@@ -157,7 +157,8 @@
 
 - [x] Reconcile all 156 preparation months with 02. Stress 8,122,964 score slots and repeat the full hash assignment in descending input order.
 - [x] Apply the five H2 2022 composition controls, including separate AM and PM forwards. Reconcile 30 common-support comparisons.
-- [ ] In stage 09 repeat the score perturbation after calibration and verify fitted parameters. In 16 purge realised outcomes with their actual end dates.
+- [x] In stage 09 repeat the score perturbation after calibration and verify fitted parameters. The development control changes the held-out midpoints by 17 points and reconciles all six starts, parameters and prices.
+- [ ] In 16 purge realised outcomes with their actual end dates.
 
 ## [05_iv](notebooks/05_iv.ipynb) — Implied volatility and inversion failures
 
@@ -205,15 +206,17 @@
 
 ## [09_calibration](notebooks/09_calibration.ipynb) — Session fits and identification
 
+**Reproduction.** Run the [two baseline fits](scripts/run_calibration.py) with scalar and guarded as positional arguments. The [sensitivity runner](scripts/sensitivity09.py) uses disjoint pretest tasks. The [validation runner](scripts/validation09.py) resumes previous-session parameter transfers. Execute [09](notebooks/09_calibration.ipynb) to check every session and solver request. The main ledger and the sensitivity ledger have different denominators. See the [result note](docs/CALIBRATION09.md).
+
 - [x] **C01** Define an identical calibration objective.
   - Verify the parameter box and three starts in acceptance.json. Hand-check weighted RMSE using spreads 0.1, 0.5 and 2 index points. Use common bounds, normalisation and stops.
-- [ ] **C02** Fit both numerical engines on every eligible pretest date.
+- [x] **C02** Fit both numerical engines on every eligible pretest date.
   - Demonstrate one development session then reconcile all 3,272 calendar sessions through 2022. Keep two statuses per date until N05 adds the third.
-- [ ] **C03** Account for all solver calls.
+- [x] **C03** Account for all solver calls.
   - Record every start, exit, loss, elapsed time and Jacobian probe. Stop at 100 real surface calls per start. Separate exhausted budgets, weak identification, insufficient input, bounds and numerical failures.
 - [ ] **C04** Test calibration sensitivity.
   - Vary weights, OTM eligibility, 20% spread cap, deterministic half-fit, maturity, settlement and wider ξ bounds separately. Preserve the full score and report paired coverage losses.
-- [ ] **C05** Evaluate the validation sessions.
+- [x] **C05** Evaluate the validation sessions.
   - Reconcile 756 calendar and 743 expected observed dates. Report MAE, RMSE, spread coverage, fitted and transferred parameters by side, maturity, moneyness and regime.
 
 ## [10_synthetic](notebooks/10_synthetic.ipynb) — Independent parameter groups

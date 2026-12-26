@@ -1,0 +1,45 @@
+# Notebook 09 · Historical Heston calibration
+
+OpenAI Codex assisted with implementation, execution and review. The notebook contains the implementation and the executed aggregate evidence. The machine-readable preparation receipt records replay integrity. Its research flag concerns the project-wide assessment. The stage has a separate completion check.
+
+## What the numerical comparison shows
+
+The scalar solver and the guarded implementation use the same weighting, market inputs, three starting vectors and limit of 100 physical surface calls per start. The ledger covers 3,272 sessions through 2022. Each of the two engines has 34 missing sessions, 104 with insufficient fit support and 3,134 eligible attempts. We reconciled 18,804 starts and 1,305,354 physical calls. The failure and budget tables retain the results of all three starts.
+
+The validation calendar has 756 sessions, including 13 without observations. The guarded engine priced all 743 observed sessions. The scalar engine priced 727. The difference in coverage is 2.15 percentage points. On the 727 shared dates the mean difference in session MAE, guarded minus scalar, was approximately 0.000000006 index points. The five-session interval includes zero. Without a prespecified margin this does not demonstrate equivalence.
+
+The guarded fit produced a session-weighted MAE of 2.7542 index points with 40.00% of predictions inside the observed spread on its eligible sessions. The scalar fit produced 2.7813 points and 39.91% on a different set of sessions. These unpaired means do not rank accuracy on common observations. The scalar implementation lost 15 fits and one score evaluation on observed dates. Applying the previous scheduled session’s parameters raised MAE by 2.2661 points on the 710 dates shared by both engines and both timing rules. Current rates and spot were used for this comparison.
+
+The validation sample includes the 2020 stress period. Day weighting prevents densely quoted sessions from dominating. The private session exports retain missing outcomes, input support, the parameter origin and strictly earlier volatility observations. Solver agreement on the same dates does not establish stable parameters, a pricing speedup or hedge profitability.
+
+## Reproduce on private inputs
+
+Use the project environment and the authorised stage 03 partitions. Leave all phase and reader gates in effect. Date ranges below include development and validation. The test year stays closed.
+
+```bash
+./python.sh scripts/run_calibration.py scalar
+./python.sh scripts/run_calibration.py guarded
+./python.sh scripts/validation09.py
+./python.sh scripts/share_run.py 09_calibration
+./python.sh scripts/verify_evidence.py
+```
+
+The [clean notebook](../notebooks/09_calibration.ipynb) and [executed notebook](../executed/09_calibration.ipynb) distinguish complete months from partial ones. A receipt fingerprint binds the solver code and its inputs. A remote monthly return must reconcile with the calendar and pass the source, hardware, market, evaluation and duplicate checks in [the handoff guide](../handoff/CLOUD09.md). Keep private files under runs and private. Publish only approved aggregate output.
+
+## Integrity and replay controls
+
+For the historical replay, use the exact compiler build recorded by the stage 05 IV cache. A replay under a different toolchain intentionally halts before accepting an incompatible cache. The 156 archived output hashes matched when checked independently. A fresh calibration replay can read the stage 03 inputs without replacing those archived files.
+
+The validation script uses the last scheduled session for a transfer, including the last 2019 fit for the first 2020 valuation. It never fills a missing calibration by skipping back to an earlier date. Missing sessions, missing inputs and engine failures each have explicit status rows. The matched diagnostics consume 756 sessions per mode, retain 743 observed sessions and identify the intersection before aligning errors. Private tables are created under runs/calibration/validation and separated by the solver and transfer signatures.
+
+## C04 closure
+
+For every pretest month, run the sensitivity command below, substituting the required YYYYMM. Each eligible date has ten variants per engine. The 126 eligible sessions with settlement evidence receive two additional refits per engine. Their sum is 63,184. Settlement comparisons use the labelled, baseline-compatible fit universe and variant-specific parity curves. The deterministic caps operate at pair level so the two sides retain their role. Three starts are required whenever an alternative has enough input. A constraint can remove all eligible expiries. This yields an explicit insufficient status and zero price calls. Preserve such observations in the coverage ledger.
+
+```bash
+./python.sh scripts/sensitivity09.py 201001 --workers 4
+```
+
+Distributed replay can supply a JSON plan containing month, proof and tasks. The proof is generated by calibration_sensitivity.proof(). Each task is the tuple of month, session, engine and variant from jobs(month). Partition that list before starting the workers. Keep the two sides of each contract key together. The settlement reruns are conditional on the original fit screen. Exclusions upstream of stage 03 cannot be recovered here. Verify refit hashes before merging. The notebook reports alternative minus baseline errors only on common priced sides. Check losses of observations separately from quote filters and gains in coverage.
+
+Re-execute notebook 09 after all sensitivity receipts arrive. The closing cell requires the baseline, the sensitivity comparisons and validation reconciliation. The later three-engine study adds the neural model under N05. Notebook 09 uses both numerical engines and leaves that later comparison open.

@@ -55,9 +55,15 @@ Open [00 • Protocol with recorded outputs](executed/00_protocol.ipynb) or the 
 
 Under executed/, the real date reconciliation is in 01_calendar. The remaining preparation runs contain worked checks, protocol decisions and operating controls. These are not completed scientific analyses. The metadata inventory contains no quote members. Use the clean notebooks in notebooks/ to revise a stage. Rebuild executed versions rather than editing their outputs by hand.
 
+### Calibration through 2022
+
+[Notebook 09 with results](executed/09_calibration.ipynb) · [clean notebook](notebooks/09_calibration.ipynb) · [interpretation and reproduction](docs/CALIBRATION09.md)
+
+The baseline covers all 3,272 scheduled sessions. On the 727 validation sessions where both engines priced the held-out sides, their mean error difference was below one millionth of an index point. The guarded engine covered 16 additional sessions. The robustness grid remains in progress. The 2023 holdout remains closed.
+
 ### Replay status
 
-The English preparation checkpoint now covers 31 executed notebooks and 190 code cells, including quote-ledger and curve checks. Run ./python.sh scripts/verify_evidence.py for offline integrity checks. The inventory totals are based on provider date metadata and a separate local calendar. The execution record does not assert any pricing accuracy or hedging performance. See [the calibration ledger protocol](executed/09_calibration.ipynb) and [the cleaning demonstration](executed/02_quotes.ipynb) for further checks.
+The English preparation checkpoint now covers 31 executed notebooks and 193 code cells, including quote-ledger and curve checks. Run ./python.sh scripts/verify_evidence.py for offline integrity checks. The inventory totals are based on provider date metadata and a separate local calendar. The execution record does not assert any pricing accuracy or hedging performance. See [the calibration ledger protocol](executed/09_calibration.ipynb) and [the cleaning demonstration](executed/02_quotes.ipynb) for further checks.
 
 
 ### Quote-screening checkpoint
