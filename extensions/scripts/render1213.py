@@ -1,12 +1,5 @@
-"""Notebook generation and inline vector charts. OpenAI Codex assisted."""
+"""Inline vector charts for study notebooks. OpenAI Codex assisted."""
 from html import escape
-import json,os,sys
-from pathlib import Path
-from tempfile import TemporaryDirectory
-import nbformat as nb
-from nbclient import NotebookClient
-
-ROOT=Path(__file__).resolve().parents[2]
 
 
 def chart(data,title,unit,reference=None):
@@ -32,22 +25,3 @@ def chart(data,title,unit,reference=None):
         xr=214+scale*reference
         parts.append(f'<path d="M{xr} 52 V{height-18}" stroke="#cc5c26" stroke-width="2" stroke-dasharray="4 3"/>')
     display(SVG(''.join(parts)+'</svg>'))
-
-
-def build(name,cells,execute=True):
-    book=nb.v4.new_notebook(metadata={'kernelspec':dict(display_name='Python 3',language='python',name='python3')})
-    book.cells=[(nb.v4.new_markdown_cell if kind=='m' else nb.v4.new_code_cell)(text.strip())
-                for kind,text in cells]
-    path=ROOT/'extensions/notebooks'/(name+'.ipynb')
-    path.parent.mkdir(parents=True,exist_ok=True)
-    if execute:
-        with TemporaryDirectory() as tmp:
-            kernel=Path(tmp)/'kernels'/'extensions-replay'
-            kernel.mkdir(parents=True)
-            (kernel/'kernel.json').write_text(json.dumps(dict(argv=[sys.executable,'-B','-m',
-                'ipykernel_launcher','-f','{connection_file}'],display_name='Replay',language='python')))
-            os.environ['JUPYTER_PATH']=tmp
-            NotebookClient(book,timeout=900,kernel_name='extensions-replay').execute(cwd=str(path.parent))
-    nb.validate(book)
-    nb.write(book,path)
-    print(path.name,'code cells',sum(c.cell_type=='code' for c in book.cells),'executed',execute)

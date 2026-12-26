@@ -1,7 +1,7 @@
 {
   "notebooks": {
     "notebooks/00_protocol.ipynb": {
-      "sha256": "a860b275d1279f91660e833c46916fe126a912107d86f4013152a824e9383a7f",
+      "sha256": "9f6e51ce59c2cc3f1e3bcba2e219b5581fc452f5137db3b7cb1c51972cb8560a",
       "cells": 2
     },
     "notebooks/00_study.ipynb": {
@@ -25,7 +25,7 @@
       "cells": 5
     },
     "notebooks/05_iv.ipynb": {
-      "sha256": "7e618d25d987a49513698a638f0c0aed560641ae2499de1d49767a53c298187d",
+      "sha256": "50bb2d80564c5289ecf75acdd60d859a7a89aac31c19911f726828bf8d81c277",
       "cells": 6
     },
     "notebooks/06_heston.ipynb": {
@@ -49,7 +49,7 @@
       "cells": 3
     },
     "notebooks/11_mlp.ipynb": {
-      "sha256": "547e7d804056582da35b17308e41b307a619cd0d8129fe073286c44e817beb34",
+      "sha256": "8b56c66590d020a0cf3f783d040fc6ef976a6170ecca86e2b532fcdf8c6ff3c6",
       "cells": 3
     },
     "notebooks/12_gp.ipynb": {
@@ -85,7 +85,7 @@
       "cells": 13
     },
     "notebooks/17_controls.ipynb": {
-      "sha256": "fe43404e8bf3765b4211bf734779c3b87530e37c8df0cb75df8579025c7119cf",
+      "sha256": "3ef1ec0f3facbe5dff125b8c6ab5acda9ffbaf78d50f0c17cbe2e0c73c0678e0",
       "cells": 4
     },
     "notebooks/17_nested.ipynb": {
@@ -109,7 +109,7 @@
       "cells": 5
     },
     "notebooks/20b_mixture.ipynb": {
-      "sha256": "ce568a80dc41ed3510e78737e2755b9ff7e49e2d1eddb339c6ecee5f1ce9e854",
+      "sha256": "261df6d2825a17793488800287b3e7a90b9c55662a313cb70b83305d598163a4",
       "cells": 6
     },
     "notebooks/20b_regimes.ipynb": {
@@ -276,7 +276,7 @@
     "extensions/plans/20a.md": "88b000cc0108362216918bc3ea1cb3d23bccd9a89c7035dd45ff0aa74f04c477",
     "extensions/plans/20b.md": "44ef1d03fd38287e4ad1d918f54309514fca2eb3c5cb14a9d0ec033e9145df93",
     "extensions/plans/C04.md": "0b24026b0ec1506e0b19985ec2a6559778dd5a49416679634965ebc244acc6ed",
-    "extensions/replay.json": "9ce8629044ac5c4b0cadf9f46abefd46791d39d3fea87050447e228ad74d8bda",
+    "extensions/replay.json": "cdfb07f990952e300460aec71fc665a138eaf2ed549cf7444272cfdc6b3398a3",
     "extensions/requirements-18.txt": "23a1c8b8ef231e454a8d9c8dea6ffbff3aa4ff2dfe17db4d44b9735082c4868d",
     "extensions/requirements-19.txt": "be7edda87e8c47c9d00cda747773b55a3bf52662d8bbd5858c8204787c11e6ad",
     "extensions/scripts/basket20.py": "ddefd0516b44f2c05fe4f15c97fa22d4be72fffeb89bc73a3f0fd1e992fe5cf4",
@@ -298,7 +298,7 @@
     "extensions/scripts/policy_chapter.py": "f3eab0386473ddd78894f9a742aeec91ba48fad6e967db1894154ca3ead6ddc9",
     "extensions/scripts/public18.py": "7db47bcb6e3fbccce00912f613352b87f1f759c1b597923c14198ec91d7e5760",
     "extensions/scripts/rebuild19.py": "f3f30b2e99fd78c7e66faaa85eb08422da8c9b8f5bbbeed9099087029a06a505",
-    "extensions/scripts/render1213.py": "ceeddc0c1071c976dc6d5e64a282c8e3f8177665d6ed154a4da96018fce1e8f2",
+    "extensions/scripts/render1213.py": "6a8f86af8d4aa2d545ef40832e4e6222164bc188c7f07ba5b723580be215ac6c",
     "extensions/scripts/replay.py": "910c2ad460cc7cff6bdf38a55ae9b48433868f74177951bc87b40238bb498384",
     "extensions/scripts/review18.py": "d6203f2926e13558d349c2fc18ee2ec095abd69738f003361fdd72a2faca7171",
     "extensions/scripts/review19.py": "7c92785b61702dd67c645a5789d204998eb4a135f287145d82433ea7e71493d7",
