@@ -27,7 +27,7 @@ Read each plan in order. Every listed subtask starts pending unless marked other
 | [12](plans/12.md) | 06, 10, 11 | GP price, derivative and uncertainty panels | reviewed on macOS and Linux |
 | [13](plans/13.md) | 09, 11, 12 | equal-cost search traces and scores | [2,268 verified records](notebooks/13_search.ipynb), local optimisation beats exploratory search |
 | [R17](plans/17-diagnostics.md) | 14, 16, 17 | [coupled time steps and a covariance hedge](notebooks/17_controls.ipynb) | supplementary control, 120 verified blocks |
-| [17b](plans/17b.md) | 09, 11, 17 controls, lagged VIX from 20b | paired hedge losses across 30 historical calibrations | roster frozen after 13 and 21, simulation in progress |
+| [17b](plans/17b.md) | 09, 11, 17 controls, lagged VIX from 20b | paired hedge losses across 30 historical calibrations | [3,600 verified blocks](notebooks/17b_regimes.ipynb), ranking depends on calibration and benchmark |
 | [18a](plans/18a.md) | 16, 17 | recurrent and memory-free losses | reviewed on macOS and Linux |
 | [18b](plans/18b.md) | 16, 17 and shared 18a ledger | policy losses and diagnostics | reviewed on macOS and Linux |
 | [19](plans/19.md) | 00 and independent SPY sources | theoretical decisions and regret | reviewed on macOS and Linux under the lagged dividend scenario only |
