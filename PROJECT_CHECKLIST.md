@@ -26,7 +26,7 @@ The [data guide](SOURCES.md) distinguishes included inputs, frozen extracts and 
 - [x] 10 · [Synthetic development labels](notebooks/10_synthetic.ipynb). Check 213 files, group separation, parity, validity and exclusions.
 - [x] 11 · [Network selection](notebooks/11_mlp.ipynb). Compare direct and residual networks with Black–Scholes and a linear control. Audit fixed-strike delta and sensitivity to seeds.
 - [x] 12 · [Gaussian processes](notebooks/12_gp.ipynb). Retain all 28 fit outcomes and identify unequal budgets.
-- [ ] 13 · Compare four parameter searches on the same 2020–2022 sessions at 25, 50 and 100 calls. Require all 2,268 job receipts, matched scalar fit and separate score errors, timing, exclusions, paired block intervals and Holm adjustment.
+- [x] 13 · [Active calibration](notebooks/13_search.ipynb). Compare four parameter searches on the same 2020–2022 sessions at 25, 50 and 100 calls. Require all 2,268 job receipts, matched scalar fit and separate score errors, timing, exclusions, paired block intervals and Holm adjustment.
 - [x] 14 · [Validation accuracy, financial restrictions and timing](notebooks/14_validation.ipynb).
 - [x] 14 · [Freeze and exposure audit](notebooks/14_freeze.ipynb) before reserved evaluation.
 - [x] 14 · [Synthetic test and stress](notebooks/14_synthetic.ipynb) with price and delta errors, exclusions and surface uncertainty. Resample complete groups within the fixed synthetic design. Interpret intervals conditionally on the design and fitted network.
@@ -40,6 +40,7 @@ The [data guide](SOURCES.md) distinguishes included inputs, frozen extracts and 
 - [x] 17 · [Development simulation](notebooks/17_nested.ipynb) with two independent nested replications.
 - [x] 17 · [Confirm after the freeze](notebooks/17_confirmation.ipynb). Measure ten-day portfolio risk at 97.5% using matched scenarios, nested reference repricing and uncertainty checks.
 - [x] 17 · [Grid and exposure checks](notebooks/17_controls.ipynb), R17.1–R17.4. Reconcile 120 blocks on 30,000 paths, compare 30/60/120 steps at fixed daily trading times, retain both variance bumps, account for missing decisions and compute 2,000 paired resamples within streams.
+- [ ] 17b · Compare matched hedge losses under 30 historical calibrations. Preserve group counts, failures, selection rules and all 3,600 blocks. Interpret sign changes on common paths.
 - [x] 18a and 18b · [Sequence models](notebooks/18a_lstm.ipynb) and [learned policies](notebooks/18b_policy.ipynb). Preserve the paired mask, validation selection and seed sensitivity.
 - [x] 19 · [SPY](notebooks/19_spy.ipynb). Reconcile 204 monthly receipts, frozen action thresholds, ambiguity and extrapolation under the lagged scenario. Actual exercise is unobserved.
 - [x] 20a · [Basket](notebooks/20a_basket.ipynb). Check gradients, random control and full-dimensional performance.

@@ -1,11 +1,11 @@
 {
   "notebooks": {
     "notebooks/00_protocol.ipynb": {
-      "sha256": "9f6e51ce59c2cc3f1e3bcba2e219b5581fc452f5137db3b7cb1c51972cb8560a",
+      "sha256": "f442bf4afaa09a73e96ed3dae615798c67b931065ef7240d4f576dd5ed076da5",
       "cells": 2
     },
     "notebooks/00_study.ipynb": {
-      "sha256": "405fde69a64182941c5f63ec7407b16f5b980c38079d08519042afb272f1b684",
+      "sha256": "ed465d805e82024241a4b53de30bc53141869d7aa6c15a67dba09cbb2eab30b5",
       "cells": 2
     },
     "notebooks/01_calendar.ipynb": {
@@ -55,6 +55,10 @@
     "notebooks/12_gp.ipynb": {
       "sha256": "d05e8e81c33620e53636673948bf41c751819cbaf02e09d95657aaf73ab0725b",
       "cells": 7
+    },
+    "notebooks/13_search.ipynb": {
+      "sha256": "9da26765f29fa1ebac4a78eafa57fcf352a2605c99f13058206228e9944f478f",
+      "cells": 6
     },
     "notebooks/14_freeze.ipynb": {
       "sha256": "7df3791f3ffb9535c71b88b0f41d99be0a4e4d816c61d0db7ccfcabe79192103",
@@ -129,7 +133,7 @@
       "cells": 7
     },
     "notebooks/25_reproduction.ipynb": {
-      "sha256": "2f7ec18f0ff41d51329c1687e7c5a0ab1df008ecc65d6416e160a66d299c0934",
+      "sha256": "0804492a932c5a28b471583bd42e4d7575d90c85aa5b4ec7d6329cda915c8b31",
       "cells": 5
     },
     "notebooks/C04_sensitivity.ipynb": {
@@ -150,6 +154,25 @@
     "extensions/evidence/12/n1024.npz": "d0136356af0ac52c1b8c11f72a09606824341dbf35c5598e08b562691f72f375",
     "extensions/evidence/12/n256.npz": "5a0f6718177be5891ff0a3bd545e7e4379cc74e6e770c73afe4479a37c6a986e",
     "extensions/evidence/12/n512.npz": "a04165d1e0c085e6bf3d19fc8bef1e793835a4c2e83e0f1ba2e49ab7b44debe2",
+    "extensions/evidence/13/calibration.csv": "31146f725f84689fd6d222b8973bd716a1666dfb5838910747665e14da1e6ea6",
+    "extensions/evidence/13/complete.json": "29fca095c9783ff5d7836d49a7990343f1163eba743bac3b856fa351cb609db2",
+    "extensions/evidence/13/contrasts.csv": "c104a30008664adc43abf1f03a32faa5e2d0ae4e5f27b8b4ec8fc0db5bdee138",
+    "extensions/evidence/13/cost.csv": "1a55bd255fd5c3b984e20ea3e41dc745308688c8e6912b56b6dce89313eb0f50",
+    "extensions/evidence/13/coverage.csv": "b017db6444f7dc63ad8f0f9ec0ffbdf917b20b28bb9263b1766b30c4a73850e4",
+    "extensions/evidence/13/events.csv": "3cf3e77924d1de900fa010807406c699bad2626252062e64c16f3e7ae6e96f77",
+    "extensions/evidence/13/sessions.csv": "a6618d63bc40f8b4b531bdac60fe0d74e9b822d2a5c5607e5a1d5765d5e75fc2",
+    "extensions/evidence/13/traces/0000-0188.zip": "33a781d80e9018d2eb20ccc17eab6d6d6b459861d54c6613ae4a76c883a768ac",
+    "extensions/evidence/13/traces/0189-0377.zip": "807ebb3f3c9471c5fc9cd97e793202a43f8a13c1d458dea264967649127a1a00",
+    "extensions/evidence/13/traces/0378-0566.zip": "145d166de2bbeb16378a2fdf2529726f3f5a0d6387e2dd98fe0855100f4ab346",
+    "extensions/evidence/13/traces/0567-0755.zip": "bedc7c362447f42ca827dc8a81d50efb8cb8af9cfd1c01a0b9c07f8c55c1c691",
+    "extensions/evidence/13/traces/0756-0944.zip": "2efee1107e949f07cd184ee5a330039d9e8dd3e18e4ca186934b9e91d77b408e",
+    "extensions/evidence/13/traces/0945-1133.zip": "4cb1c9c72f5e16c6f5c6b27618f551056b91ef64004975d648fd482278be21a3",
+    "extensions/evidence/13/traces/1134-1322.zip": "69de0a3782bf8673fbbf733c7076948ec13dfe3ea6ce3034452b9b4ebddf9f0e",
+    "extensions/evidence/13/traces/1323-1511.zip": "e8787202d82e0b0c47d36d941d903682154e61e59f674019078c715fa74a8050",
+    "extensions/evidence/13/traces/1512-1700.zip": "e1638abf8ec57a3b5e59655991fc8f1b6e9314bec94cf68b6b94335db82e201d",
+    "extensions/evidence/13/traces/1701-1889.zip": "b964302ba76f028adf832cac36cbf12a575582f94a676346e3d0e36bef9dea4b",
+    "extensions/evidence/13/traces/1890-2078.zip": "f0c0e6cf3b040e4721f726042a766dee62ee83cb30852c7f3a21a309f07094bf",
+    "extensions/evidence/13/traces/2079-2267.zip": "4aeaea676d2e24d9e4c5d0eaa82fa06f3f4b9ce42f50932f236cac198ce21cf5",
     "extensions/evidence/17/controls.npz": "c3e5d4853ea86313d898a55b08aa6ae7d6b6f333e63e9bbad0932551a894f3d9",
     "extensions/evidence/18/checks.csv": "d7e14e2559acd9d8c335f5a0426a17cb5613b523a3d449d96b85ca5daa9cf9d0",
     "extensions/evidence/18/final.npz": "d1acca93e1962ace2dd60d347e35436d11e2f4712cf1c419bc7a442565bb2d21",
@@ -268,6 +291,7 @@
     "extensions/inputs/20b/sources.json": "cf055d42173849cc56c1bc65f4d889d5021a281ea2d16c2b0b433a04d503af24",
     "extensions/inputs/20b/vix_cboe.csv": "88988634ae8a9a98aea1e99396e1cc4c6bb1433e759f622ddd6a71e375deb976",
     "extensions/plans/12.md": "84541d199798b7d7bd5000f3b341f9a61f4c5692818b0830c120f48091e6ac22",
+    "extensions/plans/13.md": "db2dd807b04e7970acbfd71b19e72a10bbb1179c5b27b52acdc6e3107399ae80",
     "extensions/plans/17-diagnostics.md": "a57a4d570751107a59b3fba0c5eac3f262acf5269854987ceea1aeca69313669",
     "extensions/plans/18a.md": "0e5311e94b611b5b64651079e7143e3c6d531a11a186f9f4ece4dbd705303ccb",
     "extensions/plans/18b.md": "5a9ca0a4d0529d46172cbda9c8569768a3e3fa3226e48082ad1c63c6e08be7f1",
@@ -276,10 +300,11 @@
     "extensions/plans/20a.md": "88b000cc0108362216918bc3ea1cb3d23bccd9a89c7035dd45ff0aa74f04c477",
     "extensions/plans/20b.md": "44ef1d03fd38287e4ad1d918f54309514fca2eb3c5cb14a9d0ec033e9145df93",
     "extensions/plans/C04.md": "0b24026b0ec1506e0b19985ec2a6559778dd5a49416679634965ebc244acc6ed",
-    "extensions/replay.json": "cdfb07f990952e300460aec71fc665a138eaf2ed549cf7444272cfdc6b3398a3",
+    "extensions/replay.json": "959bcc92c76a04a6b7da286ec2075ed6c17393bcd7699bc60bab397f8c320810",
     "extensions/requirements-18.txt": "23a1c8b8ef231e454a8d9c8dea6ffbff3aa4ff2dfe17db4d44b9735082c4868d",
     "extensions/requirements-19.txt": "be7edda87e8c47c9d00cda747773b55a3bf52662d8bbd5858c8204787c11e6ad",
     "extensions/scripts/basket20.py": "ddefd0516b44f2c05fe4f15c97fa22d4be72fffeb89bc73a3f0fd1e992fe5cf4",
+    "extensions/scripts/build_search13.py": "7f0641f05e2a1cfdbcfc8efee89305c111e670c9080ffb28438da108de9ec483",
     "extensions/scripts/c04.py": "37ed669117cac45ea241950d8c4aeeb2fecfa8bde5309359d3f38793adbfb340",
     "extensions/scripts/c04_panels.py": "03f48c8effd0ea0c91da134528adb5565a1f21357d30290e3b67763e125cde95",
     "extensions/scripts/diagnostic17.py": "07f46f966be1d35224a84ce2aed67856b676a6e2480355b89d03a9ee22d4b941",
@@ -302,13 +327,17 @@
     "extensions/scripts/replay.py": "910c2ad460cc7cff6bdf38a55ae9b48433868f74177951bc87b40238bb498384",
     "extensions/scripts/review18.py": "d6203f2926e13558d349c2fc18ee2ec095abd69738f003361fdd72a2faca7171",
     "extensions/scripts/review19.py": "7c92785b61702dd67c645a5789d204998eb4a135f287145d82433ea7e71493d7",
+    "extensions/scripts/search13.py": "684ff3076d1268959adf1a3eb8fb22eec619d7e3531a5c4041fbb697ea547ce1",
     "extensions/scripts/spy19.py": "3abd1b22347a334b666ee335317dfb85c2defdfd562fcde7670665893e5c926f",
+    "extensions/scripts/trace_archive.py": "6784bd962cb0bc96f15413f29db6fd28e2bbf7681a343c667fad3ce183db897d",
     "extensions/tests/test_c04.py": "068def5ac072301abb465b1d2195eef512656eb571b1db07002e09495c33cda1",
     "extensions/tests/test_diagnostic17.py": "fccb715e92c96ed69943cc26d9966089edc8a8378d0c58779c5699d6257fabba",
     "extensions/tests/test_evaluate18.py": "e0cd4462cc01af79f45e717b46b03614aeb6df8812ce26792002c51df9b46b06",
     "extensions/tests/test_fd19.py": "4614d252cf78468918ebcb9999352402932ed5a76f9acddffeeecee9fe2cad42",
     "extensions/tests/test_gp12.py": "b4f3c03411225fdb6a17ebeb71a30d92d9eaecd193fb021d71949065c6d39332",
     "extensions/tests/test_learn19.py": "8e4a3756e908ebc82bd5f8e7df34eb35c2367741d3fa54403c1ecc0241cbb188",
-    "extensions/tests/test_policies18.py": "45c3dfe4cff1908b2aee3bda64d5dab71bbbe25f252cc21e9d36b35647a9b9d8"
+    "extensions/tests/test_policies18.py": "45c3dfe4cff1908b2aee3bda64d5dab71bbbe25f252cc21e9d36b35647a9b9d8",
+    "extensions/tests/test_search13.py": "297f9f6cb35e53c99592e06c5af44799a7e097294f8343ae2c7615ea4f7ec1fc",
+    "extensions/tests/test_trace_archive.py": "4d5815f2a6be8daca9a1710d94ce3e6c66d0484e110933a6ca0604e8a3de3c09"
   }
 }

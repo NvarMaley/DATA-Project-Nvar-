@@ -34,6 +34,7 @@ For the daily hedge of one short ATM call with a one-basis-point fee, the estima
 | Study question | Notebook and interpretation |
 |---|---|
 | How much does a second approximation help? | [12 · Gaussian process regression](notebooks/12_gp.ipynb) evaluates interpolation, Greeks and uncertainty under a smaller training budget. |
+| Which search fits Heston best? | [13 · Active calibration](notebooks/13_search.ipynb) compares four strategies on 2020–2022 validation dates. At 100 attempts, exploratory expected improvement beat uniform search but trailed local least squares on classical fit RMSE and distinct-contract MAE. |
 | Does the hedge benchmark matter? | [17 · Time steps and covariance](notebooks/17_controls.ipynb) compares three simulation grids and a hedge that responds to variance shocks. |
 | Can the hedge itself be learned? | [18a · LSTM](notebooks/18a_lstm.ipynb) and [18b · Reinforcement learning](notebooks/18b_policy.ipynb) change the decision rule on common paths. |
 | What changes with early exercise? | [19 · American options](notebooks/19_spy.ipynb) measures theoretical exercise regret on SPY under extrapolation. |
@@ -45,7 +46,7 @@ For the daily hedge of one short ATM call with a one-basis-point fee, the estima
 
 | Analysis | Comparison to report | Evidence required before interpretation |
 |---|---|---|
-| 13 · Parameter search | Expected improvement with exploration versus uniform sampling and local optimisation | All 2,268 validation jobs. Compare fit loss, errors on distinct same-day contracts, elapsed time and matched dates under identical call budgets. |
+| 17b · Hedge stability | Does the ranking persist across low, intermediate and high lagged VIX? | 30 preselected calibrations and 3,600 blocks. Report within-date contrasts and across-date variation separately. |
 | 21 · Portfolio attribution | Allocate tail differences to premium, fitted parameters, hedge and residual valuation | Verified search records, 120 common path blocks and 16 combinations per reference. Keep this separate from the completed feature SHAP analysis. |
 | C04 · Appendix | Alternative calibration rules versus each engine’s baseline | All 156 months. The notebook reports only the inventory of complete months until the full comparison is verified. |
 
@@ -82,9 +83,10 @@ The default replay checks the packaged evidence and recomputes the analyses in f
 
 | Task | Recorded workload or planning estimate | Resources and evidence |
 |---|---|---|
-| Review all 34 notebooks | Allow several minutes after installation. Each chapter runs in a fresh kernel. | Python 3.12 and [base requirements](requirements.txt). Allow about 5 GiB free for a checkout, Git history, environment and replay files. The evidence occupies about 1.6 GiB. |
+| Review all 35 notebooks | Allow several minutes after installation. Each chapter runs in a fresh kernel. | Python 3.12 and [base requirements](requirements.txt). Allow about 6 GiB free for a checkout, Git history, environment and replay files. The evidence occupies about 1.8 GiB. |
 | Rebuild quotes, settlement, forwards and implied volatilities | 156 monthly partitions. Allow several additional GiB for extracted files and intermediate tables. | Local CPU, bsdtar and C++17. The observed quote and forward directories occupied about 1.2 GiB and 838 MiB respectively. |
 | Recalibrate both numerical engines for 2010–2022 | 581.03 CPU hours across fits, equivalent to about 24 days of serial CPU time. | Mac and Linux CPU workers. Sum the cpu column in [the calibration ledger](evidence/calibration/fits.csv) and divide by 3,600. |
+| Rebuild parameter searches | 891,600 charged attempts and 80,244 separate audit evaluations. Search arms alone consumed 321.83 CPU hours. | Python 3.12 and C++17. The [search ledger](extensions/evidence/13/cost.csv) separates search and audit time. The saved replay skips optimisation. |
 | Generate development labels and retrain | Labels took about 35 seconds on six Mac processes. Training is a separate 19-trial search in two phases. | C++17 for new labels. Use Linux x86-64 and [training requirements](requirements-training.txt) for new fits. No comparable end-to-end training time was retained. |
 | Rebuild 2023 | 88.70 CPU hours across numerical starts. The MLP fitting and scoring pass used about 0.66 CPU hours. | Linux CPU workers. Sum the cpu fields of the starts in the [monthly archives](evidence/market23/archives.json). For the network use mlp_cpu in [the session receipts](evidence/market23/receipts.csv). Transfers and packaging are separate. |
 | Hedge and nested risk | The development base hedge ran in under two minutes distributed. Each confirmation experiment uses 120 blocks of 250 scenarios. | Twelve Linux CPU instances for the distributed base hedge, with collection on the Mac. For an estimate on another host, time a first batch of blocks, then scale by the remaining batches at the same concurrency. The base hedge timing excludes nested valuation. |
@@ -154,7 +156,7 @@ Before executing any notebook the replay checks every file listed in the [eviden
 Run the core tests with the command above. For the additional review checks, use the base environment with a C++17 compiler.
 
 ```sh
-for suite in c04 diagnostic17 evaluate18 fd19 gp12
+for suite in c04 diagnostic17 evaluate18 fd19 gp12 search13 trace_archive
 do
     ./python.sh -m unittest discover -s extensions/tests -p "test_${suite}.py" || exit 1
 done
