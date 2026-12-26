@@ -1,0 +1,65 @@
+check,error,limit,passed
+mixed,5.159761506945415e-14,1e-11,True
+zero drift,0.0,1e-11,True
+HestonC price refinement,0.05132594590607198,0.8458844582115432,True
+HestonC price extension,2.2453150450019166e-12,0.01,True
+HestonC delta refinement,0.0001714634565667117,0.005407607815074766,True
+HestonC delta extension,1.0769163338864018e-14,0.0001,True
+HestonP price refinement,0.0513468084296278,0.8462182621217949,True
+HestonP price extension,1.0658141036401503e-12,0.01,True
+HestonP delta refinement,0.00017145512000826812,0.005407476455505933,True
+HestonP delta extension,1.2823075934420558e-14,0.0001,True
+constantC price refinement,0.048601901322356866,0.7865985200004388,True
+constantC price extension,5.7269744502264075e-12,0.01,True
+constantC delta refinement,7.2583194883346636e-06,0.0001158728625846317,True
+constantC delta extension,5.284661597215745e-14,0.0001,True
+constantP price refinement,0.04862189360758862,0.7869183997118796,True
+constantP price extension,5.6559201766503975e-12,0.01,True
+constantP delta refinement,7.2663078909407375e-06,0.00011599865249761754,True
+constantP delta extension,4.518607710224387e-14,0.0001,True
+Hestonbase parity price,0.00033380391005266574,0.01,True
+Hestonbase parity delta,1.3135956888898903e-07,1e-05,True
+constantbase parity price,0.0003198797112418106,0.01,True
+constantbase parity delta,1.257899129303297e-07,1e-05,True
+Hestondamped parity price,0.00031791440551387495,0.01,True
+Hestondamped parity delta,1.3349014260644054e-07,1e-05,True
+constantdamped parity price,0.000303987197639799,0.01,True
+constantdamped parity delta,1.279192870518031e-07,1e-05,True
+Hestonexpanded parity price,2.0862522433162667e-05,0.01,True
+Hestonexpanded parity delta,8.336581980294966e-09,1e-05,True
+constantexpanded parity price,1.9992285160697065e-05,0.01,True
+constantexpanded parity delta,7.988500638766993e-09,1e-05,True
+Hestonjoint2 parity price,8.345026799361221e-05,0.01,True
+Hestonjoint2 parity delta,3.324498221157768e-08,1e-05,True
+constantjoint2 parity price,7.996929798537167e-05,0.01,True
+constantjoint2 parity delta,3.185260200044837e-08,1e-05,True
+Hestonjoint4 parity price,2.086252334265737e-05,0.01,True
+Hestonjoint4 parity delta,8.336558443566844e-09,1e-05,True
+constantjoint4 parity price,1.9992285160697065e-05,0.01,True
+constantjoint4 parity delta,7.988402495051616e-09,1e-05,True
+Hestontime2 parity price,0.00033380510058123036,0.01,True
+Hestontime2 parity delta,1.3136005783120908e-07,1e-05,True
+constanttime2 parity price,0.0003198797026016109,0.01,True
+constanttime2 parity delta,1.2578991603895417e-07,1e-05,True
+Hestontime4 parity price,0.0003338054002597346,0.01,True
+Hestontime4 parity delta,1.3136017329440364e-07,1e-05,True
+constanttime4 parity price,0.00031987970214686356,0.01,True
+constanttime4 parity delta,1.2578993702216934e-07,1e-05,True
+Hestonv2 parity price,0.00033380390914317104,0.01,True
+Hestonv2 parity delta,1.313595814345092e-07,1e-05,True
+constantv2 parity price,0.0003198797112418106,0.01,True
+constantv2 parity delta,1.257899129303297e-07,1e-05,True
+Hestonv4 parity price,0.00033380390914317104,0.01,True
+Hestonv4 parity delta,1.3135958309984375e-07,1e-05,True
+constantv4 parity price,0.0003198797112418106,0.01,True
+constantv4 parity delta,1.257899129303297e-07,1e-05,True
+Hestonx2 parity price,8.3449977410055e-05,0.01,True
+Hestonx2 parity delta,3.324486763656154e-08,1e-05,True
+constantx2 parity price,7.996930708031869e-05,0.01,True
+constantx2 parity delta,3.1852611215299476e-08,1e-05,True
+Hestonx4 parity price,2.0862440123892156e-05,0.01,True
+Hestonx4 parity delta,8.336512480333624e-09,1e-05,True
+constantx4 parity price,1.9992295165138785e-05,0.01,True
+constantx4 parity delta,7.988459671537385e-09,1e-05,True
+endpoints,4.433786671143025e-11,1e-09,True
+spot conversion,5.000598268800616e-10,1e-07,True
