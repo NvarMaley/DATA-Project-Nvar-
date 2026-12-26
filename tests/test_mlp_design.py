@@ -7,7 +7,7 @@ import numpy as np
 from spxv2.mlp_design import (
     FEATURES, BUMPS, SEEDS, Scaler, anchor, features, fit_scaler, normalised_target,
     linear_benchmark, network, gradient_checks, nested_groups, check_development,
-    candidate_grid, residual_grid, complete_grid, select_trial,
+    paired_rows, candidate_grid, residual_grid, complete_grid, select_trial,
 )
 
 
@@ -51,6 +51,16 @@ class MLPDesign(TestCase):
             Scaler(np.ones(10),np.zeros(10))
         with self.assertRaises(ValueError):
             self.scaler.scale[0] = 1.
+
+    def test_paired_view(self):
+        group,pair = self.a['group'][::2], self.a['pair'][::2]
+        rows = paired_rows(self.x[::2],group,pair,'train')
+        for k in self.a:
+            np.testing.assert_array_equal(self.a[k],rows[k])
+        with self.assertRaises(ValueError):
+            paired_rows(self.x[::2],group[:-1],pair,'train')
+        with self.assertRaises(ValueError):
+            paired_rows(self.x[::2],group,pair,'unknown')
 
     def test_grouping_leaks(self):
         self.assertEqual(check_development(self.a,self.b),

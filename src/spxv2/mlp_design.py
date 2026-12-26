@@ -16,7 +16,7 @@ CFG = json.loads((ROOT/'config/acceptance.json').read_text())
 TRAIN = CFG['training']
 SEEDS = tuple(CFG['seeds']['mlp'])
 ECONOMIC = ('spot', 'strike', 'T', 'r', 'q', 'v0', 'kappa', 'theta', 'xi', 'rho')
-FEATURES = ('log_K_over_S', *ECONOMIC[2:], 'call_1_put_minus_1')
+FEATURES = ('log_KS', *ECONOMIC[2:], 'side')
 BUMPS = (1e-4, 5e-5, 1e-5, 2e-6)
 ADAM = dict(beta_1=.9, beta_2=.999, epsilon=1e-7)
 
@@ -191,6 +191,17 @@ def nested_groups(groups):
     rng = np.random.default_rng(np.random.SeedSequence([SEEDS[0], 11, 0]))
     perm = rng.permutation(unique)
     return {q/4:perm[:len(perm)*q//4].copy() for q in (1, 2, 4)}
+
+
+def paired_rows(X, group, pair, split):
+    """Expand stage 10 pair-level economic inputs in C, P order without reading targets."""
+    if split not in ('train', 'validation'):
+        raise ValueError('Development phases only')
+    x = _matrix(X)
+    if np.shape(group)!=(len(x),) or np.shape(pair)!=(len(x),):
+        raise ValueError('Expected one group and pair ID per state')
+    return dict(X=np.repeat(x,2,axis=0), side=np.tile(['C','P'],len(x)),
+                group=np.repeat(group,2),pair=np.repeat(pair,2),split=split)
 
 
 def check_development(train, validation):
