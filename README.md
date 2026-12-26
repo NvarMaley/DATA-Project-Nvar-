@@ -6,7 +6,7 @@ We compare classical Heston, optimised numerical Heston and a supervised MLP. Th
 
 ## Start here
 
-Use the **submission** branch. Start with [25 · Reproduce the SPX study](notebooks/25_reproduction.ipynb) for environment checks and full rebuild commands. The [study scope](SCOPE.md) defines the primary comparison and the [checklist](PROJECT_CHECKLIST.md) distinguishes verified results from outstanding work. The archived [evaluation protocol](config/evaluation.json) governs held-out inference. The original candidate settings in config/acceptance.json remain unchanged so previously recorded computational checks can be verified.
+Use the **submission** branch. For grading, check out the full 40-character commit identified in the submission email. Start with [25 · Reproduce the SPX study](notebooks/25_reproduction.ipynb) for environment checks and full rebuild commands. The [study scope](SCOPE.md) defines the primary comparison and the [checklist](PROJECT_CHECKLIST.md) distinguishes verified results from outstanding work. The archived [evaluation protocol](config/evaluation.json) governs held-out inference. The original candidate settings in config/acceptance.json remain unchanged so previously recorded computational checks can be verified.
 
 | Question | Evidence |
 |---|---|
@@ -15,18 +15,38 @@ Use the **submission** branch. Start with [25 · Reproduce the SPX study](notebo
 | How was the network chosen? | [Synthetic data](notebooks/10_synthetic.ipynb), [network selection](notebooks/11_mlp.ipynb), [validation and timing](notebooks/14_validation.ipynb) |
 | Does it meet both accuracy targets? | [Freeze and exposure audit](notebooks/14_freeze.ipynb), [held-out accuracy](notebooks/14_synthetic.ipynb) |
 | Does substitution change economic outcomes? | [Validation market fit](notebooks/15_market.ipynb), [hedging](notebooks/16_hedging.ipynb), [repricing risk](notebooks/17_nested.ipynb) |
+| What held up after the freeze? | [2023 market evaluation](notebooks/15_evaluation.ipynb), [conditional hedge and static risk](notebooks/17_confirmation.ipynb) |
 | Where are errors concentrated? | [Financial restrictions](notebooks/14_validation.ipynb), [lagged market regimes](notebooks/20b_regimes.ipynb), [grouped SHAP](notebooks/21_shapley.ipynb) |
 | How were results checked? | [Bias and uncertainty audit](notebooks/22_audit.ipynb), [figures and estimates](notebooks/23_exhibits.ipynb) |
 
 The selected network missed the joint accuracy target on 19,200 held-out synthetic sides. Mean absolute price error was 1.293 points at spot 2,500, above the 1-point threshold. Delta MAE was 0.00604, below 0.01. Its inference advantage depends on workload. These results do not establish equivalence, faster calibration or lower realised risk.
 
-## Reproduction
+The synthetic test bootstrap resamples all 16 strike and maturity cells of a parameter group together, preserving paired calls and puts. The 600 test groups come from one partition of a shared Latin hypercube design. The intervals describe sensitivity to group composition for this fitted model. They do not capture variability from regenerating the entire design or retraining the network.
 
-Use Python 3.12. Create a virtual environment, install requirements.txt and select its kernel in Jupyter. Start each notebook from the repository root or its notebooks folder. The default route reads stored development evidence. Use REBUILD in notebook 10 for fresh pricing with a C++17 compiler. The recorded run took about 35 seconds on six Mac processes. Runtime varies by hardware. The G1 record was committed before held-out scoring. Prior January 2023 exposure is disclosed. Do not use held-out results for tuning.
+## Reproduction and resources
 
-## Evidence and writing
+The default replay checks the packaged evidence and recomputes the analyses in fresh kernels. It uses the saved market fits, synthetic labels, final fitted models and simulated losses. No cloud account, GPU, original provider ZIP or training framework is required. Start in the repository root or its notebooks directory. Keep held-out outcomes out of model selection. The [freeze record](evidence/G1/release.json) predates the reported test scoring. Earlier January 2023 exposure is disclosed separately.
 
-Run `./python.sh scripts/check_delivery.py` to check notebook links and saved development batches. The [article plan](report/PLAN.md) follows the course order. The main analysis uses a single baseline calibration specification. A planned sensitivity study was stopped for runtime reasons. Its partial observations are excluded from the comparisons.
+| Task | Recorded workload or planning estimate | Resources and evidence |
+|---|---|---|
+| Review all 25 notebooks | About 2 minutes after installation. Before the latest diagnostics, the 25-notebook replay took 107 seconds on macOS and 98 seconds on Linux. | Python 3.12 and [base requirements](requirements.txt). Allow about 5 GiB free for a checkout, Git history, environment and replay files. The evidence alone occupies about 1.5 GiB. |
+| Rebuild quotes, settlement, forwards and implied volatilities | 156 monthly partitions. Allow several additional GiB for extracted files and intermediate tables. | Local CPU, bsdtar and C++17. The observed quote and forward directories occupied about 1.2 GiB and 838 MiB respectively. |
+| Recalibrate both numerical engines for 2010–2022 | 581.03 CPU hours across fits, equivalent to about 24 days of serial CPU time. | Mac and Linux CPU workers. Sum the cpu column in [the calibration ledger](evidence/calibration/fits.csv) and divide by 3,600. |
+| Generate development labels and retrain | Labels took about 35 seconds on six Mac processes. Training is a separate 19-trial search in two phases. | C++17 for new labels. Use Linux x86-64 and [training requirements](requirements-training.txt) for new fits. No comparable end-to-end training time was retained. |
+| Rebuild 2023 | 88.70 CPU hours across numerical starts. The MLP fitting and scoring pass used about 0.66 CPU hours. | Linux CPU workers. Sum the cpu fields of the starts in the [monthly archives](evidence/market23/archives.json). For the network use mlp_cpu in [the session receipts](evidence/market23/receipts.csv). Transfers and packaging are separate. |
+| Hedge and nested risk | The development base hedge ran in under two minutes distributed. Each confirmation experiment uses 120 blocks of 250 scenarios. | Twelve Linux CPU instances for the distributed base hedge, with collection on the Mac. For an estimate on another host, time a first batch of blocks, then scale by the remaining batches at the same concurrency. The base hedge timing excludes nested valuation. |
+
+CPU hours sum work over processes. Parallel elapsed time depends on worker count, contention and collection. These timings describe particular runs. The provided course workspace has not been benchmarked here. The [reproduction guide](notebooks/25_reproduction.ipynb) separates replay, selective rebuilds and fresh training. Keep an untouched checkout for verification because some development merges replace their output tables.
+
+Full reconstruction uses a POSIX shell, a filesystem supporting symbolic and hard links, bsdtar with 7z support (libarchive-tools on Linux), and a C++17 compiler. If clang++ is unavailable, set `export CXX=g++` before starting the shell recipes or launching Jupyter. Poppler's pdftoppm is optional for regenerating PNG previews with the final figure script. Recorded figures and the default replay need no external renderer.
+
+## Evidence, attribution and writing
+
+Run `./python.sh scripts/check_delivery.py` to check the manifest, notebook links and saved evidence. The [article plan](report/PLAN.md) follows the course order. The main analysis uses a single baseline calibration specification. A planned sensitivity study was stopped for runtime reasons. Its partial observations are excluded from the comparisons.
+
+The [19 fitted models](evidence/mlp/checksums.json) are scientific outputs. Each contains the final retained parameters for one trial, the feature transformation, configuration and training history. Notebook 11 uses them to compare validation performance and independently recover the selected trial. They contain no optimiser state for resuming training.
+
+**Tool disclosure for the technical work.** OpenAI Codex assisted with planning, implementation, execution, documentation and verification. This includes the archived Monte Carlo checks in `src/spxv2/mc_audit.py`, the launcher `python.sh`, the Python and C++ numerical code, notebook explanations, tests, shell launchers, data processing, synthetic design, cloud job coordination and result aggregation. Codex subagents reviewed dependencies, numerical results, statistical comparisons and reproduction instructions. They are instances of the same tool. The author remains responsible for verifying and explaining the work. The paper's declaration must cover every tool actually used and the purpose of each, including assistance during writing and presentation preparation.
 
 ## SPX market results
 
@@ -41,27 +61,36 @@ Both numerical methods had a full-year MAE of 1.710 points. The network's error 
 
 ## Conditional hedge result
 
-In the [post-freeze simulation](notebooks/17_confirmation.ipynb), replacing optimised Heston with the MLP reduced daily net hedging loss ES95 by USD 240.60 per short call (paired 95% interval for MLP minus optimised Heston −255.82 to −224.78). Mean loss changed by −0.64 USD. The first eligible calibration was 1 February 2023. We used 29,603 matched paths out of 30,000. Optimised Heston rejected deltas on 397 paths near maturity. The full-sample MLP minus classical Heston difference was −240.88 USD. The MLP violated delta bounds on 20,255 paths at least once. These conditional simulations cannot establish a trading advantage or lower risk across all dates. A lower static loss estimate can reflect underpricing. At the highest strike (105% of initial spot), 8,147 of 30,000 MLP marks were negative.
+The [post-freeze simulation](notebooks/17_confirmation.ipynb) uses the first eligible calibration, 1 February 2023. On 29,603 matched paths, the daily net hedging loss ES95 difference was **−USD 240.60** per short call for MLP minus optimised Heston (paired 95% interval −255.82 to −224.78). Optimised Heston rejected deltas near maturity on 397 paths. Their optimised losses are unavailable. The following supplementary check uses classical Heston as a common benchmark on both samples.
+
+| Daily net loss difference per short call | Paths | Mean in USD (paired 95% interval) | ES95 difference in USD |
+|---|---:|---:|---:|
+| MLP minus classical Heston, matched | 29,603 | −0.64 [−4.61, +3.58] | −240.60 |
+| MLP minus classical Heston, all paths | 30,000 | +2.33 [−1.68, +6.50] | −240.88 |
+
+Both intervals for the mean include zero. The 397 excluded paths contribute an average MLP minus classical difference of +USD 223.60. The mean changes sign, so a reduction in average loss is unsupported. Each interval uses 2,000 paired resamples within hedge streams. Uncertainty is conditional on the fitted model, scenario and available paths.
+
+The hedge required extrapolation beyond at least one training range for 233,146 of 900,000 decisions (25.9%). The MLP violated delta bounds on 20,255 paths at least once. At the highest strike (105% of initial spot), 8,147 of 30,000 day-ten MLP marks were negative. A lower static loss estimate can reflect underpricing. These risk-neutral simulations cannot establish a trading advantage or lower realised risk across dates.
 
 ## Local execution
 
-Open SPX.code-workspace in VS Code to work from the project root. For the fast path run the command below after creating the environment. The notebooks also contain their recorded outputs.
-
-Choose Python 3.12 in Jupyter or run from the root on macOS or Linux.
+Run these commands from the repository root on macOS or Linux. To work interactively, select the new environment's Python kernel in Jupyter. Each notebook also contains its recorded outputs.
 
     python3.12 -m venv .venv
-    .venv/bin/python -m pip install -r requirements.txt
+    . .venv/bin/activate
+    python -m pip install -r requirements.txt
+    export SPX_PYTHON="$PWD/.venv/bin/python"
     ./scripts/reproduce.sh
 
-Before executing any notebook the replay checks every file listed in the [evidence manifest](config/evidence_sha256.json) and all local notebook links. Use an untouched checkout for this check. Rebuilt evidence may differ at the byte level, particularly compressed arrays and timings. The replay writes separate notebooks to runs/replayed. The replay reads 213 saved development batches and 19 checkpoints. [Market validation](notebooks/15_market.ipynb) compares common parameters and separate refits on 756 scheduled sessions. Use a C++17 compiler for the numerical tests. Set `export CXX=g++` if clang++ is unavailable. From a shell with the virtual environment activated, run `./python.sh -m unittest discover -s tests`.
+Before executing any notebook the replay checks every file listed in the [evidence manifest](config/evidence_sha256.json) and all local notebook links. Use an untouched checkout for this check. Rebuilt evidence may differ at the byte level, particularly compressed arrays and timings. The replay writes separate notebooks to runs/replayed. The replay reads 213 development batches and 19 fitted models. [Market validation](notebooks/15_market.ipynb) compares common parameters and separate refits on 756 scheduled sessions. Use a C++17 compiler for the numerical tests. Set `export CXX=g++` if clang++ is unavailable. From a shell with the virtual environment activated, run `./python.sh -m unittest discover -s tests`.
 
 ## Full development training
 
-For a fresh fit from archived labels use Python 3.12 on Linux x86-64. Check the development inputs with `./python.sh scripts/retrain.py --check-inputs` in the base environment. Install requirements-training.txt, activate the environment and run `TF_ENABLE_ONEDNN_OPTS=0 KERAS_BACKEND=tensorflow ./python.sh scripts/retrain.py --workers 2`. The model search first compares ten networks. The nine checks depend on the best direct and residual networks. Keep outputs under runs/refit11. Pass --resume only for a stopped run in the same environment. The saved inference route uses NumPy and SciPy. Hardware and math library versions can change low-order digits.
+For a fresh fit from archived labels use Python 3.12 on Linux x86-64. Check the development inputs with `./python.sh scripts/retrain.py --check-inputs` in the base environment. Install requirements-training.txt in a separate environment, activate it, update SPX_PYTHON to its interpreter and run `TF_ENABLE_ONEDNN_OPTS=0 KERAS_BACKEND=tensorflow ./python.sh scripts/retrain.py --workers 2`. The model search first compares ten networks. The nine checks depend on the best direct and residual networks. Keep outputs under runs/refit11. Pass --resume only for a stopped run in the same environment. The saved inference route uses NumPy and SciPy. Hardware and math library versions can change low-order digits.
 
-## Hedge development check
+## Optional hedge development check
 
-With the virtual environment active, run `./python.sh scripts/hedge16.py --count 32`. This small development check fixes the first jointly converged development session, 4 January 2010, and uses its guarded parameters for all methods. The simulated short call has spot and strike 2,500 and 30 calendar days to expiry. Rates of 3% and continuous dividend carry of 1.5% are fixed scenario assumptions. The simulation retains negative Euler variance states for diagnostics and uses their nonnegative part for pricing. At zero variance the residual model uses the deterministic Black–Scholes limit, including midpoint delta at the forward strike. Monitor these states separately because the network was trained on positive initial variances. The pilot checks cash accounting only.
+With the virtual environment active, run `./python.sh scripts/hedge16.py --count 32`. This small development check fixes the first jointly converged development session, 4 January 2010, and uses its guarded parameters for all methods. The simulated short call has spot and strike 2,500 and 30 calendar days to expiry. Rates of 3% and continuous dividend carry of 1.5% are fixed scenario assumptions. The simulation retains negative Euler variance states for diagnostics and uses their nonnegative part for pricing. At zero variance the residual model uses the deterministic Black–Scholes limit, including midpoint delta at the forward strike. Monitor these states separately because the network was trained on positive initial variances. The pilot checks cash accounting only. Its output is printed to the terminal. The archived 30,000-path ledger below provides the evidence for the reported results.
 
 ## Development hedge results
 

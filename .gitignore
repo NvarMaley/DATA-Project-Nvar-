@@ -5,3 +5,7 @@ __pycache__/
 .DS_Store
 Icon?
 *.pending
+
+# Local editor configuration
+*.code-workspace
+.vscode/

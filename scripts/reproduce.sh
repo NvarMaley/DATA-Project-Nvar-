@@ -1,4 +1,5 @@
 #!/bin/sh
+# OpenAI Codex assisted with replay automation.
 set -eu
 cd "$(dirname "$0")/.."
 if [ -z "${SPX_PYTHON:-}" ]; then

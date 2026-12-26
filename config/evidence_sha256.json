@@ -803,6 +803,7 @@
   "evidence/calibration/compatible.csv": "fa44d25954da4a7f7e04473766822b6dfa61d28ff1f542605e51047fb5cb2908",
   "evidence/calibration/fits.csv": "fae28fcfaec7c6f6f910878448ad1641739b79c061d0039cf3ec5a49828e8c8c",
   "evidence/calibration/sessions.csv": "a4e36f26b9a8d1d63ed2d7b42f4d56d584ff4e66100d509750937b73631b15f1",
+  "evidence/confirmation/deltas.npz": "24cbb43d4be767fc18123bb3dae86ac6bd2f6785c7d51a38e327b4cb1dff44e0",
   "evidence/confirmation/hedge16.npz": "b5dece51576a1a06bb677e826cdfe0929f8902851aef6d902521788f51b0e6b9",
   "evidence/confirmation/params.json": "5ccbf0ae6e4c10e05b3e49a08e33f534e3b12e411e8e8946eced9b0b48c4a1e2",
   "evidence/confirmation/risk17.npz": "dbd1ea568b18bee7f87c5f0ae4e87f94a8c1f4c421973a07d4ef9ee2629e2168",

@@ -24,20 +24,27 @@ See the [scope and interpretation rules](SCOPE.md).
 - [x] 11 · [Network selection](notebooks/11_mlp.ipynb). Compare direct and residual networks with Black–Scholes and a linear control. Audit fixed-strike delta and sensitivity to seeds.
 - [x] 14 · [Validation accuracy, financial restrictions and timing](notebooks/14_validation.ipynb).
 - [x] 14 · [Freeze and exposure audit](notebooks/14_freeze.ipynb) before reserved evaluation.
-- [x] 14 · [Synthetic test and stress](notebooks/14_synthetic.ipynb) with price and delta errors, exclusions and surface uncertainty.
+- [x] 14 · [Synthetic test and stress](notebooks/14_synthetic.ipynb) with price and delta errors, exclusions and surface uncertainty. Resample complete groups within the fixed synthetic design. Interpret intervals conditionally on the design and fitted network.
 - [x] 15 · [Validation on 2020–2022 market contracts](notebooks/15_market.ipynb) with matched pricing and independent refits.
 - [x] 15 · [2023 evaluation](notebooks/15_evaluation.ipynb). Compare the three engines on matched market contracts with fixed parameters and separate refits. Report failures and coverage by session.
-- [x] 16 pilot · Run the three hedge rules on 32 matched development paths and verify the cash identities.
+- Optional 16 pilot · Run `./python.sh scripts/hedge16.py --count 32` to inspect matched counts and the three cash discrepancies. The pilot has no separate archived result. The full ledger supplies the accounting evidence.
 - [x] 16 · [Development hedge ledger](notebooks/16_hedging.ipynb) and paired 95% interval. Check 30, 60 and 120 simulation steps.
-- [x] 16 · [Confirm separately after the freeze](notebooks/17_confirmation.ipynb). Compare matched self-financing hedges, transaction costs and net losses. Primary endpoint is the paired change in 95% Expected Shortfall. Report the 99% sensitivity.
+- [x] 16 · [Confirm separately after the freeze](notebooks/17_confirmation.ipynb). Compare matched self-financing hedges, transaction costs and net losses. Primary endpoint is the paired change in 95% Expected Shortfall. Report the 99% sensitivity. Compare mean MLP minus classical losses on matched paths (−USD 0.64) and all paths (+USD 2.33). Report how often the hedge extrapolates. Both paired mean intervals include zero.
 - [x] 17 · [Development simulation](notebooks/17_nested.ipynb) with two independent nested replications.
 - [x] 17 · [Confirm after the freeze](notebooks/17_confirmation.ipynb). Measure ten-day portfolio risk at 97.5% using matched scenarios, nested reference repricing and uncertainty checks.
 - [x] 20b · [Market regimes](notebooks/20b_regimes.ipynb) using lagged VIX.
 - [x] 21 · [Grouped SHAP](notebooks/21_shapley.ipynb) for network errors and background sensitivity.
 - [x] 22 · [Audit](notebooks/22_audit.ipynb) completed for development and synthetic tests. Confirmation and annual reserved market results checked.
 - [x] 23 · [Tables and figures](notebooks/23_exhibits.ipynb) generated for development and synthetic tests. Includes confirmation and 2023 results.
-- [x] 25 · [Reproduction guide](notebooks/25_reproduction.ipynb). Replayed all 25 notebooks from a separate GitHub checkout on macOS. Reconciled 874 evidence files and restored the annual market archives to an empty directory. Reaggregation reproduced the published table hashes.
-- [ ] 24 and 26 · Author responsibilities include the English SIAM paper, tool disclosure, presentation and submission.
+- [x] 25 · [Reproduction guide](notebooks/25_reproduction.ipynb). Replayed all 25 notebooks on macOS and Linux. The [README](README.md) records costs, dependencies and the scope of AI assistance. Reconciled the [evidence manifest](config/evidence_sha256.json) and restored the annual market archives to an empty directory. Reaggregation reproduced the published table hashes.
+
+## Author and submission checks
+
+- [ ] 24 · Complete the English SIAM paper following the [article plan](report/PLAN.md). Aim for ten pages with at least eight excluding references. Verify that each table and figure can be generated from the repository.
+- [ ] 24 · Include the final appendix naming all AI tools and their purposes. Identify any reused material at the point of use and document applicable sources and licences.
+- [ ] 26 · Include the approximately 15-minute individual presentation or, if too large for GitHub, a working link. Verify anonymous access to the recording and the PDF.
+- [ ] 26 · Verify the registered full name on the GitHub profile and public access to the exact submission commit. Repeat the clean check after packaging. Keep the submitted history and repository available until grading is final.
+- [ ] 26 · Email the teaching assistant by 27 December 2026 at 23:59 Zurich time. Use the subject “ADA 2026 submission — Lastname Firstname” and include the repository URL and the full 40-character commit SHA.
 
 ## Interpretation
 

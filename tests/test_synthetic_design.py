@@ -1,4 +1,4 @@
-"""Reproducibility and corruption checks for the full paired design."""
+"""Reproducibility and corruption checks for the full paired design. OpenAI Codex assisted."""
 import unittest
 import numpy as np
 from spxv2.synthetic_design import design, verify_design, verify_ranges, input_hash
