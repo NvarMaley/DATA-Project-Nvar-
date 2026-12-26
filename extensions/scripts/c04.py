@@ -168,7 +168,9 @@ def interval(x,years,length,weights=None):
     ids,segments,short=draw_indices(np.asarray(years,np.int16).tobytes(),valid.tobytes(),length)
     result.update(segments=segments,short_days=short,
                   short_segments=sum(len(run)<length for run in runs(years,valid)))
-    if n<2*length:
+    # A nominal block length needs at least one intact run of that length.
+    if n<2*length or short==n:
+        result['descriptive']=True
         return result
     if weights is None:
         weights=np.ones_like(x)
@@ -236,6 +238,12 @@ def tables(data,days):
                         row[arm+'_'+flag+'_known']=len(val)
                 for k in ORDER:
                     row['shift_'+k]=(panel.loc[keep,'alt_'+k]-panel.loc[keep,'base_'+k]).mean()
+                # Report attrition before the sample mask separately from retained sides.
+                for column in ('original_score','n_score','compatible','common','calls','cpu'):
+                    row[column]=float(panel[column].sum()) if column=='cpu' else int(panel[column].sum())
+                for arm in ('base','alt'):
+                    for state in ('priced','no_inputs','no_parameters','pricing_failure'):
+                        row[arm+'_'+state+'_days']=int(panel[arm+'_score'].eq(state).sum())
                 summary.append(row)
                 for length in (5,10,20):
                     tests.append(dict(tag,gap=row['gap'],quote_gap=row['quote_gap'],

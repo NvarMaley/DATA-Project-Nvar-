@@ -87,6 +87,22 @@ class Controls(unittest.TestCase):
             self.assertTrue(a.reporting_label.eq(variant.upper()).all())
             self.assertTrue(b.reporting_label.eq(variant.upper()).all())
 
+    def test_fragmented_support(self):
+        x=np.arange(80,dtype=float)
+        x[1::2]=np.nan
+        years=np.full(len(x),2020)
+        row=c.interval(x,years,20)
+        self.assertEqual(row['days'],40)
+        self.assertEqual(row['short_days'],40)
+        self.assertTrue(row['descriptive'])
+        self.assertEqual(row['replicates'],0)
+        for col in ('p','lo','hi','quote_p','quote_lo','quote_hi'):
+            self.assertTrue(np.isnan(row[col]))
+        # Annual boundaries cannot bridge the two ten-session runs.
+        y=np.repeat(np.arange(2016,2020),10)
+        self.assertTrue(c.interval(np.arange(40.),y,20)['descriptive'])
+        self.assertFalse(c.interval(np.arange(40.),y,10)['descriptive'])
+
     def test_first_month_replay_and_corruption(self):
         d=c.dates().query("month=='201001'")
         data=c.load_months(c.DATA,['201001'])
@@ -100,6 +116,15 @@ class Controls(unittest.TestCase):
                 c.validate(changed,d)
         summary,test=c.tables(data,d)
         self.assertEqual(len(summary),72)
+        main=summary[summary['sample']=='primary']
+        self.assertEqual(main.calls.sum(),data.calls.sum())
+        self.assertAlmostEqual(main.cpu.sum(),data.cpu.sum())
+        for a,b in zip(('original_score','n_score','compatible','common'),
+                       ('n_score','compatible','common','sides')):
+            self.assertTrue(main[a].ge(main[b]).all())
+        for arm in ('base','alt'):
+            counts=[arm+'_'+state+'_days' for state in ('priced','no_inputs','no_parameters','pricing_failure')]
+            self.assertTrue(main[counts].sum(axis=1).eq(main.fit_ready).all())
         self.assertEqual(len(test),216)
         self.assertTrue(test.loc[~test.descriptive,'replicates'].eq(2000).all())
         self.assertTrue(test.loc[test.descriptive,'holm'].isna().all())
