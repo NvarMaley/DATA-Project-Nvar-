@@ -50,7 +50,7 @@ This **exploratory** study uses the 2020–2022 validation calendar only. The se
 
 ## 1 · Bind the inputs and define the estimand
 
-Run all cells from this checkout. The default replay verifies the stage 12 receipt, original release, calibration calendar and every result table. The private collection additionally retains compressed request histories for independent aggregation. The last section explains a full rebuild.
+Run all cells from this checkout. The default replay verifies the stage 12 receipt, original release, calibration calendar and every result table. The published trace archives retain all 2,268 job records. Turn on VERIFY_TRACES in the last cell for an independent aggregation without refitting. The last section explains a full rebuild.
 """),
 ('c',"""
 from pathlib import Path
@@ -207,18 +207,13 @@ done
 ./python.sh -B extensions/scripts/search13.py --out "$work" --verify
 ```
 
-Compare the rebuilt coverage and objective tables by date, engine, arm and budget. Failures and missing days must remain visible. Runtime-dependent endpoints, environment records, receipt hashes and floating-point search paths can differ. Use the opt-in audit below on a **complete** trace collection. It recomputes the pooled tables, resamples and status counts without refitting any model.
+Compare the rebuilt coverage and objective tables by date, engine, arm and budget. Failures and missing days must remain visible. Runtime-dependent endpoints, environment records, receipt hashes and floating-point search paths can differ. For the archived run, the opt-in audit below opens all original task histories in a temporary directory. For a new run use the verification command above. It recomputes the pooled tables, resamples and status counts without refitting any model.
 """),
 ('c',"""
 VERIFY_TRACES=False
 if VERIFY_TRACES:
-    from build_search13 import diagnostics
-    trace_root=out  # change to root/'extensions/rebuild13' to audit a new run
-    print(s.merge(trace_root,check=True))
-    counts=diagnostics(trace_root)
-    if trace_root==out:
-        pd.testing.assert_frame_equal(counts,events)
-    display(counts)
+    from trace_archive import reconcile
+    reconcile(13)
 """)]
 
 
