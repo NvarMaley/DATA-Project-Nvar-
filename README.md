@@ -1,6 +1,6 @@
 # SPX–Heston • From option quotes to hedge losses, 2010–2023
 
-**How much of a pricing speedup survives calibration, and where do approximation errors change tail losses?** The study compares classical scalar Heston, optimised numerical Heston and a supervised MLP. The first two implement the same model. Pricing accuracy, end-to-end cost, held-out quotes, hedging and nested Expected Shortfall are separate outcomes.
+**How much does replacing numerical Heston pricing with a faster neural network change delta-hedging losses and Expected Shortfall for European SPX options?** Compare classical and optimised Heston with a supervised MLP. Track price and delta errors, calibration cost and portfolio outcomes on matched inputs. Follow the [active checklist and scope decisions](docs/RESEARCH_SCOPE.md).
 
 ## Instructor quick start
 
@@ -10,7 +10,7 @@ Open [saved notebook 09](executed/09_calibration.ipynb) on GitHub or download th
 
 Open **runs/offline09/index.html** in a browser. The local reader checks both notebook copies against the saved index, displays all 31 stages with their recorded outputs and rebuilds the calibration tables. It requires no cluster, network or package installation. A missing or changed notebook stops the build. Only use the page after a successful command.
 
-**Evidence status** — The calendar and development calibration baseline contain observed counts. Notebook 09 sensitivity checks are ongoing. Subsequent examples illustrate the design. The final comparison and 2023 evaluation are pending. January 2023 was previously seen.
+**Evidence status** — The calendar and development calibration baseline contain observed counts. Notebook 09 sensitivity checks stopped early and are excluded from the primary comparison. Subsequent examples illustrate the design. The final comparison and 2023 evaluation are pending. January 2023 was previously seen.
 
 **Independent execution** — Follow [the kernel example](#start-from-an-empty-checkout) for a fresh calibration. See [reproduction coverage](docs/REPRODUCTION.md) before rerunning the market pipeline. A complete end-to-end replay from this checkout alone is pending.
 

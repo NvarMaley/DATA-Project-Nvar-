@@ -1,6 +1,6 @@
 # SPX–Heston 2010–2023 • Master checklist
 
-**Preparation only. Scientific work is pending.** Checkmarks cover documented input and numerical controls on authorised months. The evaluation year remains sealed. The preparation release includes observed input counts. Pricing and hedging findings are pending. Full study settings in [acceptance.json](config/acceptance.json) are proposals. Record acceptance or an alternative and its reason **before** using any threshold.
+**Active scope from 26 December 2026.** Follow the [research question and active checklist](docs/RESEARCH_SCOPE.md). The historical register below preserves prior work and original identifiers. C04 stopped early. Its completion box stays open. Deferred sections are outside the active workload. The reserved evaluation gate stays closed.
 
 ## Stage evidence
 
@@ -15,7 +15,7 @@
 | [06](executed/06_heston.ipynb) | B04–B07 numerical preparation on 838 sides | B08 pilot on 205 scenarios complete. Full synthetic and hedge ledgers pending. | [Two Codex reviewers](docs/REVIEWS.md) |
 | [07](executed/07_pde.ipynb) | B09–B11 independent PDE convergence on 44 synthetic surfaces | Joint refinement improves both quantities. Accuracy outside the tested states remains open. | [Two Codex reviewers](docs/REVIEWS.md) |
 | [08](executed/08_mc.ipynb) | B12–B14 coupled Monte Carlo grid, four streams, pilot and stress controls | Synthetic only. Unresolved wing intervals retained. | [Two Codex reviewers](docs/REVIEWS.md) |
-| [09](executed/09_calibration.ipynb) | C01–C03 and C05 verified. Both engines reconciled 3,272 dates and 18,804 starts. Validation retained 743 observed sessions. | C04 remains open until all 63,184 sensitivity tasks reconcile. The market test remains sealed. | [Two Codex reviewers](docs/REVIEWS.md) |
+| [09](executed/09_calibration.ipynb) | C01–C03 and C05 verified. Both engines reconciled 3,272 dates and 18,804 starts. Validation retained 743 observed sessions. | C04 stopped early. Partial coverage is excluded from inference. The market test remains sealed. | [Two Codex reviewers](docs/REVIEWS.md) |
 
 - [x] Reconcile the synthetic settlement example, including source denominators, ambiguous keys and timestamp differences.
 - [x] Independent controls for 02 on 38 constructed sides, with 32 regression tests and a documented audit.
@@ -40,7 +40,7 @@
 2. Follow [the stage order](docs/REPRODUCTION.md). Inspect the [financial protocol](docs/PROTOCOL.md), [cleaning rules](docs/CLEANING.md), [bias register](docs/BIASES.md), [course crosswalk](docs/COURSE.md) and [28 brief entries](docs/BRIEF.md).
 3. The acceptance test below each item is part of its definition. The [evidence register](docs/ACCEPTANCE.md) names the owner. For every task save a machine-readable record plus its primary evidence under runs/<id>/<phase>/<stage>/<task>/. Keep rights and approval records private.
 4. Use the proposed values only after the relevant decision. A failed hypothesis is reportable. A failed integrity control blocks the dependent claim. Never replace an uncontrolled result with a zero.
-5. For 16–21 and ANN01 require both validation and reserved evidence. Before G1 use pilots, validation and authorised metadata only. After G1 evaluate without retuning. English is the submission language throughout.
+5. For 16 and 17 require both validation and reserved evidence. Before G1 use pilots, validation and authorised metadata only. After G1 evaluate without retuning. English is the submission language throughout.
 
 ## Gates
 
@@ -214,7 +214,7 @@
   - Demonstrate one development session then reconcile all 3,272 calendar sessions through 2022. Keep two statuses per date until N05 adds the third.
 - [x] **C03** Account for all solver calls.
   - Record every start, exit, loss, elapsed time and Jacobian probe. Stop at 100 real surface calls per start. Separate exhausted budgets, weak identification, insufficient input, bounds and numerical failures.
-- [ ] **C04** Test calibration sensitivity.
+- [ ] **C04** Interrupted sensitivity analysis. Preserve partial receipts for audit only.
   - Vary weights, OTM eligibility, 20% spread cap, deterministic half-fit, maturity, settlement and wider ξ bounds separately. Preserve the full score and report paired coverage losses.
 - [x] **C05** Evaluate the validation sessions.
   - Reconcile 756 calendar and 743 expected observed dates. Report MAE, RMSE, spread coverage, fitted and transferred parameters by side, maturity, moneyness and regime.
@@ -247,7 +247,7 @@
 - [ ] **N05** Complete the third calibration ledger.
   - Join on session, contract and role. Require identical fit keys, weights and scores across all three methods. Separate fixed-parameter approximation from independent refits.
 
-## [12_gp](notebooks/12_gp.ipynb) — Predictive intervals for prices and Greeks
+## Deferred · [12_gp](notebooks/12_gp.ipynb) — Predictive intervals for prices and Greeks
 
 **Preparation evidence.** [Executed GP handoff](executed/12_gp.ipynb) reuses six development groups with both kernels and both means. The full budgets, lecture replication and coverage study remain open.
 
@@ -256,7 +256,7 @@
 - [ ] **GPR02** Replicate and extend the lecture GP example.
   - Use the lecture grids separately from variable-parameter tests. Report MAE, RMSE, log score, interval width, empirical 50/90/95% coverage and time by region on disjoint groups.
 
-## [13_search](notebooks/13_search.ipynb) — Calibration under equal evaluation budgets
+## Deferred · [13_search](notebooks/13_search.ipynb) — Calibration under equal evaluation budgets
 
 - [ ] **GPR03** Run active search over calibration loss.
   - Compare expected improvement, random search and the classical optimiser. Charge all evaluations and failures. Use matched total budgets of 25/50/100 calls on the same fit.
@@ -284,24 +284,24 @@
   - Use 30,000 outer states, 256/1,024/4,096 inner paths coupled by prefixes and two independent inner replications. Compare direct numerical revaluation and all three engines. Report rank reversals and variance reduction.
 - [ ] **R03** Measure VaR and Expected Shortfall.
   - At 95/97.5/99% verify 1,500/750/300 tail weights for 30,000 losses. Check fractional tails, ties, constants and changes between inner replications. Report paired USD differences.
-- [ ] **R04** Assess active scenario selection.
+- [ ] **R04** Deferred active scenario selection.
   - Compare GP and uniform selection at 5/10/25/50% of the candidate pool. Use a disjoint fully repriced evaluation pool. Report signed ES bias, tail recall, acquisition overhead and inclusion probabilities.
 
-## [18a_lstm](notebooks/18a_lstm.ipynb) — Sequential hedge positions
+## Deferred · [18a_lstm](notebooks/18a_lstm.ipynb) — Sequential hedge positions
 
 - [ ] **H05** Define a causal LSTM hedge.
   - Perturb future paths and require unchanged positions through t. Reset memory per path, mask padding after expiry and separate initial inventory from the first action.
 - [ ] **H06** Train and evaluate sequential policies.
   - Propose 32 and 64 units, three seeds each. Select by validation ES at 95% after costs. Match turnover, losses and paired intervals to the three deltas at equal fees.
 
-## [18b_policy](notebooks/18b_policy.ipynb) — Policy gradient returns
+## Deferred · [18b_policy](notebooks/18b_policy.ipynb) — Policy gradient returns
 
 - [ ] **H07** Specify the reinforcement-learning environment.
   - Use a policy-gradient candidate with action-independent baseline. Verify bounded trades, log-probability gradient and terminal reward on two deterministic episodes including liquidation.
 - [ ] **H08** Compare frozen policies fairly.
   - Match transitions, training budgets and holdout paths across three proposed seeds. Report saturation, instability, turnover and fees against the LSTM and all three delta strategies.
 
-## [19_spy](notebooks/19_spy.ipynb) — American exercise probabilities
+## Deferred · [19_spy](notebooks/19_spy.ipynb) — American exercise probabilities
 
 - [ ] **E01** Prepare a separate SPY universe.
   - Use 2008–2019 training, 2020–2022 validation, 2023 embargo and 2024–12 December 2025 evaluation. Check contract adjustments, raw underlying levels, split factors and dividend announcement and ex-dates by year.
@@ -310,21 +310,21 @@
 - [ ] **E03** Compare boosted trees and GP classification.
   - Choose the decision threshold on validation. Report precision–recall, Brier loss, reliability, confusion counts and USD cost by option side versus never exercising.
 
-## [20a_basket](notebooks/20a_basket.ipynb) — Ten asset sensitivity spectrum
+## Deferred · [20a_basket](notebooks/20a_basket.ipynb) — Ten asset sensitivity spectrum
 
 - [ ] **E04** Estimate active directions in ten dimensions.
   - Check that ten weights sum to one and the covariance is positive semidefinite. Compute the mean outer product of gradients on training draws only. Bootstrap eigenvalues.
 - [ ] **E05** Test dimension reduction on the basket.
   - Choose ranks 1–10 on validation. Compare the selected projection with full dimension and ten random projections at equal budgets. Report principal angles, MAE, tails and runtime.
 
-## [20b_regimes](notebooks/20b_regimes.ipynb) — Lagged regime probabilities
+## Deferred · [20b_regimes](notebooks/20b_regimes.ipynb) — Lagged regime probabilities
 
 - [ ] **E06** Estimate volatility regimes without hindsight.
   - Fit scaling and Gaussian mixtures on development only. Propose K = 1 to 5 and ten initialisations per K. Select by BIC. Order by fitted volatility and check probabilities sum to one within 1e−10.
 - [ ] **E07** Report conditional errors without forcing a regime story.
   - Reconcile soft masses to total observations. Give effective sample sizes, all engine errors, coverage, portfolio losses and block intervals. Flag regimes with fewer than 30 distinct days.
 
-## [21_shapley](notebooks/21_shapley.ipynb) — Paired coalitions and attribution residual
+## Deferred · [21_shapley](notebooks/21_shapley.ipynb) — Paired coalitions and attribution residual
 
 - [ ] **Y01** Test whether four stages can be switched independently.
   - Specify pure interfaces for initial price, calibration, hedge and residual repricing. Toggle each on a toy case. Check the direct change and allow downstream effects to propagate.
@@ -335,7 +335,7 @@
 - [ ] **Y04** Block invalid attribution.
   - Inject one coupled switch and verify rejection. Preserve system-level discrepancies and explain any failed identification without inventing missing coalitions.
 
-## [ANN01_pinn](notebooks/ANN01_pinn.ipynb) — Scientific appendix • Heston PDE residual, prices and deltas
+## Deferred · [ANN01_pinn](notebooks/ANN01_pinn.ipynb) — Scientific appendix • Heston PDE residual, prices and deltas
 
 - [ ] **A11** Derive the PINN equations in the scientific appendix.
   - Test remaining-time signs, mixed derivative and zero-variance limit with an analytic solution. Separate collocation, payoff, boundary and validation populations.
