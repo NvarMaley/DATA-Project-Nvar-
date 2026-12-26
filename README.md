@@ -23,20 +23,34 @@ A call and put with the same strike and expiry must enter the fit together or bo
 
 Read [the worked protocol](docs/WORKED_PROTOCOL.md), [evidence boundaries](docs/REPLAY_RULES.md), [data acquisition](docs/SOURCES.md), [measurement conventions](docs/MEASUREMENT.md), [coverage links](docs/CONTROLS.md) and [the technical review](docs/AUDIT.md) for the remaining design details.
 
+## Start from an empty checkout
+
+Use **Python 3.12**. To reconstruct the [09 baseline](executed/09_calibration.ipynb) table from the recorded aggregates, run the following from the repository root. The script needs only Python's standard library, typically under one second locally. It checks the public source and execution hashes, reconciles the calibration counts and writes validation09.csv and validation09.md under runs/offline09/. It cannot reconstruct individual market observations or verify the open C04 fits.
+
+    python3 -I scripts/review09.py
+
+To run the [independent calibration example](review/09_calibration.ipynb) from a new kernel, install requirements.txt and a C++17 compiler (clang++ or set CXX). Use the interpreter of the environment created below. The example runs the actual scalar and guarded engines with three starting vectors each on 50 invented fit and 25 separate score quotes. Allow approximately one minute including kernel startup, excluding installation. No account or remote server is required for these two checks. The numerical fixture cannot validate a market claim.
+
+    python3 -m venv .venv
+    .venv/bin/python -m pip install -r requirements.txt
+    SPX_PYTHON="$PWD/.venv/bin/python" ./python.sh scripts/run_review.py 09_calibration
+
+For a full licensed rerun, start with the [input and execution guide](docs/REPRODUCTION.md). A preparation receipt, an archived aggregate and a fresh scientific recomputation answer different questions. See the [notebook review](docs/NOTEBOOK_REVIEW.md) before running the full sequence.
+
 ## Preparation replay
 
 Use Python 3.12.6 and a compatible local virtual environment. For the preparation cells alone, see the lightweight installation in the reproduction guide. For a full local preflight, install the packages in requirements.txt and supply the authorised files named in config/scope.json.
 
     ./python.sh -m spxv2.plan_check
     ./python.sh tests/test_quotes.py
-    ./python.sh scripts/replay.py 02_quotes
+    ./python.sh scripts/replay.py 06_heston
     ./python.sh scripts/replay.py all
 
 A fresh kernel starts for each stage. Source notebooks stay clean. Local receipts and executed copies go to runs/preparation/. The metadata-only command ./check.sh additionally requires the nine private local files and matching installed packages. It checks file presence, not content. No preparation command accepts a scientific run request.
 
 ## Resources and scope
 
-Initial machine: Apple M1, 8 cores, 16 GiB memory, roughly 15 GiB free disk at inventory. Allow minutes for the preparation replay, excluding environment installation. No GPU or vendor access is required for the examples. Full empirical runtime, workspace quotas, storage and software portability require a pilot before sign-off. The base calibration budget can reach 3,138,300 surface evaluations before sensitivity analysis. At the largest proposed inner count, one nested replication contains 122,880,000 conditional paths per position. Publish actual runtime, machine and reproduction exceptions before submission. Neither cap nor skip work silently.
+Initial machine: Apple M1, 8 cores, 16 GiB memory, roughly 15 GiB free disk at inventory. Allow minutes for the preparation replay, excluding environment installation. The independent review uses no GPU or vendor data. The full inventory, quote and calibration notebooks require authorised inputs. Full empirical runtime, workspace quotas, storage and software portability require a pilot before sign-off. The base calibration budget can reach 3,138,300 surface evaluations before sensitivity analysis. At the largest proposed inner count, one nested replication contains 122,880,000 conditional paths per position. Publish actual runtime, machine and reproduction exceptions before submission. Neither cap nor skip work silently.
 
 The paper and notebooks are in English. Private paths, raw feeds, credentials, questionnaires, correspondence and preliminary trial outputs are outside the public evidence set. The [course requirements](https://unil-ada.github.io/materials/project/project-requirements.pdf) take precedence over lecture examples. OpenAI Codex assisted with the English design, review, preparation code and tests. See the [tool register](report/PLAN.md).
 
