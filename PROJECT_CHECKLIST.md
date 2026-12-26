@@ -249,6 +249,8 @@
 
 ## [12_gp](notebooks/12_gp.ipynb) — Predictive intervals for prices and Greeks
 
+**Preparation evidence.** [Executed GP handoff](executed/12_gp.ipynb) reuses six development groups with both kernels and both means. The full budgets, lecture replication and coverage study remain open.
+
 - [ ] **GPR01** Fit probabilistic price and delta models.
   - Compare constant and analytic means, ARD Matérn 5/2 and RBF kernels on 256, 512 and 1,024 groups. Log noise, derivative handling, jitter, failed Cholesky and memory.
 - [ ] **GPR02** Replicate and extend the lecture GP example.
