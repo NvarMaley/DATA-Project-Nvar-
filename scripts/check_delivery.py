@@ -27,7 +27,7 @@ for target in re.findall(r'\]\(([^)]+)\)', links):
     path=(root/target.split('#',1)[0]).resolve()
     if not path.is_relative_to(root) or not path.is_file():
         raise FileNotFoundError(target)
-allowed = {'00','01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18a','18b','19','20a','20b','C04','21','22','23','24','25','26'}
+allowed = {'00','01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','17b','18a','18b','19','20a','20b','C04','21','22','23','24','25','26'}
 notebooks = set((root/'notebooks').glob('*.ipynb'))
 linked = {root/name for name in re.findall(r'\]\((notebooks/[^)]+\.ipynb)\)',links)}
 tree=ast.parse((root/'scripts/replay_delivery.py').read_text())

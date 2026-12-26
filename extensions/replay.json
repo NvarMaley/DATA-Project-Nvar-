@@ -44,11 +44,13 @@
     "extensions/evidence/21",
     "extensions/tests/test_game21.py",
     "evidence/market23/archives.json",
-    "evidence/market23/2023-02.zip"
+    "evidence/market23/2023-02.zip",
+    "evidence/09/regime.csv",
+    "extensions/evidence/17b"
   ],
   "notebooks": {
     "notebooks/00_study.ipynb": {
-      "sha256": "7420bd5a59f76d7a49278471cf345122adb028966504d532b989d2f033122a68",
+      "sha256": "ad9d2695fabae217f5567ab07976329a6889530da08351abf43735ebe8cdf9c1",
       "cells": 2
     },
     "notebooks/12_gp.ipynb": {
@@ -72,11 +74,11 @@
       "cells": 5
     },
     "notebooks/20b_mixture.ipynb": {
-      "sha256": "261df6d2825a17793488800287b3e7a90b9c55662a313cb70b83305d598163a4",
+      "sha256": "067770f59202fc7cba920b2961fd98d99f529ef978702aecf308ec9bb5043273",
       "cells": 6
     },
     "notebooks/17_controls.ipynb": {
-      "sha256": "3ef1ec0f3facbe5dff125b8c6ab5acda9ffbaf78d50f0c17cbe2e0c73c0678e0",
+      "sha256": "6235210789ba131f33a90ec75ff97a5aaca8fe0b48ae447c7d94cea64eff0564",
       "cells": 4
     },
     "notebooks/13_search.ipynb": {
@@ -84,8 +86,12 @@
       "cells": 6
     },
     "notebooks/21_modules.ipynb": {
-      "sha256": "56400ff55e3b9e45a697cd7e58dce3214daad09a2e0a2e0a9a0aa8c6464836da",
+      "sha256": "c3b494cff99ca71dc4359837ee869b4d1b59a5879c4eaa32298738f280fb7c79",
       "cells": 6
+    },
+    "notebooks/17b_regimes.ipynb": {
+      "sha256": "d78fb649a8acea080f26360468ae948a910592871701ec64e8445dc46b2eefa2",
+      "cells": 7
     }
   }
 }

@@ -36,6 +36,7 @@ For the daily hedge of one short ATM call with a one-basis-point fee, the estima
 | How much does a second approximation help? | [12 · Gaussian process regression](notebooks/12_gp.ipynb) evaluates interpolation, Greeks and uncertainty under a smaller training budget. |
 | Which search fits Heston best? | [13 · Active calibration](notebooks/13_search.ipynb) compares four strategies on 2020–2022 validation dates. At 100 attempts, exploratory expected improvement beat uniform search but trailed local least squares on classical fit RMSE and distinct-contract MAE. |
 | Does the hedge benchmark matter? | [17 · Time steps and covariance](notebooks/17_controls.ipynb) compares three simulation grids and a hedge that responds to variance shocks. |
+| Does the ranking persist across calibrations? | [17b · Hedge stability](notebooks/17b_regimes.ipynb) compares 30 fitted laws on 900,000 simulated paths. The price-delta comparison varies by date and benchmark. |
 | Can the hedge itself be learned? | [18a · LSTM](notebooks/18a_lstm.ipynb) and [18b · Reinforcement learning](notebooks/18b_policy.ipynb) change the decision rule on common paths. |
 | What changes with early exercise? | [19 · American options](notebooks/19_spy.ipynb) measures theoretical exercise regret on SPY under extrapolation. |
 | Does projection help in high dimensions? | [20a · Basket](notebooks/20a_basket.ipynb) compares full regression with projected inputs. |
@@ -47,10 +48,9 @@ For the daily hedge of one short ATM call with a one-basis-point fee, the estima
 
 | Analysis | Comparison to report | Evidence required before interpretation |
 |---|---|---|
-| 17b · Hedge stability | Does the ranking persist across low, intermediate and high lagged VIX? | 30 preselected calibrations and 3,600 blocks. Report within-date contrasts and across-date variation separately. |
 | C04 · Appendix | Alternative calibration rules versus each engine’s baseline | All 156 months. The notebook reports only the inventory of complete months until the full comparison is verified. |
 
-None of these pending comparisons contributes to the reported estimates.
+The pending appendix does not contribute to the reported estimates.
 
 ## Reproduction and resources
 
@@ -137,7 +137,9 @@ A simple change in exposure also moves the tail. Reducing every classical delta 
 
 **The ranking depends on the hedge.** In the [exploratory controls](notebooks/17_controls.ipynb), changing the grid from 30 to 120 steps while keeping daily trades moves the MLP minus classical ES95 gap by +1.47 USD [−4.03, +6.94] on 29,997 common paths. The absolute ES95 levels rise on the finer grid. In a separate 30-step comparison on 29,998 paths, the MLP reduces ES95 by 240.88 USD relative to the classical price delta. Against a Heston hedge that also accounts for spot–variance covariance, the MLP increases ES95 by **678.75 USD** [635.83, 719.48]. These are marginal paired bootstrap intervals. The projection targets instantaneous variance, so this experiment cannot establish a generally optimal hedge.
 
-The hedge required extrapolation beyond at least one training range for 233,146 of 900,000 decisions (25.9%). The MLP violated delta bounds on 20,255 paths at least once. At the highest strike (105% of initial spot), 8,147 of 30,000 day-ten MLP marks were negative. A lower static loss estimate can reflect underpricing. These risk-neutral simulations cannot establish a trading advantage or lower realised risk across dates.
+The single-date hedge required extrapolation beyond at least one training range for 233,146 of 900,000 decisions (25.9%). The MLP violated delta bounds on 20,255 paths at least once. At the highest strike (105% of initial spot), 8,147 of 30,000 day-ten MLP marks were negative. A lower static loss estimate can reflect underpricing. These risk-neutral simulations cannot establish a trading advantage or lower realised risk across dates.
+
+[Hedge stability across calibrations](notebooks/17b_regimes.ipynb) qualifies the single-date result. With equal date weights, MLP minus optimised Heston net ES95 averages −413.78 USD for prior VIX below 20, −209.44 for 20 to below 30 and +57.53 for 30 or more. The high group's mean changes sign without 2011. The covariance hedge has lower simulated ES95 than the MLP on all 30 four-policy comparisons. The bootstrap intervals condition on ten selected dates per group. These exploratory simulations do not represent historical trades.
 
 ## Local execution
 
@@ -156,7 +158,7 @@ Before executing any notebook the replay checks every file listed in the [eviden
 Run the core tests with the command above. For the additional review checks, use the base environment with a C++17 compiler.
 
 ```sh
-for suite in c04 diagnostic17 evaluate18 fd19 gp12 search13 trace_archive game21 rebuild_workspace
+for suite in c04 diagnostic17 select17b hedge17b merge17b evaluate18 fd19 gp12 search13 trace_archive game21 rebuild_workspace
 do
     ./python.sh -m unittest discover -s extensions/tests -p "test_${suite}.py" || exit 1
 done
