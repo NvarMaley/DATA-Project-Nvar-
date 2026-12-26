@@ -12,7 +12,11 @@ for target in re.findall(r'\]\(([^)]+)\)', links):
     if not (root/target).is_file():
         raise FileNotFoundError(target)
 allowed = {'00','01','02','03','04','05','06','07','08','09','10','11','14','15','16','17','22','23','24','25','26'}
-for path in sorted((root/'notebooks').glob('*.ipynb')):
+notebooks = set((root/'notebooks').glob('*.ipynb'))
+linked = {root/name for name in re.findall(r'\]\((notebooks/[^)]+\.ipynb)\)',links)}
+if linked != notebooks:
+    raise ValueError('Notebook links differ from the submission tree')
+for path in sorted(notebooks):
     if path.stem.split('_')[0] not in allowed or str(path.relative_to(root)) not in links:
         raise ValueError('Notebook outside the submission route')
     book = nbformat.read(path, as_version=4)

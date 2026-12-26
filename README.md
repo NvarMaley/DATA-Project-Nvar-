@@ -6,7 +6,7 @@ We compare classical Heston, optimised numerical Heston and a supervised MLP. Th
 
 ## Start here
 
-This is a working submission. See the [checklist](PROJECT_CHECKLIST.md) for the evidence currently available. Only completed analyses support scientific claims.
+Use the submission branch for the current study. This is a working submission. See the [checklist](PROJECT_CHECKLIST.md) for the evidence currently available. Only completed analyses support scientific claims.
 
 1. Open [10 · Development labels](notebooks/10_synthetic.ipynb) to inspect the saved training and validation outputs.
 2. Open [11 · Model comparison](notebooks/11_mlp.ipynb) to review the selection procedure. The 19 saved fits can be replayed without TensorFlow.
@@ -21,12 +21,13 @@ Run `./python.sh scripts/check_delivery.py` to check notebook links and saved de
 
 ## Local execution
 
+Open SPX.code-workspace in VS Code to work from the project root. For the fast path run the command below after creating the environment. The notebooks also contain their recorded outputs.
+
 Choose Python 3.12 in Jupyter or run from the root on macOS or Linux.
 
     python3.12 -m venv .venv
     .venv/bin/python -m pip install -r requirements.txt
-    .venv/bin/python scripts/check_delivery.py
-    .venv/bin/python scripts/replay_delivery.py
+    ./scripts/reproduce.sh
 
 The replay writes separate notebooks to runs/replayed. The replay reads 213 saved development batches and 19 checkpoints. Use a C++17 compiler for the numerical tests. From a shell with the virtual environment activated, run `./python.sh -m unittest discover -s tests`.
 
