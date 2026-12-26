@@ -221,6 +221,8 @@
 
 ## [10_synthetic](notebooks/10_synthetic.ipynb) — Independent parameter groups
 
+**Preparation evidence.** [Executed input and restart checks](executed/10_synthetic.ipynb) cover the split, regeneration and a numerical pilot. Full pricing, failure counts and market support remain open.
+
 - [ ] **S01** Specify the synthetic design.
   - Record all parameter ranges, rates, carry, T, K/S and sampling density. Report market extrapolation by coordinate and year without adapting to the test.
 - [ ] **S02** Split by entire parameter surface.
@@ -231,6 +233,8 @@
   - Rebuild sorted inputs from seeds and compare hashes. Seal stress and test predictions until G1. Keep all extrapolation and invalid-label flags.
 
 ## [11_mlp](notebooks/11_mlp.ipynb) — Validation selection and delta checks
+
+**Preparation evidence.** [Executed six-group rehearsal](executed/11_mlp.ipynb) covers paired controls, best-epoch recovery, 256 boundary probes per network and four fixed-strike bumps. The registered training grid, full validation and market refits remain open.
 
 - [ ] **N01** Construct features and benchmarks.
   - Document ten inputs, price/S target and training-only moments. Test zero variance and scale invariance. Compare linear regression and the Black–Scholes anchor alone.
