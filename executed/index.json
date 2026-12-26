@@ -78,9 +78,9 @@
   },
   {
     "notebook": "11_mlp.ipynb",
-    "source_sha256": "467c72cec3da0c8377e6e145c80a226c57fbf3e66d602b85c696f5485409ff91",
-    "public_sha256": "2201eb3239acda4f2cc9b7c276c5e858fdc6ea9730664b80f9aeb84add04a0dc",
-    "code_cells": 4,
+    "source_sha256": "86bc5d09168bff12174f83bb035081fdda46a88ccc4eaf5508c50155247f8d50",
+    "public_sha256": "8e1e5fd0290ed75060c5ad110d943ade5f2b4452ebf03dd9e2fd11ace8366287",
+    "code_cells": 5,
     "scientific_result": false
   },
   {
