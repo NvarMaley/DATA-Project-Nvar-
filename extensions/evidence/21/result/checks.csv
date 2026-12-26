@@ -1,0 +1,5 @@
+id,control
+Y01,module selector edge checks
+Y04,coupled selector rejected in tests
+Y02,120 blocks and complete endpoint ledger
+Y03,"all 16 masks, 24 permutations and 2000 paired draws"
