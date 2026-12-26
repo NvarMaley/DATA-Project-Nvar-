@@ -1,0 +1,6 @@
+# Private training traces and dense positions are reconstructed from the published code.
+evidence/18/jobs/
+evidence/18/receipt.json
+evidence/18/transfer/positions.parquet
+evidence/*.partial/
+evidence/18/*.partial/

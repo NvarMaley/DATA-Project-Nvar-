@@ -1,0 +1,21 @@
+{
+  "K": 2500.0,
+  "Q": 0.015,
+  "R": 0.03,
+  "bootstrap": 471018,
+  "confirmation": {
+    "deltas.npz": "24cbb43d4be767fc18123bb3dae86ac6bd2f6785c7d51a38e327b4cb1dff44e0",
+    "hedge16.npz": "b5dece51576a1a06bb677e826cdfe0929f8902851aef6d902521788f51b0e6b9",
+    "params.json": "5ccbf0ae6e4c10e05b3e49a08e33f534e3b12e411e8e8946eced9b0b48c4a1e2"
+  },
+  "days": 30,
+  "draws": 2000,
+  "fee_bp": 1,
+  "premium": 49.60788788183663,
+  "seeds": [
+    371005,
+    371006,
+    371007
+  ],
+  "selection": "b3548fec1631479b208adc91b4a506cc83c3f9074ca1613b68b75c39e215d797"
+}

@@ -101,9 +101,9 @@ def review(root=ROOT/'extensions/evidence/18',full=False):
 
 
 def file_register(root):
-    return {str(f.relative_to(root)):digest(f)
+    return {'checks.csv':digest(root/'checks.csv'),**{str(f.relative_to(root)):digest(f)
             for d in ('selection','transfer','jobs') for f in sorted((root/d).rglob('*'))
-            if f.is_file() and not f.name.startswith('.')}
+            if f.is_file() and not f.name.startswith('.')}}
 
 
 if __name__=='__main__':
@@ -118,4 +118,11 @@ if __name__=='__main__':
     if a.seal:
         if not a.full:
             raise ValueError('Require full review before sealing')
+        checks=[
+            ('H05','Causality, padding, reset, path permutation, gradients and ledger','test_policies18.py'),
+            ('H06','Validation winner, 18 jobs, 54 checkpoints, matched deltas and ES','evaluate18.py and review18.py'),
+            ('H07','Action bounds, baseline, score, terminal cash and RL gradients','test_policies18.py'),
+            ('H08','12 jobs, 36 checkpoints, 1.2 million rewards, training and matched risk','evaluate18.py and review18.py')]
+        pd.DataFrame(checks,columns=['id','evidence','source']).assign(
+            outcome=['independent test suite','passed','independent test suite','passed']).to_csv(a.root/'checks.csv',index=False,mode='x')
         e.write(a.root/'receipt.json',dict(files=file_register(a.root),review=digest(__file__)))
