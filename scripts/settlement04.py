@@ -80,7 +80,9 @@ def main():
     tables = aggregate(folder)
     check(report, tables)
     reference = json.loads((CACHE/'audit.json').read_text())
-    for key in reference.keys()-{'ledger_hashes','session_hash','module_hash'}:
+    if report['source_hash'] not in (reference['source_hash'], reference['reference_hash']):
+        raise ValueError('Unknown settlement source')
+    for key in reference.keys()-{'ledger_hashes','session_hash','module_hash','source_hash'}:
         if json.loads(json.dumps(report[key])) != reference[key]:
             raise ValueError('Published evidence differs in '+key)
     if tables != json.loads((CACHE/'tables.json').read_text()):

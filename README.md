@@ -62,3 +62,9 @@ Run the following after the base hedge calculation. Rebalancing stays daily as t
     ./python.sh scripts/grid16.py
     ./python.sh scripts/risk17.py 0 120 --workers 4
     ./python.sh scripts/merge17.py
+
+## Order of execution
+
+The default replay is **00, 01, 02, 04, 03, 05, 06, 07, 08, 09, 10, 11, 14, 15, 16, 17, 20b, 21**. Notebook 04 precedes 03 because the limited settlement match informs contract identifiers. Numbering preserves study identifiers. Only the linked [checklist](PROJECT_CHECKLIST.md) defines the submission.
+
+For a raw-data reproduction start from a fresh working directory. Rebuild quotes in 02, run the settlement check in 04, then run `./python.sh scripts/forward03.py --rebuild`. The panel check must pass before continuing. Run the IV reconstruction in 05. The packaged panels used by 09 are compared with the regenerated panels before the optional recalibration. The historical and held-out routes use separate output directories. Do not overwrite a published result with a new numerical run.

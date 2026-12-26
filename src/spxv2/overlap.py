@@ -22,20 +22,44 @@ def source_file():
     return root/ARCHIVE
 
 
-def load_labels(db, base, sessions):
+MEMBER = '8517b069f4d41e44f950dc79a3cdab694359b0fae91664190011e39dd8e48b76'
+
+
+def restore_member(file):
+    """Use the original archive if present, otherwise assemble its verified H2 member."""
     source = source_file()
-    if source.is_symlink() or digest(source) != REFERENCE:
-        raise ValueError('Reference archive changed')
+    if source.is_file():
+        if source.is_symlink() or digest(source) != REFERENCE:
+            raise ValueError('Reference archive changed')
+        with ZipFile(source) as pack:
+            names = [n for n in pack.namelist() if n.endswith('/options_sample_2022H2.zip')]
+            if len(names) != 1:
+                raise ValueError('Expected one options sample')
+            file.write_bytes(pack.read(names[0]))
+    else:
+        folder = ROOT/'evidence/04/source'
+        manifest = json.loads((folder/'manifest.json').read_text())
+        if manifest['sha256'] != MEMBER or len(manifest['parts']) != 7:
+            raise ValueError('Wrong archive manifest')
+        with file.open('xb') as stream:
+            for i, item in enumerate(manifest['parts']):
+                path = folder/f'options_sample_2022H2.zip.{i:02d}'
+                if (item['file'] != path.name or path.is_symlink()
+                        or path.stat().st_size != item['size'] or digest(path) != item['sha256']):
+                    raise ValueError('Changed settlement source part')
+                stream.write(path.read_bytes())
+    if digest(file) != MEMBER:
+        raise ValueError('Incorrect H2 settlement archive')
+
+
+def load_labels(db, base, sessions):
     db.execute("""create temp table labels(d date, expiry date, tick bigint, side varchar,
         root varchar, settlement varchar, stamp varchar, style varchar, last_day date,
         spot_b double, bid_b double, ask_b double, contract varchar, member_line bigint)""")
     reference_total=0
-    with TemporaryDirectory(dir=base) as tmp, ZipFile(source) as pack:
-        names=[n for n in pack.namelist() if n.endswith('/options_sample_2022H2.zip')]
-        if len(names)!=1:
-            raise ValueError('Expected one options sample')
+    with TemporaryDirectory(dir=base) as tmp:
         file = Path(tmp)/'reference.zip'
-        file.write_bytes(pack.read(names[0]))
+        restore_member(file)
         with ZipFile(file) as bundle:
             members = [n for n in bundle.namelist() if n.endswith('.csv')]
             if sorted(members)!=sorted('day_by_date/'+s+'_options.csv' for s in sessions):
@@ -308,7 +332,7 @@ def run_overlap():
         report['ledger_hashes']=json.loads(db.execute('select provenance from proof').fetchone()[0])
         report['session_hash']=digest(sessions_file())
         report['module_hash']=digest(Path(__file__))
-        report['source_hash']=digest(source_file())
+        report['source_hash']=digest(source_file()) if source_file().is_file() else ref
         report['scope']='2022H2 reference metadata only'
         (base/'audit.json').write_text(json.dumps(report,indent=2))
         with (base/'checks.csv').open('w',newline='') as stream:

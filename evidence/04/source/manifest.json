@@ -1,0 +1,40 @@
+{
+  "parts": [
+    {
+      "file": "options_sample_2022H2.zip.00",
+      "size": 39000000,
+      "sha256": "01ff1af5c289b30ff55781281b927591565e4fc25b542ca8d31c7c95f769873b"
+    },
+    {
+      "file": "options_sample_2022H2.zip.01",
+      "size": 39000000,
+      "sha256": "16eebf1d720bc481c1d8c9c3bc7e9b2d6cec6cd19166bc772b64aa40efd42096"
+    },
+    {
+      "file": "options_sample_2022H2.zip.02",
+      "size": 39000000,
+      "sha256": "d6d0c8f70a903f5eff2e17028b58a2d161365ecf7b17cd418223f25d65aa1e44"
+    },
+    {
+      "file": "options_sample_2022H2.zip.03",
+      "size": 39000000,
+      "sha256": "b450ad205fabf3c8f3df43e1ff7b3352cf3a7e2b7fd61c7227a14059ac63f797"
+    },
+    {
+      "file": "options_sample_2022H2.zip.04",
+      "size": 39000000,
+      "sha256": "4895a44774e0f4a5dc6fbe88b4c1a5cb6cfeb86c502ae247b35c99e7ad6f8e98"
+    },
+    {
+      "file": "options_sample_2022H2.zip.05",
+      "size": 39000000,
+      "sha256": "519129c7f248d1d2f6fced37b765cbaf1a651a17dc0b6cac633067196de1e3c4"
+    },
+    {
+      "file": "options_sample_2022H2.zip.06",
+      "size": 4583748,
+      "sha256": "4ad198846c14dc2b4bd094f28f923fce95eb28c9858d0a57ab4da2c6125bfe5a"
+    }
+  ],
+  "sha256": "8517b069f4d41e44f950dc79a3cdab694359b0fae91664190011e39dd8e48b76"
+}
