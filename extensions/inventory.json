@@ -9,8 +9,8 @@
       "cells": 2
     },
     "notebooks/01_calendar.ipynb": {
-      "sha256": "17e5fd41882890148db2e1d55fdf6b503e2cc09c9c24fff5589e11ac3aad1610",
-      "cells": 3
+      "sha256": "617e3fac2f6932d349808d91f4dbb4cd2da23d7cea3e56208de6d479842549af",
+      "cells": 4
     },
     "notebooks/02_quotes.ipynb": {
       "sha256": "db3494bf324c8d5568926f942aa3287aeda65619a7a1df5961d19e93ccc26b59",
@@ -45,12 +45,12 @@
       "cells": 5
     },
     "notebooks/10_synthetic.ipynb": {
-      "sha256": "b96fdd861c6edfddecdfca2f690d534df66a6ccceef0c919ac43f5bf06ebddb6",
-      "cells": 3
+      "sha256": "105fe5a528d76fa1c5ed80702c8ad5b2bd87fd1834e0cf3d50142aa7e0e89a09",
+      "cells": 4
     },
     "notebooks/11_mlp.ipynb": {
-      "sha256": "8b56c66590d020a0cf3f783d040fc6ef976a6170ecca86e2b532fcdf8c6ff3c6",
-      "cells": 3
+      "sha256": "942c320e847b90e19bc65344e5b0b5fee6e7f209e6c0aa83e6058102f88ecddf",
+      "cells": 4
     },
     "notebooks/12_gp.ipynb": {
       "sha256": "3c06ff3739c9f69e78c0ef9a5db615b2af313d46dc047b14643780b5df4e55be",
