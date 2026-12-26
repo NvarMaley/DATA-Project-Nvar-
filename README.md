@@ -35,3 +35,7 @@ The replay writes separate notebooks to runs/replayed. The replay reads 213 save
 ## Full development training
 
 For a fresh fit use Python 3.12 on Linux x86-64 with a C++17 compiler. Install requirements-training.txt, activate the environment and run `TF_ENABLE_ONEDNN_OPTS=0 KERAS_BACKEND=tensorflow ./python.sh scripts/retrain.py --workers 2`. The model search first compares ten networks. The nine checks depend on the best direct and residual networks. Keep outputs under runs/refit11. Pass --resume only for a stopped run in the same environment. The saved inference route uses NumPy and SciPy. Hardware and math library versions can change low-order digits.
+
+## Hedge development check
+
+With the virtual environment active, run `./python.sh scripts/hedge16.py --count 32`. This small development check fixes the first jointly converged development session, 4 January 2010, and uses its guarded parameters for all methods. The simulated short call has spot and strike 2,500 and 30 calendar days to expiry. Rates of 3% and continuous dividend carry of 1.5% are fixed scenario assumptions. The simulation retains negative Euler variance states for diagnostics and uses their nonnegative part for pricing. At zero variance the residual model uses the deterministic Black–Scholes limit, including midpoint delta at the forward strike. Monitor these states separately because the network was trained on positive initial variances. The pilot checks cash accounting only.

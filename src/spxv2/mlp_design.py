@@ -25,8 +25,8 @@ def _matrix(rows):
     x = np.asarray(rows, dtype=np.float64)
     if x.ndim != 2 or x.shape[1] != len(ECONOMIC) or not len(x) or not np.isfinite(x).all():
         raise ValueError('Expected a nonempty finite n by 10 economic matrix')
-    if np.any(x[:, [0, 1, 2, 5]] <= 0):
-        raise ValueError('Spot, strike, maturity and initial variance must be positive')
+    if np.any(x[:, :3] <= 0) or np.any(x[:,5] < 0):
+        raise ValueError('Expected positive spot, strike, maturity and nonnegative variance')
     return x
 
 
@@ -53,7 +53,12 @@ def anchor(X, side='C'):
     spot, strike, t, rate, carry, var = x[:, :6].T
     cp = _sign(side, len(x))
     deviation = np.sqrt(var*t)
-    d1 = (np.log(spot/strike)+(rate-carry+.5*var)*t)/deviation
+    # At zero variance use the deterministic forward payoff and the midpoint delta at the kink.
+    numerator = np.log(spot/strike)+(rate-carry+.5*var)*t
+    d1 = np.divide(numerator, deviation, out=np.zeros_like(deviation), where=deviation>0)
+    zero = deviation==0
+    d1[zero & (numerator>0)] = np.inf
+    d1[zero & (numerator<0)] = -np.inf
     delta = cp*np.exp(-carry*t)*ndtr(cp*d1)
     price = spot*delta-cp*strike*np.exp(-rate*t)*ndtr(cp*(d1-deviation))
     return price, delta
