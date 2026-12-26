@@ -1,0 +1,208 @@
+{
+  "status": "proposed",
+  "units": "index points, decimal rates, ACT/365",
+  "market": {
+    "maturity_days": [
+      7,
+      365
+    ],
+    "strike_to_spot": [
+      0.7,
+      1.3
+    ],
+    "max_relative_spread": 0.3,
+    "day_count": 365,
+    "rate_policy": "retrospective_latest_valid_strictly_prior_observation",
+    "supplementary_policy": "strictly_prior_daily_close",
+    "contract_split_seed": 271000,
+    "fit_fraction": 0.7,
+    "moneyness_edges": [
+      0.7,
+      0.9,
+      0.97,
+      1.03,
+      1.1,
+      1.3
+    ],
+    "maturity_edges_days": [
+      7,
+      30,
+      90,
+      180,
+      366
+    ],
+    "carry_near_atm_relative_distance": 0.03,
+    "carry_max_pairs": 5,
+    "carry_min_pairs": 3,
+    "carry_missing_policy": "exclude_expiry_from_model_sample",
+    "settlement_policy": "date_based_ACT365_unknown_settlement_retrospective",
+    "carry_diagnostic_range_decimal": [
+      -0.05,
+      0.1
+    ]
+  },
+  "bounds": {
+    "v0": [
+      0.0025,
+      0.25
+    ],
+    "kappa": [
+      0.1,
+      10.0
+    ],
+    "theta": [
+      0.0025,
+      0.25
+    ],
+    "xi": [
+      0.05,
+      2.0
+    ],
+    "rho": [
+      -0.95,
+      0.2
+    ]
+  },
+  "parameter_order": [
+    "v0",
+    "kappa",
+    "theta",
+    "xi",
+    "rho"
+  ],
+  "calibration": {
+    "objective": "weighted_RMSE_index_points",
+    "weight": "inverse_squared_full_spread_with_floor",
+    "spread_floor_index_points": 0.5,
+    "starts": 3,
+    "fit_price_policy": "finite_carry_and_european_price_compatible",
+    "score_policy": "primary_compatible_score_and_secondary_all_selected_score",
+    "price_bounds_tolerance_index_points": 1e-07,
+    "start_vectors": [
+      [
+        0.04,
+        2,
+        0.04,
+        0.3,
+        -0.7
+      ],
+      [
+        0.09,
+        1,
+        0.06,
+        0.8,
+        -0.5
+      ],
+      [
+        0.02,
+        5,
+        0.08,
+        0.65,
+        -0.85
+      ]
+    ],
+    "optimizer": "scipy_least_squares_trf_normalized_box",
+    "jacobian_box_step": 0.0001,
+    "ftol": 1e-06,
+    "xtol": 1e-06,
+    "gtol": 1e-06,
+    "min_fit_quotes": 50,
+    "min_score_quotes": 25,
+    "min_fit_expiries": 5,
+    "min_score_expiries": 3,
+    "bound_margin_fraction": 0.01,
+    "jacobian_condition_threshold": 10000.0,
+    "comparable_start_loss_fraction": 0.005,
+    "comparable_start_loss_floor_index_points": 0.005,
+    "normalized_start_span_threshold": 0.2,
+    "sensitivity_spread_max": 0.2,
+    "sensitivity_fit_key_fraction": 0.5,
+    "budget_rule": "100 actual model calls per start, including finite differences",
+    "max_calls_per_start": 100
+  },
+  "training": {
+    "feature_convention": "log_strike_to_spot_maturity_rate_carry_heston_parameters_option_side",
+    "target": "option_price_divided_by_spot",
+    "hidden_width_candidates": [
+      64,
+      128
+    ],
+    "hidden_layer_candidates": [
+      3,
+      4
+    ],
+    "activation": "softplus",
+    "loss": "mean_squared_normalised_price_error",
+    "optimizer": "Adam",
+    "learning_rate_candidates": [
+      0.001,
+      0.0003
+    ],
+    "batch_size": 512,
+    "max_epochs": 100,
+    "early_stopping_patience": 12
+  },
+  "benchmark": {
+    "primary_batch_size": 1024,
+    "secondary_batch_sizes": [
+      1,
+      64,
+      4096
+    ],
+    "warmup_repetitions": 5,
+    "timing_repetitions": 20,
+    "price_metrics": [
+      "MAE_index_points",
+      "RMSE_index_points"
+    ],
+    "delta_metrics": [
+      "MAE_spot_delta",
+      "RMSE_spot_delta"
+    ],
+    "initial_price_mae_tolerance_index_points": 1.0,
+    "initial_delta_mae_tolerance": 0.01
+  },
+  "bootstrap": {
+    "replicates": 2000,
+    "block_sessions": [
+      5,
+      10,
+      20
+    ],
+    "primary": 5,
+    "confidence": 0.95
+  },
+  "risk": {
+    "outer": 30000,
+    "h_days": 10,
+    "expiry_days": 30,
+    "inner": [
+      256,
+      1024,
+      4096
+    ],
+    "levels": [
+      0.95,
+      0.975,
+      0.99
+    ]
+  },
+  "seeds": {
+    "synthetic": 271001,
+    "mlp": [
+      271002,
+      271003,
+      271004
+    ],
+    "hedging": [
+      271005,
+      271006,
+      271007
+    ],
+    "outer": 271008,
+    "inner": 271009,
+    "bootstrap": 271010,
+    "stress": 271011,
+    "extensions": 271012
+  }
+}
