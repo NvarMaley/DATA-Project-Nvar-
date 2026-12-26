@@ -6,6 +6,10 @@ This branch extends submission commit 2694cdda41a97f5483b78ff17dde5779206b2848. 
 
 Start with [SPX pricing, hedging and tail losses](notebooks/00_study.ipynb). The guide connects the numerical benchmarks, MLP, competing methods, market regimes and hedge policies. It verifies all 59 files registered at G1 and reconstructs the 54 market summaries and 162 paired comparisons. The [sensitivity appendix](notebooks/C04_sensitivity.ipynb) remains separate while the inventory is incomplete. The approved submission remains available on its original branch.
 
+## Separate exploratory appendix
+
+[ANN01 · Heston equation constraints](notebooks/ANN01_pinn.ipynb) compares 15 synthetic fits on one fixed law. The equation residual fell while price and delta errors rose in all three matched initialisations at weight 1. The [protocol](plans/ANN01_pinn.md) and notebook include saved replay and full reconstruction instructions. This experiment has no role in model selection, SPX evaluation or hedging conclusions. Run it separately from the study replay below.
+
 ## Reproduce the reviewed studies
 
 Use Python 3.12 with the [root dependencies](../requirements.txt). From a clean checkout of this branch run the following commands. They verify the published notebooks and execute each in a separate fresh kernel on one machine. No cloud accounts are needed.
