@@ -6,7 +6,7 @@ We compare classical Heston, optimised numerical Heston and a supervised MLP. Th
 
 ## Start here
 
-Use the **submission** branch. The [study scope](SCOPE.md) defines the primary comparison and the [checklist](PROJECT_CHECKLIST.md) distinguishes verified results from outstanding work. The archived [evaluation protocol](config/evaluation.json) governs held-out inference. The original candidate settings in config/acceptance.json remain unchanged so previously recorded computational checks can be verified.
+Use the **submission** branch. Start with [25 · Reproduce the SPX study](notebooks/25_reproduction.ipynb) for environment checks and full rebuild commands. The [study scope](SCOPE.md) defines the primary comparison and the [checklist](PROJECT_CHECKLIST.md) distinguishes verified results from outstanding work. The archived [evaluation protocol](config/evaluation.json) governs held-out inference. The original candidate settings in config/acceptance.json remain unchanged so previously recorded computational checks can be verified.
 
 | Question | Evidence |
 |---|---|
@@ -69,6 +69,6 @@ Run the following after the base hedge calculation. Rebalancing stays daily as t
 
 ## Order of execution
 
-The default replay is **00, 01, 02, 04, 03, 05, 06, 07, 08, 09, 10, 11, 14 validation, 14 freeze, 14 synthetic, 15, 16, 17, 20b, 21, 22, 23**. Notebook 04 precedes 03 because the limited settlement match informs contract identifiers. Numbering preserves study identifiers. Only the linked [checklist](PROJECT_CHECKLIST.md) defines the submission.
+The default replay is **00, 01, 02, 04, 03, 05, 06, 07, 08, 09, 10, 11, 14 validation, 14 freeze, 14 synthetic, 15, 16, 17, 20b, 21, 22, 23, 25**. Notebook 04 precedes 03 because the limited settlement match informs contract identifiers. Numbering preserves study identifiers. Only the linked [checklist](PROJECT_CHECKLIST.md) defines the submission.
 
 For a raw-data reproduction start from a fresh working directory. Rebuild quotes in 02, run the settlement check in 04, then run `./python.sh scripts/forward03.py --rebuild`. The panel check must pass before continuing. Run the IV reconstruction in 05. The packaged panels used by 09 are compared with the regenerated panels before the optional recalibration. The historical and held-out routes use separate output directories. Do not overwrite a published result with a new numerical run.
