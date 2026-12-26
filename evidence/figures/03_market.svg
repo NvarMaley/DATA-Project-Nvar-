@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="421" viewBox="0 0 720 421" role="img"><title>The network has larger market errors in each year</title><desc>Mean absolute deviation from the quoted midpoint in index points. Each matched session has equal weight.</desc><rect width="100%" height="100%" fill="white"/>
+<text x="24.000" y="24.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#065F9D">03   /   SPX VALIDATION   /   2020-2022</text>
+<text x="24.000" y="53.000" font-family="Helvetica,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#132D43">The network has larger market errors in each year</text>
+<text x="24.000" y="75.000" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#36506A">Mean absolute deviation from the quoted midpoint in index points. Each matched session has equal weight.</text>
+<polyline points="24.000,90.000 696.000,90.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<circle cx="30.000" cy="109.000" r="4" fill="#065F9D"/>
+<text x="41.000" y="113.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#132D43">Classical and optimised Heston</text>
+<rect x="302.000" y="105.000" width="8" height="8" fill="#BB4A18"/>
+<text x="317.000" y="113.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#132D43">MLP</text>
+<text x="594.000" y="113.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#36506A">Matched sessions</text>
+<polyline points="182.000,138.000 182.000,357.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="182.000" y="375.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#53697B">0</text>
+<polyline points="259.600,138.000 259.600,357.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="259.600" y="375.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#53697B">1</text>
+<polyline points="337.200,138.000 337.200,357.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="337.200" y="375.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#53697B">2</text>
+<polyline points="414.800,138.000 414.800,357.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="414.800" y="375.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#53697B">3</text>
+<polyline points="492.400,138.000 492.400,357.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="492.400" y="375.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#53697B">4</text>
+<polyline points="570.000,138.000 570.000,357.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="570.000" y="375.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#53697B">5</text>
+<text x="24.000" y="137.000" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#132D43">Shared parameters</text>
+<text x="24.000" y="166.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#36506A">2020</text>
+<text x="645.000" y="166.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#36506A">250</text>
+<polyline points="485.168,162.000 548.170,162.000" stroke="#9AAFC0" stroke-width="2" fill="none"/>
+<circle cx="485.168" cy="162.000" r="4" fill="#065F9D"/>
+<text x="475.168" y="166.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#065F9D">3.91</text>
+<rect x="544.170" y="158.000" width="8" height="8" fill="#BB4A18"/>
+<text x="558.170" y="166.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#BB4A18">4.72</text>
+<text x="24.000" y="196.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#36506A">2021</text>
+<text x="645.000" y="196.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#36506A">236</text>
+<polyline points="337.846,192.000 504.648,192.000" stroke="#9AAFC0" stroke-width="2" fill="none"/>
+<circle cx="337.846" cy="192.000" r="4" fill="#065F9D"/>
+<text x="327.846" y="196.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#065F9D">2.01</text>
+<rect x="500.648" y="188.000" width="8" height="8" fill="#BB4A18"/>
+<text x="514.648" y="196.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#BB4A18">4.16</text>
+<text x="24.000" y="226.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#36506A">2022</text>
+<text x="645.000" y="226.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#36506A">247</text>
+<polyline points="364.356,222.000 438.313,222.000" stroke="#9AAFC0" stroke-width="2" fill="none"/>
+<circle cx="364.356" cy="222.000" r="4" fill="#065F9D"/>
+<text x="354.356" y="226.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#065F9D">2.35</text>
+<rect x="434.313" y="218.000" width="8" height="8" fill="#BB4A18"/>
+<text x="448.313" y="226.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#BB4A18">3.30</text>
+<text x="24.000" y="257.000" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#132D43">Separate refits</text>
+<text x="24.000" y="286.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#36506A">2020</text>
+<text x="645.000" y="286.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#36506A">250</text>
+<polyline points="485.168,282.000 520.988,282.000" stroke="#9AAFC0" stroke-width="2" fill="none"/>
+<circle cx="485.168" cy="282.000" r="4" fill="#065F9D"/>
+<text x="475.168" y="286.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#065F9D">3.91</text>
+<rect x="516.988" y="278.000" width="8" height="8" fill="#BB4A18"/>
+<text x="530.988" y="286.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#BB4A18">4.37</text>
+<text x="24.000" y="316.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#36506A">2021</text>
+<text x="645.000" y="316.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#36506A">230</text>
+<polyline points="338.843,312.000 451.894,312.000" stroke="#9AAFC0" stroke-width="2" fill="none"/>
+<circle cx="338.843" cy="312.000" r="4" fill="#065F9D"/>
+<text x="328.843" y="316.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#065F9D">2.02</text>
+<rect x="447.894" y="308.000" width="8" height="8" fill="#BB4A18"/>
+<text x="461.894" y="316.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#BB4A18">3.48</text>
+<text x="24.000" y="346.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#36506A">2022</text>
+<text x="645.000" y="346.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#36506A">247</text>
+<polyline points="364.356,342.000 408.668,342.000" stroke="#9AAFC0" stroke-width="2" fill="none"/>
+<circle cx="364.356" cy="342.000" r="4" fill="#065F9D"/>
+<text x="354.356" y="346.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#065F9D">2.35</text>
+<rect x="404.668" y="338.000" width="8" height="8" fill="#BB4A18"/>
+<text x="418.668" y="346.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#BB4A18">2.92</text>
+<polyline points="24.000,387.000 696.000,387.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="24.000" y="408.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start" fill="#53697B">Compatible sides only. Both Heston estimates coincide at two decimals. The two panels have different coverage.</text>
+</svg>

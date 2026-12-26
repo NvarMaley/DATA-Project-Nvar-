@@ -34,8 +34,8 @@ See the [scope and interpretation rules](SCOPE.md).
 - [ ] 17 · Confirm after the freeze. Measure ten-day portfolio risk at 97.5% using matched scenarios, nested reference repricing and uncertainty checks.
 - [x] 20b · [Market regimes](notebooks/20b_regimes.ipynb) using lagged VIX.
 - [x] 21 · [Grouped SHAP](notebooks/21_shapley.ipynb) for network errors and background sensitivity.
-- [ ] 22 · Audit leakage, paired uncertainty, numerical error, selection and coverage.
-- [ ] 23 · Generate submission tables and figures from the verified evidence.
+- [ ] 22 · [Audit](notebooks/22_audit.ipynb) completed for development and synthetic tests. Extend to the reserved market and confirmation results.
+- [ ] 23 · [Tables and figures](notebooks/23_exhibits.ipynb) generated for development and synthetic tests. Add final market and simulation results.
 - [ ] 25 · Verify a clean GitHub checkout, offline replay and documented full rebuild routes.
 - [ ] 24 and 26 · Author responsibilities include the English SIAM paper, tool disclosure, presentation and submission.
 

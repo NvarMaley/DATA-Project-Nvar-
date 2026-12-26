@@ -16,6 +16,7 @@ Use the **submission** branch. The [study scope](SCOPE.md) defines the primary c
 | Does it meet both accuracy targets? | [Freeze and exposure audit](notebooks/14_freeze.ipynb), [held-out accuracy](notebooks/14_synthetic.ipynb) |
 | Does substitution change economic outcomes? | [Validation market fit](notebooks/15_market.ipynb), [hedging](notebooks/16_hedging.ipynb), [repricing risk](notebooks/17_nested.ipynb) |
 | Where are errors concentrated? | [Financial restrictions](notebooks/14_validation.ipynb), [lagged market regimes](notebooks/20b_regimes.ipynb), [grouped SHAP](notebooks/21_shapley.ipynb) |
+| How were results checked? | [Bias and uncertainty audit](notebooks/22_audit.ipynb), [figures and estimates](notebooks/23_exhibits.ipynb) |
 
 The selected network missed the joint accuracy target on 19,200 held-out synthetic sides. Mean absolute price error was 1.293 points at spot 2,500, above the 1-point threshold. Delta MAE was 0.00604, below 0.01. Its inference advantage depends on workload. These results do not establish equivalence, faster calibration or lower realised risk.
 
@@ -68,6 +69,6 @@ Run the following after the base hedge calculation. Rebalancing stays daily as t
 
 ## Order of execution
 
-The default replay is **00, 01, 02, 04, 03, 05, 06, 07, 08, 09, 10, 11, 14 validation, 14 freeze, 14 synthetic, 15, 16, 17, 20b, 21**. Notebook 04 precedes 03 because the limited settlement match informs contract identifiers. Numbering preserves study identifiers. Only the linked [checklist](PROJECT_CHECKLIST.md) defines the submission.
+The default replay is **00, 01, 02, 04, 03, 05, 06, 07, 08, 09, 10, 11, 14 validation, 14 freeze, 14 synthetic, 15, 16, 17, 20b, 21, 22, 23**. Notebook 04 precedes 03 because the limited settlement match informs contract identifiers. Numbering preserves study identifiers. Only the linked [checklist](PROJECT_CHECKLIST.md) defines the submission.
 
 For a raw-data reproduction start from a fresh working directory. Rebuild quotes in 02, run the settlement check in 04, then run `./python.sh scripts/forward03.py --rebuild`. The panel check must pass before continuing. Run the IV reconstruction in 05. The packaged panels used by 09 are compared with the regenerated panels before the optional recalibration. The historical and held-out routes use separate output directories. Do not overwrite a published result with a new numerical run.

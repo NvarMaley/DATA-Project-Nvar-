@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="370" viewBox="0 0 720 370" role="img"><title>Batch composition changes the inference speedup</title><desc>Median paired CPU time ratio for price requests. A value of 10 means the solver takes ten times as long.</desc><rect width="100%" height="100%" fill="white"/>
+<text x="24.000" y="24.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#065F9D">02   /   VALIDATION BENCHMARK</text>
+<text x="24.000" y="53.000" font-family="Helvetica,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#132D43">Batch composition changes the inference speedup</text>
+<text x="24.000" y="75.000" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#36506A">Median paired CPU time ratio for price requests. A value of 10 means the solver takes ten times as long.</text>
+<polyline points="24.000,90.000 696.000,90.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<circle cx="29.000" cy="109.000" r="4" fill="#065F9D"/>
+<text x="40.000" y="113.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#132D43">Optimised Heston / MLP</text>
+<rect x="271.000" y="105.000" width="8" height="8" fill="#007763"/>
+<text x="286.000" y="113.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#132D43">Classical Heston / MLP</text>
+<text x="24.000" y="142.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#132D43">Sides</text>
+<text x="103.000" y="142.000" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#132D43">Different option states</text>
+<polyline points="103.000,151.000 103.000,305.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="103.000" y="322.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#53697B">0x</text>
+<polyline points="163.500,151.000 163.500,305.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="163.500" y="322.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#53697B">25x</text>
+<polyline points="224.000,151.000 224.000,305.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="224.000" y="322.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#53697B">50x</text>
+<polyline points="284.500,151.000 284.500,305.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="284.500" y="322.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#53697B">75x</text>
+<polyline points="345.000,151.000 345.000,305.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="345.000" y="322.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#53697B">100x</text>
+<text x="24.000" y="175.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#132D43">1</text>
+<polyline points="111.818,163.000 112.450,163.000" stroke="#065F9D" stroke-width="2" fill="none"/>
+<circle cx="112.263" cy="163.000" r="3.4" fill="#065F9D"/>
+<text x="119.450" y="166.500" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#065F9D">3.8</text>
+<polyline points="107.007,179.000 107.458,179.000" stroke="#007763" stroke-width="2" fill="none"/>
+<rect x="103.753" y="175.600" width="6.8" height="6.8" fill="#007763"/>
+<text x="114.458" y="182.500" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#007763">1.7</text>
+<text x="24.000" y="214.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#132D43">64</text>
+<polyline points="224.805,202.000 237.281,202.000" stroke="#065F9D" stroke-width="2" fill="none"/>
+<circle cx="233.150" cy="202.000" r="3.4" fill="#065F9D"/>
+<text x="244.281" y="205.500" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#065F9D">53.8</text>
+<polyline points="168.079,218.000 176.373,218.000" stroke="#007763" stroke-width="2" fill="none"/>
+<rect x="169.282" y="214.600" width="6.8" height="6.8" fill="#007763"/>
+<text x="183.373" y="221.500" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#007763">28.8</text>
+<text x="24.000" y="253.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#132D43">1,024</text>
+<polyline points="314.417,241.000 321.333,241.000" stroke="#065F9D" stroke-width="2" fill="none"/>
+<circle cx="316.566" cy="241.000" r="3.4" fill="#065F9D"/>
+<text x="328.333" y="244.500" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#065F9D">88.3</text>
+<polyline points="215.256,257.000 218.153,257.000" stroke="#007763" stroke-width="2" fill="none"/>
+<rect x="213.555" y="253.600" width="6.8" height="6.8" fill="#007763"/>
+<text x="225.153" y="260.500" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#007763">47.1</text>
+<text x="24.000" y="292.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#132D43">4,096</text>
+<polyline points="327.936,280.000 330.030,280.000" stroke="#065F9D" stroke-width="2" fill="none"/>
+<circle cx="329.499" cy="280.000" r="3.4" fill="#065F9D"/>
+<text x="337.030" y="283.500" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#065F9D">93.6</text>
+<polyline points="223.349,296.000 227.733,296.000" stroke="#007763" stroke-width="2" fill="none"/>
+<rect x="221.925" y="292.600" width="6.8" height="6.8" fill="#007763"/>
+<text x="234.733" y="299.500" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#007763">50.5</text>
+<text x="420.000" y="142.000" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#132D43">One shared surface</text>
+<polyline points="420.000,151.000 420.000,305.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="420.000" y="322.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#53697B">0x</text>
+<polyline points="480.500,151.000 480.500,305.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="480.500" y="322.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#53697B">25x</text>
+<polyline points="541.000,151.000 541.000,305.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="541.000" y="322.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#53697B">50x</text>
+<polyline points="601.500,151.000 601.500,305.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="601.500" y="322.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#53697B">75x</text>
+<polyline points="662.000,151.000 662.000,305.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="662.000" y="322.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#53697B">100x</text>
+<polyline points="428.522,163.000 429.638,163.000" stroke="#065F9D" stroke-width="2" fill="none"/>
+<circle cx="429.057" cy="163.000" r="3.4" fill="#065F9D"/>
+<text x="436.638" y="166.500" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#065F9D">3.7</text>
+<polyline points="424.051,179.000 424.361,179.000" stroke="#007763" stroke-width="2" fill="none"/>
+<rect x="420.804" y="175.600" width="6.8" height="6.8" fill="#007763"/>
+<text x="431.361" y="182.500" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#007763">1.7</text>
+<polyline points="432.333,202.000 433.170,202.000" stroke="#065F9D" stroke-width="2" fill="none"/>
+<circle cx="432.959" cy="202.000" r="3.4" fill="#065F9D"/>
+<text x="440.170" y="205.500" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#065F9D">5.4</text>
+<polyline points="479.583,218.000 483.005,218.000" stroke="#007763" stroke-width="2" fill="none"/>
+<rect x="478.558" y="214.600" width="6.8" height="6.8" fill="#007763"/>
+<text x="490.005" y="221.500" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#007763">25.6</text>
+<polyline points="437.383,241.000 438.303,241.000" stroke="#065F9D" stroke-width="2" fill="none"/>
+<circle cx="437.798" cy="241.000" r="3.4" fill="#065F9D"/>
+<text x="445.303" y="244.500" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#065F9D">7.4</text>
+<polyline points="505.119,257.000 509.093,257.000" stroke="#007763" stroke-width="2" fill="none"/>
+<rect x="503.832" y="253.600" width="6.8" height="6.8" fill="#007763"/>
+<text x="516.093" y="260.500" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#007763">36.0</text>
+<polyline points="436.406,280.000 439.828,280.000" stroke="#065F9D" stroke-width="2" fill="none"/>
+<circle cx="438.943" cy="280.000" r="3.4" fill="#065F9D"/>
+<text x="446.828" y="283.500" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#065F9D">7.8</text>
+<polyline points="495.915,296.000 506.415,296.000" stroke="#007763" stroke-width="2" fill="none"/>
+<rect x="493.348" y="292.600" width="6.8" height="6.8" fill="#007763"/>
+<text x="513.415" y="299.500" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="start" fill="#007763">31.7</text>
+<polyline points="24.000,336.000 696.000,336.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="24.000" y="357.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start" fill="#53697B">One Linux CPU thread. Five warmups and 20 rotations. Whiskers show paired 95% intervals. Training excluded.</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="373" viewBox="0 0 720 373" role="img"><title>The tail-loss difference depends on the position</title><desc>MLP minus optimised Heston expected shortfall in USD. Negative values mean lower estimated tail losses.</desc><rect width="100%" height="100%" fill="white"/>
+<text x="24.000" y="24.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#065F9D">04   /   DEVELOPMENT SIMULATION   /   ONE CALIBRATION</text>
+<text x="24.000" y="53.000" font-family="Helvetica,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#132D43">The tail-loss difference depends on the position</text>
+<text x="24.000" y="75.000" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#36506A">MLP minus optimised Heston expected shortfall in USD. Negative values mean lower estimated tail losses.</text>
+<polyline points="24.000,90.000 696.000,90.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="24.000" y="119.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#132D43">Position and horizon</text>
+<text x="249.000" y="119.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#132D43">Paired 95% interval</text>
+<text x="555.000" y="119.000" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#132D43">Gap and interval</text>
+<polyline points="263.353,133.000 263.353,288.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="263.353" y="304.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#53697B">-300</text>
+<polyline points="332.059,133.000 332.059,288.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="332.059" y="304.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#53697B">-200</text>
+<polyline points="400.765,133.000 400.765,288.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="400.765" y="304.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#53697B">-100</text>
+<polyline points="469.471,133.000 469.471,288.000" stroke="#132D43" stroke-width="1.2" fill="none"/>
+<text x="469.471" y="304.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#53697B">0</text>
+<text x="24.000" y="154.000" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#132D43">Daily hedge, 30 days</text>
+<text x="24.000" y="171.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start" fill="#53697B">ES 95%    /    1 bp fee</text>
+<polyline points="293.187,156.000 322.752,156.000" stroke="#065F9D" stroke-width="2" fill="none"/>
+<polyline points="293.187,150.000 293.187,162.000" stroke="#065F9D" stroke-width="1.5" fill="none"/>
+<polyline points="322.752,150.000 322.752,162.000" stroke="#065F9D" stroke-width="1.5" fill="none"/>
+<circle cx="307.858" cy="156.000" r="4" fill="#065F9D"/>
+<text x="555.000" y="154.000" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#065F9D">-235.22</text>
+<text x="555.000" y="171.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start" fill="#53697B">[-256.58, -213.55]</text>
+<text x="24.000" y="210.000" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#132D43">Static ATM call, 10 days</text>
+<text x="24.000" y="227.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start" fill="#53697B">ES 97.5%    /    1 call</text>
+<polyline points="468.982,212.000 495.890,212.000" stroke="#007763" stroke-width="2" fill="none"/>
+<polyline points="468.982,206.000 468.982,218.000" stroke="#007763" stroke-width="1.5" fill="none"/>
+<polyline points="495.890,206.000 495.890,218.000" stroke="#007763" stroke-width="1.5" fill="none"/>
+<rect x="478.638" y="208.000" width="8" height="8" fill="#007763"/>
+<text x="555.000" y="210.000" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#007763">+19.17</text>
+<text x="555.000" y="227.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start" fill="#53697B">[-0.71, +38.45]</text>
+<text x="24.000" y="266.000" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#132D43">Static ladder, 10 days</text>
+<text x="24.000" y="283.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start" fill="#53697B">ES 97.5%    /    3 calls</text>
+<polyline points="250.636,268.000 268.009,268.000" stroke="#007763" stroke-width="2" fill="none"/>
+<polyline points="250.636,262.000 250.636,274.000" stroke="#007763" stroke-width="1.5" fill="none"/>
+<polyline points="268.009,262.000 268.009,274.000" stroke="#007763" stroke-width="1.5" fill="none"/>
+<rect x="255.408" y="264.000" width="8" height="8" fill="#007763"/>
+<text x="555.000" y="266.000" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#007763">-305.74</text>
+<text x="555.000" y="283.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start" fill="#53697B">[-318.51, -293.22]</text>
+<text x="24.000" y="328.000" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#132D43">Mean loss on the daily hedge rose by USD 7.56 despite the lower ES estimate.</text>
+<polyline points="24.000,339.000 696.000,339.000" stroke="#D6DFE6" stroke-width="1" fill="none"/>
+<text x="24.000" y="360.000" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start" fill="#53697B">Paired path bootstrap, 2,000 draws. The hedge uses 29,997 matched paths and the static books use 30,000.</text>
+</svg>
