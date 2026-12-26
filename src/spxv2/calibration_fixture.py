@@ -3,6 +3,7 @@ import numpy as np
 import pandas as pd
 from .calibration import STARTS, contracts, fit, prices
 from .heston_scalar import ScalarCompiler
+from .heston_cases import BASE
 
 
 def invented_panel(compiler):
@@ -22,6 +23,7 @@ def invented_panel(compiler):
 
 
 def demonstration():
+    BASE.mkdir(parents=True,exist_ok=True)
     compiler=ScalarCompiler()
     sample=invented_panel(compiler)
     fitrows=sample[sample.role=='fit'].copy()

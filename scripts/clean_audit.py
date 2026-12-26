@@ -37,11 +37,12 @@ def review():
             raise RuntimeError('Expected a checkout without private inputs or caches')
         results={}
         for name,cmd in [('manifest',['./python.sh','scripts/verify_evidence.py']),
-                         ('public09',[sys.executable,'-I','scripts/review09.py'])]:
+                         ('public09',[sys.executable,'-I','scripts/review09.py']),
+                         ('review09',['./python.sh','scripts/run_review.py','09_calibration'])]:
             results[name]=run(checkout,cmd,env,90)
             print(name,results[name],flush=True)
         plan=json.loads((checkout/'config/stages.json').read_text())
-        for name in list(plan)[:10]:
+        for name in ([] if '--public' in sys.argv else list(plan)[:10]):
             results[name]=run(checkout,['./python.sh','scripts/replay.py',name],env,300)
             print(name,results[name],flush=True)
         modified=sp.check_output(['git','status','--porcelain'],cwd=checkout,text=True)
