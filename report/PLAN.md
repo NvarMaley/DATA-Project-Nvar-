@@ -4,7 +4,7 @@
 
 ## Guiding question
 
-How do machine learning approximations of the Heston model affect pricing accuracy, computational efficiency, hedging performance and portfolio risk across different market regimes?
+For European SPX options, how does approximating Heston prices with machine learning affect computation time and estimated portfolio risk, and how do pricing errors and hedging losses vary across volatility regimes?
 
 ## Primary experiment
 

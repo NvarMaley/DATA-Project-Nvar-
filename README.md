@@ -4,7 +4,9 @@
 
 ## Guiding question
 
-How do machine learning approximations of the Heston model affect pricing accuracy, computational efficiency, hedging performance and portfolio risk across different market regimes?
+For European SPX options, how does approximating Heston prices with machine learning affect computation time and estimated portfolio risk, and how do pricing errors and hedging losses vary across volatility regimes?
+
+The [CPU benchmark](notebooks/14_validation.ipynb) compares batch sizes and shared inputs. The [day-ten portfolio experiment](notebooks/17_confirmation.ipynb) fixes a single scenario law. The exploratory regime comparisons concern [pricing errors on observed quotes](notebooks/20b_regimes.ipynb) and [hedging losses on simulated paths](notebooks/17b_regimes.ipynb).
 
 ## Primary experiment
 
@@ -12,7 +14,7 @@ How much does replacing numerical Heston pricing with a faster neural network ch
 
 The [fixed evaluation protocol](config/evaluation.json) compares the supervised multilayer perceptron (MLP) with guarded numerical Heston. The null hypothesis is zero change in the 95% Expected Shortfall of daily hedging losses on one short call. A negative difference favours the MLP. Classical Heston is the scalar numerical reference. The 99% estimate checks sensitivity. Repricing a portfolio after ten days at 97.5% measures a separate risk.
 
-The MLP was faster on large batches and less accurate against 2023 SPX midpoints. On 29,603 matched paths its delta reduced simulated ES95 by USD 240.60 per contract. In the exploratory study across 30 additional calibrations, the sign varied at high volatility. The covariance hedge had lower ES95 than the MLP on every selected date. The studies below distinguish valuation, calibration and trading decisions. They cannot support a single ranking of all methods.
+For 1,024 mixed contracts, the guarded calculation used 60.31 times the CPU time of the MLP for prices and deltas. At the same parameters the network was less accurate against 2023 SPX midpoints. On 29,603 matched paths its delta reduced simulated ES95 by USD 240.60 per contract. In the exploratory study across 30 additional calibrations, the sign varied at high volatility. The covariance hedge had lower ES95 than the MLP on every selected date. A smaller day-ten risk estimate can reflect an undervalued liability. The studies below distinguish valuation, calibration and trading decisions. They cannot support a single ranking of all methods.
 
 ## Start here
 
@@ -41,7 +43,7 @@ The selected network missed the joint accuracy target on 19,200 held-out synthet
 
 The synthetic test bootstrap resamples all 16 strike and maturity cells of a parameter group together, preserving paired calls and puts. The 600 test groups come from one partition of a shared Latin hypercube design. The intervals describe sensitivity to group composition for this fitted model. They do not capture variability from regenerating the entire design or retraining the network.
 
-The [study scope](SCOPE.md) maps the broader question to the [fixed G1 comparison](config/evaluation.json). The other studies are exploratory. Follow the [checklist](PROJECT_CHECKLIST.md) for current coverage. The dated plans are preserved with their original annotations so the calculations remain verifiable. [Chapter 00](notebooks/00_protocol.ipynb) records which outcomes were visible and how the analyses are separated. The reading order starts with results for review. A fresh reconstruction follows the chronological training, validation and evaluation instructions in chapter 25.
+The [original scope](SCOPE.md) is a dated part of the [G1 record](evidence/G1/release.json). Its exclusions describe the initial test. The [evaluation protocol](config/evaluation.json) fixes that comparison. The present study includes exploratory analyses with different outcomes and samples. Follow the [checklist](PROJECT_CHECKLIST.md) for current coverage. The dated plans are preserved with their original annotations so the calculations remain verifiable. [Chapter 00](notebooks/00_protocol.ipynb) records which outcomes were visible and how the analyses are separated. The reading order starts with results for review. A fresh reconstruction follows the chronological training, validation and evaluation instructions in chapter 25.
 
 **How to read the study plans.** X03 is a template for the analyses that explicitly invoke it. Each study plan identifies which parts apply. For example, the mixture analysis invokes the gap rule. The chapter 17 controls and chapters 18a–b report pointwise intervals. Chapter 18c also reports pointwise intervals, but adjusts the 144 fixed-date ES95 tests together using Holm’s method. Match observations and disclose exclusions. For market data, compare equal-session and quote-weighted estimates, report annual results and lag-one dependence, and resample paired observations in 2,000 moving-block replicates within each year. Use five-session blocks with ten and twenty as sensitivity checks. Do not bridge gaps in the session calendar. Report short segments and withhold inference when support is insufficient. The plan calls for 95% intervals and raw and Holm-adjusted tests within each endpoint family. For simulations, preserve groups within seeds, rerank each loss tail and check extrapolation. A non-significant difference cannot establish equivalence.
 

@@ -4,13 +4,13 @@ A checked item requires evidence in the submission folder. Computations performe
 
 ## Guiding question
 
-How do machine learning approximations of the Heston model affect pricing accuracy, computational efficiency, hedging performance and portfolio risk across different market regimes?
+For European SPX options, how does approximating Heston prices with machine learning affect computation time and estimated portfolio risk, and how do pricing errors and hedging losses vary across volatility regimes?
 
 ## Primary experiment
 
 How much does replacing numerical Heston pricing with a faster neural network change delta-hedging losses and Expected Shortfall for European SPX options?
 
-The null hypothesis is zero difference in ES95 between the MLP and guarded Heston daily hedges. The [evaluation protocol](config/evaluation.json) defines the primary comparison. The [scope](SCOPE.md) separates the exploratory analyses by task.
+The null hypothesis is zero difference in ES95 between the MLP and guarded Heston daily hedges. The [evaluation protocol](config/evaluation.json) defines the primary comparison. The [original scope](SCOPE.md) records the G1 design. The [study guide](notebooks/00_study.ipynb) links the exploratory studies by outcome.
 
 ## Evidence in reading order
 
@@ -39,10 +39,10 @@ The [data guide](SOURCES.md) distinguishes included inputs, frozen extracts and 
 - [x] 15 · Check the fixed-parameter MAE gap with 40-session blocks and Bartlett HAC intervals, both with and without January.
 - Optional 16 pilot · Run `./python.sh scripts/hedge16.py --count 32` to inspect matched counts and the three cash discrepancies. The pilot has no separate archived result. The full ledger supplies the accounting evidence.
 - [x] 16 · [Development hedge ledger](notebooks/16_hedging.ipynb) and paired 95% interval. Check 30, 60 and 120 simulation steps.
-- [x] 16 · [Confirm separately after the freeze](notebooks/17_confirmation.ipynb). Compare matched self-financing hedges, transaction costs and net losses. Primary endpoint is the paired change in 95% Expected Shortfall. Report the 99% sensitivity. Compare mean MLP minus classical losses on matched paths (−USD 0.64) and all paths (+USD 2.33). Report how often the hedge extrapolates. Both paired mean intervals include zero.
-- [x] 16 · Inspect signed positions by maturity and spot, symmetric shifts, stream-level ES95, paired gross means and the [optional rejection audit](scripts/review_rejections.py).
+- [x] 17 · [Primary daily hedge after the freeze](notebooks/17_confirmation.ipynb). Compare 29,603 matched daily hedges, transaction costs and net losses. The other 397 paths have rejected guarded decisions. Bound the empirical ES95 gap on all 30,000 paths. Primary endpoint is the paired change in 95% Expected Shortfall. Report the 99% sensitivity. Compare mean MLP minus classical losses on matched paths (−USD 0.64) and all paths (+USD 2.33). Report how often the hedge extrapolates. Both paired mean intervals include zero.
+- [x] 17 · Inspect signed positions by maturity and spot, symmetric shifts, stream-level ES95, paired gross means and the [optional rejection audit](scripts/review_rejections.py).
 - [x] 17 · [Development simulation](notebooks/17_nested.ipynb) with two independent nested replications.
-- [x] 17 · [Confirm after the freeze](notebooks/17_confirmation.ipynb). Measure ten-day portfolio risk at 97.5% using matched scenarios, nested reference repricing and uncertainty checks. Bound the empirical ES95 gap on all 30,000 confirmation paths with the 397 rejected numerical losses left unknown.
+- [x] 17 · [Separate static portfolio comparison](notebooks/17_confirmation.ipynb). Measure ten-day portfolio risk at 97.5% using matched scenarios, nested reference repricing and uncertainty checks.
 - [x] 17 · [Grid and exposure checks](notebooks/17_controls.ipynb), R17.1–R17.4. Reconcile 120 blocks on 30,000 paths, compare 30/60/120 steps at fixed daily trading times, retain both variance bumps, account for missing decisions and compute 2,000 paired resamples within streams.
 - [x] 17b · [Compare matched hedge losses](notebooks/17b_regimes.ipynb) under 30 historical calibrations following [protocol 17b.1–17b.10](extensions/plans/17b.md). Preserve group counts, failures, selection rules and all 3,600 blocks. Interpret sign changes on common paths. Verify 60 fit receipts, 900,000 paths, the independent cash account, paired resampling and both variance bumps. Report high-VIX sensitivity to omitting 2011 separately from simulation uncertainty.
 - [x] 18a and 18b · [Sequence models](notebooks/18a_lstm.ipynb) and [learned policies](notebooks/18b_policy.ipynb). Preserve the paired mask, validation selection and seed sensitivity.

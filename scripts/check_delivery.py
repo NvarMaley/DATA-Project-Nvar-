@@ -4,10 +4,14 @@ from hashlib import sha256, file_digest
 import json
 import re
 import ast
+import sys
 import numpy as np
 import nbformat
 
 root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root/'src'))
+from spxv2.hedge_review import upper_mean
+
 # Verify published artifacts even when reviewing a downloaded archive without Git.
 manifest=json.loads((root/'config/evidence_sha256.json').read_text())
 if not manifest:
@@ -20,6 +24,36 @@ for name,expected in manifest.items():
         if file_digest(stream,'sha256').hexdigest()!=expected:
             raise ValueError('Changed evidence '+name)
 print('Verified',len(manifest),'published evidence files')
+# Source identity is independent of notebook integrity. A prose-only edit to
+# the archived scope also invalidates the release. Do not update the freeze.
+release = json.loads((root/'evidence/G1/release.json').read_text())
+for name, expected in release['files'].items():
+    path = root/name
+    if not path.resolve().is_relative_to(root) or path.is_symlink():
+        raise ValueError('Unexpected G1 path '+name)
+    with path.open('rb') as stream:
+        if file_digest(stream, 'sha256').hexdigest() != expected:
+            raise ValueError('Changed after G1 freeze: '+name)
+print('Verified', len(release['files']), 'original G1 files')
+
+plan = json.loads((root/'config/evaluation.json').read_text())
+primary = plan['research_question']
+guide = (root/'README.md').read_text().split('## Guiding question\n', 1)[1].strip().splitlines()[0]
+if (not guide.endswith('?') or guide == primary
+        or primary not in (root/'SCOPE.md').read_text()
+        or primary not in (root/'notebooks/17_confirmation.ipynb').read_text()):
+    raise ValueError('Missing broader study question')
+for name in ('README.md', 'PROJECT_CHECKLIST.md', 'report/PLAN.md', 'report/paper.tex',
+             'notebooks/00_study.ipynb', 'notebooks/00_protocol.ipynb',
+             'notebooks/23_exhibits.ipynb'):
+    content = (root/name).read_text()
+    if name.endswith('.ipynb'):
+        content = '\n'.join(c.source for c in nbformat.read(root/name, 4).cells
+                            if c.cell_type == 'markdown')
+    if not 0 <= content.find(guide) < content.find(primary):
+        raise ValueError('Study framing differs from the guide or G1 in '+name)
+print('Verified guiding question and primary experiment across paper and study guides')
+
 links = '\n'.join((root/name).read_text() for name in ('PROJECT_CHECKLIST.md','README.md','SOURCES.md'))
 for target in re.findall(r'\]\(([^)]+)\)', links):
     if target.startswith(('https://','http://','#')):
@@ -129,4 +163,23 @@ with np.load(root/'evidence/hedge16.npz', allow_pickle=False) as hedge:
     coverage = np.isfinite(losses).all(axis=0).sum(axis=-1)
     if not np.array_equal(coverage, [[29997, 29997], [30000, 30000]]):
         raise ValueError('Unexpected matched coverage by hedge schedule and fee')
-print('Verified 30,000 hedge paths, three rejections and matched coverage')
+print('Development hedge: 29,997 of 30,000 matched daily paths, three rejections')
+
+# The confirmation study uses new streams and a different fitted law.
+with np.load(root/'evidence/confirmation/hedge16.npz', allow_pickle=False) as archive:
+    rule = plan['confirmation']
+    daily = archive['losses'][:, 0, 1]  # methods × paths, daily rebalancing, 1 bp
+    if not np.array_equal(archive['seeds'], np.repeat(rule['hedging_seeds'], 10000)):
+        raise ValueError('Wrong confirmation streams')
+    keep = np.isfinite(daily).all(axis=0)
+    rejected = archive['rejected']
+    if (daily.shape != (3, rule['paths']) or keep.sum() != 29603
+            or rejected.shape != (427, 3) or not np.all(rejected[:, 0] == 1)
+            or not np.array_equal(np.unique(rejected[:, 1]), np.flatnonzero(~keep))):
+        raise ValueError('Unexpected confirmation sample or hedge failures')
+    guarded, mlp = daily[1:, keep]
+    gap = upper_mean(mlp, .95) - upper_mean(guarded, .95)
+    if not np.isclose(gap, -240.597972, atol=1e-6, rtol=0):
+        raise ValueError('Unexpected daily ES95 contrast')
+    print(f'Confirmation hedge: {keep.sum():,} of {len(keep):,} matched daily paths, '
+          f'MLP minus guarded ES95 {gap:.2f} USD')
