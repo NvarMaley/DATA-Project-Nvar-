@@ -2,11 +2,15 @@
 
 A checked item requires evidence in the submission folder. Computations performed elsewhere remain pending here until their evidence is included and checked.
 
-## Research question
+## Guiding question
+
+How do machine learning approximations of the Heston model affect pricing accuracy, computational efficiency, hedging performance and portfolio risk across different market regimes?
+
+## Primary experiment
 
 How much does replacing numerical Heston pricing with a faster neural network change delta-hedging losses and Expected Shortfall for European SPX options?
 
-See the [scope and interpretation rules](SCOPE.md).
+The null hypothesis is zero difference in ES95 between the MLP and guarded Heston daily hedges. The [evaluation protocol](config/evaluation.json) defines the primary comparison. The [scope](SCOPE.md) separates the exploratory analyses by task.
 
 ## Evidence in reading order
 
@@ -58,8 +62,9 @@ The [data guide](SOURCES.md) distinguishes included inputs, frozen extracts and 
 
 ## Author and submission checks
 
-- [ ] 24 · Complete the English SIAM paper following the [article plan](report/PLAN.md). Aim for ten pages with at least eight excluding references. Verify that each table and figure can be generated from the repository.
-- [ ] 24 · Include the final appendix naming all AI tools and their purposes. Identify any reused material at the point of use and document applicable sources and licences.
+- [x] 24 · [English SIAM paper](report/paper.pdf). Ten pages including references. The [source guide](report/PLAN.md) maps the three tables and two figures to their inputs. Section 9 of [notebook 23](notebooks/23_exhibits.ipynb) verifies the regenerated exhibits.
+- [x] 24 · Appendix A identifies OpenAI ChatGPT and Codex, Anthropic Claude and their respective roles in the research, code, checks and manuscript. The [article source](report/paper.tex) identifies the SIAM typesetting tools.
+- [ ] 24 · Author review. Read the final text, confirm the tool declaration is complete for the materials being submitted and verify any subsequent edits against the evidence.
 - [ ] 26 · Include the approximately 15-minute individual presentation or, if too large for GitHub, a working link. Verify anonymous access to the recording and the PDF.
 - [ ] 26 · Verify the registered full name on the GitHub profile and public access to the exact submission commit. Repeat the clean check after packaging. Keep the submitted history and repository available until grading is final.
 - [ ] 26 · Email the teaching assistant by 27 December 2026 at 23:59 Zurich time. Use the subject “ADA 2026 submission — Lastname Firstname” and include the repository URL and the full 40-character commit SHA.

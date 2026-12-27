@@ -1,8 +1,18 @@
-# SPX option hedging and tail losses
+# SPX options · Neural pricing, hedging and portfolio risk
 
-**How much does replacing numerical Heston pricing with a faster neural network change delta-hedging losses and Expected Shortfall for European SPX options?**
+[Read the paper (PDF)](report/paper.pdf) · [Recreate its tables and figures](report/PLAN.md) · [Study guide](notebooks/00_study.ipynb) · [Research protocol](notebooks/00_protocol.ipynb)
 
-We compare classical Heston, optimised numerical Heston and a supervised MLP. The central question is whether pricing and delta errors matter for a hedged portfolio. The primary comparison measures the change in Expected Shortfall of hedging losses at 95%. The 99% estimate checks sensitivity. Ten-day portfolio risk at 97.5% is a separate outcome.
+## Guiding question
+
+How do machine learning approximations of the Heston model affect pricing accuracy, computational efficiency, hedging performance and portfolio risk across different market regimes?
+
+## Primary experiment
+
+How much does replacing numerical Heston pricing with a faster neural network change delta-hedging losses and Expected Shortfall for European SPX options?
+
+The [fixed evaluation protocol](config/evaluation.json) compares the supervised multilayer perceptron (MLP) with guarded numerical Heston. The null hypothesis is zero change in the 95% Expected Shortfall of daily hedging losses on one short call. A negative difference favours the MLP. Classical Heston is the scalar numerical reference. The 99% estimate checks sensitivity. Repricing a portfolio after ten days at 97.5% measures a separate risk.
+
+The MLP was faster on large batches and less accurate against 2023 SPX midpoints. On 29,603 matched paths its delta reduced simulated ES95 by USD 240.60 per contract. In the exploratory study across 30 additional calibrations, the sign varied at high volatility. The covariance hedge had lower ES95 than the MLP on every selected date. The studies below distinguish valuation, calibration and trading decisions. They cannot support a single ranking of all methods.
 
 ## Start here
 
@@ -31,7 +41,7 @@ The selected network missed the joint accuracy target on 19,200 held-out synthet
 
 The synthetic test bootstrap resamples all 16 strike and maturity cells of a parameter group together, preserving paired calls and puts. The 600 test groups come from one partition of a shared Latin hypercube design. The intervals describe sensitivity to group composition for this fitted model. They do not capture variability from regenerating the entire design or retraining the network.
 
-The [G1 scope](SCOPE.md) is the historical protocol for the primary comparison. Its original scope restrictions apply to that comparison. The other studies are exploratory. Follow the [checklist](PROJECT_CHECKLIST.md) for current coverage. The dated plans are preserved with their original annotations so the calculations remain verifiable. [Chapter 00](notebooks/00_protocol.ipynb) records which outcomes were visible and how the analyses are separated. The reading order starts with results for review. A fresh reconstruction follows the chronological training, validation and evaluation instructions in chapter 25.
+The [study scope](SCOPE.md) maps the broader question to the [fixed G1 comparison](config/evaluation.json). The other studies are exploratory. Follow the [checklist](PROJECT_CHECKLIST.md) for current coverage. The dated plans are preserved with their original annotations so the calculations remain verifiable. [Chapter 00](notebooks/00_protocol.ipynb) records which outcomes were visible and how the analyses are separated. The reading order starts with results for review. A fresh reconstruction follows the chronological training, validation and evaluation instructions in chapter 25.
 
 **How to read the study plans.** X03 is a template for the analyses that explicitly invoke it. Each study plan identifies which parts apply. For example, the mixture analysis invokes the gap rule. The chapter 17 controls and chapters 18a–b report pointwise intervals. Chapter 18c also reports pointwise intervals, but adjusts the 144 fixed-date ES95 tests together using Holm’s method. Match observations and disclose exclusions. For market data, compare equal-session and quote-weighted estimates, report annual results and lag-one dependence, and resample paired observations in 2,000 moving-block replicates within each year. Use five-session blocks with ten and twenty as sensitivity checks. Do not bridge gaps in the session calendar. Report short segments and withhold inference when support is insufficient. The plan calls for 95% intervals and raw and Holm-adjusted tests within each endpoint family. For simulations, preserve groups within seeds, rerank each loss tail and check extrapolation. A non-significant difference cannot establish equivalence.
 
@@ -121,11 +131,11 @@ Full reconstruction uses a POSIX shell, a filesystem supporting symbolic and har
 
 ## Evidence, attribution and writing
 
-Run `./python.sh scripts/check_delivery.py` to check the manifest, notebook links and saved evidence. The [article plan](report/PLAN.md) follows the course order. The main analysis uses a single baseline calibration specification. C04 varies calibration choices separately. It cannot change the primary comparison.
+Run `./python.sh scripts/check_delivery.py` to check the manifest, notebook links and saved evidence. The [article](report/paper.pdf) follows the course order. Section 9 of [notebook 23](notebooks/23_exhibits.ipynb) rebuilds the three tables and two figures from the saved numerical evidence. The [build guide](report/PLAN.md) lists the input files and optional typesetting commands. The main analysis uses a single baseline calibration specification. C04 varies calibration choices separately. It cannot change the primary comparison.
 
 The [19 fitted models](evidence/mlp/checksums.json) are scientific outputs. Each contains the final retained parameters for one trial, the feature transformation, configuration and training history. Notebook 11 uses them to compare validation performance and independently recover the selected trial. They contain no optimiser state for resuming training. The two PINN appendices also retain the selected coefficients and diagnostics for each of their 465 fits. Each fit enters the paired comparison or its controls. These archives allow verification of the predictions and derivatives without fitting new networks.
 
-**Tool disclosure for the technical work.** OpenAI Codex assisted with planning, implementation, execution, documentation and verification. This includes the archived Monte Carlo checks in `src/spxv2/mc_audit.py`, the launcher `python.sh`, the Python and C++ numerical code, notebook explanations, tests, shell launchers, data processing, synthetic design, cloud job coordination and result aggregation. Codex subagents reviewed dependencies, numerical results, statistical comparisons and reproduction instructions. They are instances of the same tool. Anthropic Claude reviewed selected methodological explanations and suggested the grid, covariance and missing-path checks in chapter 17. The author remains responsible for verifying and explaining the work. The paper's declaration must cover every tool actually used and the purpose of each, including assistance during writing and presentation preparation.
+**Tool disclosure.** OpenAI Codex assisted with planning, implementation, execution, documentation and verification. This includes the archived Monte Carlo checks in `src/spxv2/mc_audit.py`, the launcher `python.sh`, the Python and C++ numerical code, notebook explanations, tests, shell launchers, data processing, synthetic design, cloud job coordination and result aggregation. Codex subagents reviewed dependencies, numerical results, statistical comparisons and reproduction instructions. They are instances of the same tool. Anthropic Claude reviewed selected methodological explanations and suggested the grid, covariance and missing-path checks in chapter 17. The author remains responsible for verifying and explaining the work. OpenAI ChatGPT and Codex also produced the initial English manuscript, LaTeX source and exhibit generator. The [article](report/paper.pdf) includes the declaration in Appendix A.
 
 ## SPX market results
 

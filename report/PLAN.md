@@ -1,20 +1,59 @@
-# European SPX options · Article plan
+# Can a less accurate price produce a better hedge?
 
-1. Abstract
-   State the question, population, measured efficiency and paired loss estimates with uncertainty once verified.
-2. Introduction
-   Explain why reducing average pricing error may still change extreme hedging losses.
-3. The research question and the relevant literature
-   Relate stochastic volatility, supervised approximation and tail risk to one substitution decision.
-4. The methodology applied
-   Define the two numerical implementations, the MLP, price differentiation, cash accounting and the tail estimator. Hold the initial premium fixed for the delta experiment.
-5. The data set: its source, and how it was cleaned
-   Distinguish historical SPX quotes from synthetic surfaces. Reconcile missing sessions, contract filters and paired exclusions. Disclose previous January 2023 exposure.
-6. The implementation
-   Document calibration, group splits, selection, runtime measurement, saved artifacts and full reproduction.
-7. Results
-   Compare price and delta errors, speed, matched market residuals, paired net losses, hedge Expected Shortfall and ten-day portfolio risk. Include failures and uncertainty. Briefly contrast the equation residual with price and delta errors in exploratory appendices ANN01 and ANN02. Their target is synthetic accuracy, separate from hedging losses.
-8. Conclusion
-   State where the measured time gain is economically useful. Limit calibration claims to the baseline settings.
-9. Appendix: declaration of tools used
-   Attribute software, external material, AI tools and human review according to course requirements.
+[Read the ten-page article](paper.pdf) · [LaTeX manuscript](paper.tex) · [References](studies.bib) · [Run the notebook checks](../notebooks/23_exhibits.ipynb)
+
+## Guiding question
+
+How do machine learning approximations of the Heston model affect pricing accuracy, computational efficiency, hedging performance and portfolio risk across different market regimes?
+
+## Primary experiment
+
+How much does replacing numerical Heston pricing with a faster neural network change delta-hedging losses and Expected Shortfall for European SPX options?
+
+The [original protocol](../config/evaluation.json) fixes the network and the main hedge comparison. Its null hypothesis is a zero change in 95% Expected Shortfall on the matched daily short-call strategy. Lower marks in the separate day-ten exercise do not establish a safer hedge. The studies of alternative policies and 30 additional fitted laws are exploratory.
+
+## Trace a result
+
+The [generator](make_exhibits.py) creates LaTeX tables and vector drawings from the study records. It imports the same fractional-tail estimator used for the hedge audit. No submission figure is a screenshot.
+
+| Paper | Inputs relative to the repository root | Rebuilt file |
+|---|---|---|
+| Table 1 · CPU ratios | [Timing experiment](../evidence/time14.json) | [timing.tex](exhibits/timing.tex) |
+| Table 2 · Same-day SPX pricing | [Session summaries](../evidence/market23/summary.csv) and [block comparisons](../evidence/market23/contrasts.csv) | [market.tex](exhibits/market.tex) |
+| Table 3 · Short-call losses | [Confirmation ledger](../evidence/confirmation/hedge16.npz) and [tail estimator](../src/spxv2/hedge_review.py) | [hedge.tex](exhibits/hedge.tex) |
+| Figure 1 · 30 fitted Heston laws | [Date-level contrasts](../extensions/evidence/17b/result/contrasts.csv) | [regimes.tex](exhibits/regimes.tex) |
+| Figure 2 · Nine hedge rules | [Policy comparisons](../extensions/evidence/18c/result/contrasts.csv) | [policies.tex](exhibits/policies.tex) |
+
+The [study guide](../notebooks/00_study.ipynb) links to individual calculations. [Notebook 25](../notebooks/25_reproduction.ipynb) separates replay from fresh estimation. The [data inventory](../SOURCES.md) documents external sources. In the paper, “guarded” and the notebooks’ “optimised” refer to the same numerical implementation.
+
+## Verify without TeX
+
+From the repository root, with the [base Python environment](../requirements.txt) active, regenerate the five inputs in a separate directory. This takes seconds and needs neither retraining nor a data download.
+
+```sh
+./python.sh report/make_exhibits.py --out runs/article
+diff -ru report/exhibits runs/article
+```
+
+No differences are expected. Section 9 of notebook 23 performs the same verification in temporary storage during the standard replay.
+
+## Typeset the paper
+
+The published PDF can be read without installing TeX. For an independent build use the [SIAM journal article distribution](https://epubs.siam.org/journal-authors), release [251216](https://epubs.siam.org/pb-assets/macros/standard/siamart_251216.zip). Keep the complete unmodified distribution together, as specified in the class header. The class and BibTeX style are external typesetting dependencies. The repository contains the manuscript, bibliography, generated inputs and PDF.
+
+For Overleaf, open a new project containing the distribution and add `paper.tex`, `studies.bib` and the `exhibits` subdirectory. Select `paper.tex` as the main document and pdfLaTeX as the compiler. Use the supplied generated inputs. Overleaf does not need to execute the Python analysis.
+
+For a local build, set `SIAM_DIR` to the absolute path of the extracted distribution containing `siamart251216.cls` and `siamplain.bst`. Use a TeX Live installation with latexmk, pdfLaTeX, BibTeX, the class dependencies, amsfonts, booktabs and microtype. From the repository root run
+
+```sh
+mkdir -p runs/article-build
+cp report/paper.tex report/studies.bib runs/article-build/
+./python.sh report/make_exhibits.py --out runs/article-build/exhibits
+(
+  cd runs/article-build
+  export TEXINPUTS=".:${SIAM_DIR}//:" BSTINPUTS=".:${SIAM_DIR}//:"
+  latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
+)
+```
+
+The rebuilt PDF appears in `runs/article-build`. TeX versions, installed fonts and creation timestamps can affect PDF bytes. Compare the exhibit sources and the printed numbers. The [course requirements](https://unil-ada.github.io/materials/project/project-requirements.pdf) govern the article format and tool declaration. Appendix A identifies the generative tools used for the study and the manuscript.

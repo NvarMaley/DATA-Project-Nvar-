@@ -1,11 +1,11 @@
 {
   "notebooks": {
     "notebooks/00_protocol.ipynb": {
-      "sha256": "da3d1a337a2c9d699c4998908d3fe4249186af0afd7a4bffcbf02f05f39e1a29",
+      "sha256": "766eb5305812feeb108b89664737005bcd1639bf4c5f292959278e58eddfc32c",
       "cells": 2
     },
     "notebooks/00_study.ipynb": {
-      "sha256": "ce21aa66325c5f09bf2c0579a5df0cf42c6028196441f4bca24a6db309e9c609",
+      "sha256": "2ac0c5448784d6a20aca930599d850eeef9616b235f2f8a2078c07dc7f1bcf80",
       "cells": 2
     },
     "notebooks/01_calendar.ipynb": {
@@ -85,7 +85,7 @@
       "cells": 9
     },
     "notebooks/17_confirmation.ipynb": {
-      "sha256": "5422ab62f09d36a279ee00fde732a7d096c79de70b90a68b43115621c7fec029",
+      "sha256": "96a46924cf6a292fe0300b9dad43a663833e86516666e139163888b91f431d2a",
       "cells": 15
     },
     "notebooks/17_controls.ipynb": {
@@ -137,15 +137,15 @@
       "cells": 5
     },
     "notebooks/22_audit.ipynb": {
-      "sha256": "6ec854b8f4ae44cbb839c637988dcc9ea1c071fcf9492fd105d5a7d21e597546",
+      "sha256": "e1871ab5557d55526b6a524e80ac5ce5f6aa45a7010f33d31748828650db7834",
       "cells": 12
     },
     "notebooks/23_exhibits.ipynb": {
-      "sha256": "606884e1516f4c4b62ff2aeb1bd9bfec333599ab417027683c4d275902c73966",
-      "cells": 10
+      "sha256": "e092e5d639e05bfc20dc9f7dce5a5412fde5205b19bc10e615da0159913fc765",
+      "cells": 11
     },
     "notebooks/25_reproduction.ipynb": {
-      "sha256": "944491c335e67e0544cefc71337c490fbf96db3e9dbb4ae3edeef1ff8948d874",
+      "sha256": "548b6d3ebe9d3548aafe87d798656bc59bfaf296b93dad0a0e9165611c015e45",
       "cells": 5
     },
     "notebooks/ANN01_pinn.ipynb": {
@@ -1386,7 +1386,7 @@
     "extensions/plans/ANN01_pinn.md": "ab63dd43d9319a9c9c21ef44fe32512ae31926f41cc66818f24a1166f20d0179",
     "extensions/plans/ANN02_regimes.md": "8c3d6e29a37154d4e83893c32b484e6b9078feba4cc208975df3b8196ba369c3",
     "extensions/plans/C04.md": "0b24026b0ec1506e0b19985ec2a6559778dd5a49416679634965ebc244acc6ed",
-    "extensions/replay.json": "8309003c8de3f4ef1ded555f9232e730f7be38a30b03fbad935c70bce8a790a9",
+    "extensions/replay.json": "91be511c238c37a21d6f2392e9c4f94325dd628822dd08afdafc8ba2cfb64f75",
     "extensions/requirements-18.txt": "23a1c8b8ef231e454a8d9c8dea6ffbff3aa4ff2dfe17db4d44b9735082c4868d",
     "extensions/requirements-19.txt": "be7edda87e8c47c9d00cda747773b55a3bf52662d8bbd5858c8204787c11e6ad",
     "extensions/scripts/basket20.py": "ddefd0516b44f2c05fe4f15c97fa22d4be72fffeb89bc73a3f0fd1e992fe5cf4",
