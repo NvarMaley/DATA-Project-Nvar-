@@ -41,16 +41,16 @@
       "cells": 7
     },
     "notebooks/09_calibration.ipynb": {
-      "sha256": "7fc541e63027f2fa0efe79a08e3485f3b9e7d02d7e5cdaa843e6fb23abd75521",
-      "cells": 8
+      "sha256": "f4ec1927fd1cc2c4bebf40975389f898e9b58308c9be68c53960108240550229",
+      "cells": 9
     },
     "notebooks/10_synthetic.ipynb": {
       "sha256": "35cb7b1f7e83bb0860c49cbd63ebbb93bd66bdc80d12169991035841d0a156da",
       "cells": 4
     },
     "notebooks/11_mlp.ipynb": {
-      "sha256": "dfa0f89c1820477ba66f6d2f708dda580c81337f6037efc9e6e9a33dc5cc5061",
-      "cells": 6
+      "sha256": "20598bc75d5564a3c326fc18fe4c1b3af07886583ac111a2fd5187c6dc7e3715",
+      "cells": 7
     },
     "notebooks/12_gp.ipynb": {
       "sha256": "3c06ff3739c9f69e78c0ef9a5db615b2af313d46dc047b14643780b5df4e55be",
