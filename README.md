@@ -52,6 +52,13 @@ For the daily hedge of one short ATM call with a one-basis-point fee, the estima
 | Do results vary by regime? | [20b · Mixture](notebooks/20b_mixture.ipynb) complements the lagged VIX analysis with volatility states estimated from past observations. |
 | Which modules move portfolio risk? | [21 · Portfolio attribution](notebooks/21_modules.ipynb) shows that with model-specific premiums and daily hedging, the ordering of absolute hedge and premium contributions reverses between the call and ladder. |
 | How sensitive is calibration? | [Appendix C04](notebooks/C04_sensitivity.ipynb) evaluates 63,184 outcomes over 156 months. Fitting a single maturity band increases errors when pricing across maturities. |
+| Does the Heston equation improve prediction? | [Appendix ANN01 · One law](notebooks/ANN01_pinn.ipynb) and [Appendix ANN02 · Thirty laws](notebooks/ANN02_regimes.ipynb) compare neural networks trained with and without a penalty for violating the pricing equation. |
+
+## Exploratory appendices on physics-informed neural networks
+
+The appendices ask whether a network that better satisfies the Heston equation also predicts prices and deltas more accurately. ANN01 fixes one synthetic parameter vector. ANN02 uses the 30 historical coefficient sets from chapter 17b and new synthetic states. Within each experiment, the reference network already includes payoff and spatial boundary penalties. The paired comparison adds the equation penalty at weight one. Both arms have the same number of training updates. Computing derivatives adds work to each update.
+
+Across the 30 laws, the mean interior equation residual RMS fell from 0.5183 to 0.0140. Mean absolute call price error at strike 100 rose from 1.3696 to 1.6462 and delta error rose from 0.12091 to 0.15219. Both errors rose on every date after averaging over three seeds. Shared states and seeds limit inference. These exploratory results concern this loss function and training budget. The pricing MLP and the 2023 evaluation remain fixed. The appendices do not simulate trading losses or enter the hedge ranking.
 
 ## Reproduction and resources
 
@@ -86,7 +93,7 @@ The default replay checks the packaged evidence and recomputes the analyses in f
 
 | Task | Recorded workload or planning estimate | Resources and evidence |
 |---|---|---|
-| Review all 38 notebooks | Allow several minutes after installation. Each chapter runs in a fresh kernel. | Python 3.12 and [base requirements](requirements.txt). Allow about 6 GiB free for a checkout, Git history, environment and replay files. The tracked files occupy about 2 GiB. |
+| Review all 40 notebooks | Allow several minutes after installation. Each chapter runs in a fresh kernel. | Python 3.12 and [base requirements](requirements.txt). Allow about 6 GiB free for a checkout, Git history, environment and replay files. The tracked files occupy about 2.2 GiB. |
 | Rebuild quotes, settlement, forwards and implied volatilities | 156 monthly partitions. Allow several additional GiB for extracted files and intermediate tables. | Local CPU, bsdtar and C++17. The observed quote and forward directories occupied about 1.2 GiB and 838 MiB respectively. |
 | Recalibrate both numerical engines for 2010–2022 | 581.03 CPU hours across fits, equivalent to about 24 days of serial CPU time. | Mac and Linux CPU workers. Sum the cpu column in [the calibration ledger](evidence/calibration/fits.csv) and divide by 3,600. |
 | Rebuild parameter searches | 891,600 charged attempts and 80,244 separate audit evaluations. Search arms alone consumed 321.83 CPU hours. | Python 3.12 and C++17. The [search ledger](extensions/evidence/13/cost.csv) separates search and audit time. The saved replay skips optimisation. |
@@ -102,10 +109,11 @@ The default replay checks the packaged evidence and recomputes the analyses in f
 | Basket and volatility states | Run the saved comparisons in the notebook review. Time the optional numerical reconstruction separately on the target CPU. | CPU with NumPy and SciPy. The two studies do not require a GPU. |
 | Joint transfer | The 35 extra fits used 676 summed job seconds. Transferring 50 models to 30 laws used 3,003 summed worker seconds before bootstrap. | Linux CPU workers, one thread per job. The [comparison](notebooks/18c_transfer.ipynb) uses 10,000 paired replicates per date. |
 | C04 appendix | 3,278.13 summed CPU hours for alternative fitting and scoring. The primary rows of the [summary table](extensions/evidence/C04/summary.csv) count each job once. | CPU on macOS and Linux, C++17. The review recomputes paired estimates and block intervals from the monthly tables. |
+| Physics-informed pricing | ANN01 used 15 fits and 74.7 CPU minutes. ANN02 used 450 fits and 28.54 CPU hours. These totals exclude label generation and evaluation. | Linux CPU with PyTorch 2.7.1 for training. The [training environment](extensions/requirements-18.txt) and a C++17 compiler are only needed for a numerical rebuild. |
 
 CPU hours sum work over processes. Parallel elapsed time depends on worker count, contention and collection. These timings describe particular runs.
 
-**Nuvolos review.** The course instance uses JupyterLab 4.5.0 with Python 3.12.12. Run `./scripts/reproduce.sh` from the project root after installing the base requirements. The review starts a fresh kernel for each of the 38 notebooks. It checks stored inputs and recomputes the reported tables, including the C04 bootstrap comparisons. Full recalibration and training are separate operations.
+**Nuvolos review.** The course instance uses JupyterLab 4.5.0 with Python 3.12.12. Run `./scripts/reproduce.sh` from the project root after installing the base requirements. The review starts a fresh kernel for each of the 40 notebooks. It checks stored inputs and recomputes the reported tables, including the C04 bootstrap comparisons and both exploratory neural pricing appendices. The PINN notebooks use NumPy for review. ANN01 reconstructs network outputs and derivatives. ANN02 recalculates errors from archived predictions. Section 8 of [ANN02](notebooks/ANN02_regimes.ipynb) also gives the per-law commands to recompute all predictions and derivative diagnostics without training. Full recalibration and training are separate operations.
 
 The [reproduction guide](notebooks/25_reproduction.ipynb) separates replay, selective rebuilds and fresh training. Keep an untouched checkout for verification because some development merges replace their output tables.
 
@@ -115,7 +123,7 @@ Full reconstruction uses a POSIX shell, a filesystem supporting symbolic and har
 
 Run `./python.sh scripts/check_delivery.py` to check the manifest, notebook links and saved evidence. The [article plan](report/PLAN.md) follows the course order. The main analysis uses a single baseline calibration specification. C04 varies calibration choices separately. It cannot change the primary comparison.
 
-The [19 fitted models](evidence/mlp/checksums.json) are scientific outputs. Each contains the final retained parameters for one trial, the feature transformation, configuration and training history. Notebook 11 uses them to compare validation performance and independently recover the selected trial. They contain no optimiser state for resuming training.
+The [19 fitted models](evidence/mlp/checksums.json) are scientific outputs. Each contains the final retained parameters for one trial, the feature transformation, configuration and training history. Notebook 11 uses them to compare validation performance and independently recover the selected trial. They contain no optimiser state for resuming training. The two PINN appendices also retain the selected coefficients and diagnostics for each of their 465 fits. Each fit enters the paired comparison or its controls. These archives allow verification of the predictions and derivatives without fitting new networks.
 
 **Tool disclosure for the technical work.** OpenAI Codex assisted with planning, implementation, execution, documentation and verification. This includes the archived Monte Carlo checks in `src/spxv2/mc_audit.py`, the launcher `python.sh`, the Python and C++ numerical code, notebook explanations, tests, shell launchers, data processing, synthetic design, cloud job coordination and result aggregation. Codex subagents reviewed dependencies, numerical results, statistical comparisons and reproduction instructions. They are instances of the same tool. Anthropic Claude reviewed selected methodological explanations and suggested the grid, covariance and missing-path checks in chapter 17. The author remains responsible for verifying and explaining the work. The paper's declaration must cover every tool actually used and the purpose of each, including assistance during writing and presentation preparation.
 
@@ -177,6 +185,13 @@ done
 ```
 
 The optional training tests import packages outside the review environment. For `test_policies18.py` and `test_train18c.py` install `extensions/requirements-18.txt`. For `test_learn19.py` install `extensions/requirements-19.txt`. Use separate Python 3.12 environments, set `SPX_PYTHON` to the matching executable and run the relevant test with the same discovery command. OpenAI Codex also assisted with the policy test modules.
+
+For the physics-informed appendices, use the same PyTorch environment as for the policy tests. Run both suites from the repository root.
+
+~~~sh
+./python.sh -B -m unittest discover -s extensions/tests -p 'test_pinn_*.py'
+./python.sh -B -m unittest discover -s extensions/tests -p 'test_regime_*.py'
+~~~
 
 ## Full development training
 

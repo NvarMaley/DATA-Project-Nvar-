@@ -13,7 +13,7 @@
 6. The implementation
    Document calibration, group splits, selection, runtime measurement, saved artifacts and full reproduction.
 7. Results
-   Compare price and delta errors, speed, matched market residuals, paired net losses, hedge Expected Shortfall and ten-day portfolio risk. Include failures and uncertainty.
+   Compare price and delta errors, speed, matched market residuals, paired net losses, hedge Expected Shortfall and ten-day portfolio risk. Include failures and uncertainty. Briefly contrast the equation residual with price and delta errors in exploratory appendices ANN01 and ANN02. Their target is synthetic accuracy, separate from hedging losses.
 8. Conclusion
    State where the measured time gain is economically useful. Limit calibration claims to the baseline settings.
 9. Appendix: declaration of tools used

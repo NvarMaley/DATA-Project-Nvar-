@@ -52,6 +52,8 @@ The [data guide](SOURCES.md) distinguishes included inputs, frozen extracts and 
 - [x] 22 · [Audit](notebooks/22_audit.ipynb) completed for development and synthetic tests. Confirmation and annual reserved market results checked.
 - [x] 23 · [Tables and figures](notebooks/23_exhibits.ipynb) generated for development and synthetic tests. Include confirmation and 2023 results. Contrast fixed-date and resampled-date ES95 intervals with the estimate excluding 2011.
 - [x] C04 · [Sensitivity appendix](notebooks/C04_sensitivity.ipynb). Verify 156 monthly tables, 63,184 unique records and 31,592 engine pairs against chapter 09. Recompute 144 summary rows and 432 block comparisons. Report support, fit and scoring failures, Holm adjustments and sensitivity to sample, weights and block length.
+- [x] ANN01 · [Physics-informed pricing under one law](notebooks/ANN01_pinn.ipynb). Verify 15 retained fits, 1,024 paired states and price, delta and equation diagnostics against the frozen design.
+- [x] ANN02 · [Physics-informed pricing across 30 laws](notebooks/ANN02_regimes.ipynb). Verify the 17b roster, 450 fits, 30,720 law–state pairs and 90 paired seed comparisons. Distinguish the boundary control from the data-only control. Keep these descriptive findings separate from hedging and G1.
 - [x] 25 · [Reproduction guide](notebooks/25_reproduction.ipynb). Compare the command order with the complete notebook inventory on macOS and Linux. The [README](README.md) records costs, dependencies and the scope of AI assistance. Reconciled the [evidence manifest](config/evidence_sha256.json) and restored the annual market archives to an empty directory. Reaggregation reproduced the published table hashes.
 
 ## Author and submission checks

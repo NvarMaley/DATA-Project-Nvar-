@@ -47,11 +47,45 @@
     "evidence/market23/2023-02.zip",
     "evidence/09/regime.csv",
     "extensions/evidence/17b",
-    "extensions/evidence/18c"
+    "extensions/evidence/18c",
+    "extensions/evidence/pinn",
+    "extensions/evidence/ann02",
+    "extensions/tests/test_pinn_train.py",
+    "extensions/tests/test_regime_train.py",
+    "extensions/requirements-18.txt",
+    "evidence/09/receipts/201002.zip",
+    "evidence/09/receipts/201006.zip",
+    "evidence/09/receipts/201103.zip",
+    "evidence/09/receipts/201106.zip",
+    "evidence/09/receipts/201108.zip",
+    "evidence/09/receipts/201110.zip",
+    "evidence/09/receipts/201111.zip",
+    "evidence/09/receipts/201301.zip",
+    "evidence/09/receipts/201306.zip",
+    "evidence/09/receipts/201408.zip",
+    "evidence/09/receipts/201506.zip",
+    "evidence/09/receipts/201509.zip",
+    "evidence/09/receipts/201512.zip",
+    "evidence/09/receipts/201605.zip",
+    "evidence/09/receipts/201612.zip",
+    "evidence/09/receipts/201901.zip",
+    "evidence/09/receipts/201907.zip",
+    "evidence/09/receipts/202003.zip",
+    "evidence/09/receipts/202004.zip",
+    "evidence/09/receipts/202005.zip",
+    "evidence/09/receipts/202009.zip",
+    "evidence/09/receipts/202010.zip",
+    "evidence/09/receipts/202101.zip",
+    "evidence/09/receipts/202108.zip",
+    "evidence/09/receipts/202110.zip",
+    "evidence/09/receipts/202205.zip",
+    "evidence/09/receipts/202207.zip",
+    "evidence/09/receipts/202209.zip",
+    "evidence/09/receipts/202210.zip"
   ],
   "notebooks": {
     "notebooks/00_study.ipynb": {
-      "sha256": "d70a3aefb9dcc89c13721cb6e465520e9cc1c25c3eb84a05315ffe6c44e26873",
+      "sha256": "ce21aa66325c5f09bf2c0579a5df0cf42c6028196441f4bca24a6db309e9c609",
       "cells": 2
     },
     "notebooks/12_gp.ipynb": {
@@ -97,6 +131,14 @@
     "notebooks/18c_transfer.ipynb": {
       "sha256": "cf6ca1fb71c634128331a367664511467a08c84e75a29ce2582619ce45803353",
       "cells": 10
+    },
+    "notebooks/ANN01_pinn.ipynb": {
+      "sha256": "3dac0e4efd5144cb9ba79292d86ddfe6bbc7ed8955c6f1ae194de3f3b9830a35",
+      "cells": 5
+    },
+    "notebooks/ANN02_regimes.ipynb": {
+      "sha256": "49f086750d84f570668d116d9fe0f22773f67f16a215c734439dab0e9068436b",
+      "cells": 9
     }
   }
 }
