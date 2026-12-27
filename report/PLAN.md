@@ -1,6 +1,6 @@
-# Can a less accurate price produce a better hedge?
+# Machine Learning Approximations of the Heston Model for SPX Options: Pricing Accuracy, Computational Efficiency and Hedging Risk
 
-[Read the ten-page article](paper.pdf) · [LaTeX manuscript](paper.tex) · [References](studies.bib) · [Run the notebook checks](../notebooks/23_exhibits.ipynb)
+[Read the article](paper.pdf) · [LaTeX manuscript](paper.tex) · [References](studies.bib) · [Run the notebook checks](../notebooks/23_exhibits.ipynb)
 
 ## Guiding question
 
@@ -25,23 +25,26 @@ The [generator](make_exhibits.py) creates LaTeX tables and vector drawings from 
 | Figure 2 · Nine hedge rules | [Policy comparisons](../extensions/evidence/18c/result/contrasts.csv) | [policies.tex](exhibits/policies.tex) |
 
 The [study guide](../notebooks/00_study.ipynb) links to individual calculations. [Notebook 25](../notebooks/25_reproduction.ipynb) separates replay from fresh estimation. The [data inventory](../SOURCES.md) documents external sources. In the paper, “guarded” and the notebooks’ “optimised” refer to the same numerical implementation.
+| Appendix B · Eight charts | [Chart generator](make_appendix.py) | [charts.tex](charts.tex) |
 
 ## Verify without TeX
 
-From the repository root, with the [base Python environment](../requirements.txt) active, regenerate the five inputs in a separate directory. This takes seconds and needs neither retraining nor a data download.
+From the repository root, with the [base Python environment](../requirements.txt) active, regenerate the five main exhibits and eight appendix charts in a separate directory. This takes seconds and needs neither retraining nor a data download.
 
 ```sh
 ./python.sh report/make_exhibits.py --out runs/article
 diff -ru report/exhibits runs/article
+./python.sh report/make_appendix.py > runs/charts.tex
+diff -u report/charts.tex runs/charts.tex
 ```
 
-No differences are expected. Section 9 of notebook 23 performs the same verification in temporary storage during the standard replay.
+No differences are expected. Section 9 of notebook 23 performs the same verification in temporary storage for the five main exhibits during the standard replay. Check the appendix separately as shown above.
 
 ## Typeset the paper
 
 The published PDF can be read without installing TeX. For an independent build use the [SIAM journal article distribution](https://epubs.siam.org/journal-authors), release [251216](https://epubs.siam.org/pb-assets/macros/standard/siamart_251216.zip). Keep the complete unmodified distribution together, as specified in the class header. The class and BibTeX style are external typesetting dependencies. The repository contains the manuscript, bibliography, generated inputs and PDF.
 
-For Overleaf, open a new project containing the distribution and add `paper.tex`, `studies.bib` and the `exhibits` subdirectory. Select `paper.tex` as the main document and pdfLaTeX as the compiler. Use the supplied generated inputs. Overleaf does not need to execute the Python analysis.
+For Overleaf, open a new project containing the distribution and add `paper.tex`, `charts.tex`, `studies.bib` and the `exhibits` subdirectory. Select `paper.tex` as the main document and pdfLaTeX as the compiler. Use the supplied generated inputs. Overleaf does not need to execute the Python analysis.
 
 For a local build, set `SIAM_DIR` to the absolute path of the extracted distribution containing `siamart251216.cls` and `siamplain.bst`. Use a TeX Live installation with latexmk, pdfLaTeX, BibTeX, the class dependencies, amsfonts, booktabs and microtype. From the repository root run
 
@@ -49,6 +52,7 @@ For a local build, set `SIAM_DIR` to the absolute path of the extracted distribu
 mkdir -p runs/article-build
 cp report/paper.tex report/studies.bib runs/article-build/
 ./python.sh report/make_exhibits.py --out runs/article-build/exhibits
+./python.sh report/make_appendix.py > runs/article-build/charts.tex
 (
   cd runs/article-build
   export TEXINPUTS=".:${SIAM_DIR}//:" BSTINPUTS=".:${SIAM_DIR}//:"
