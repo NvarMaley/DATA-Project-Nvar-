@@ -5,7 +5,7 @@
       "cells": 2
     },
     "notebooks/00_study.ipynb": {
-      "sha256": "f26e2c825296dbf946ef3b258eb07b77057279333d208a57683e2a51e845829b",
+      "sha256": "d70a3aefb9dcc89c13721cb6e465520e9cc1c25c3eb84a05315ffe6c44e26873",
       "cells": 2
     },
     "notebooks/01_calendar.ipynb": {
@@ -17,7 +17,7 @@
       "cells": 6
     },
     "notebooks/03_forward.ipynb": {
-      "sha256": "3d7dfa7130df263873d786c9c893b015f4dff2380dbb9f879b0ab6e325601213",
+      "sha256": "d3942d0264e7e389f7af527b1badc8784870d71478d00e2d7b0007e5186a75b6",
       "cells": 4
     },
     "notebooks/04_settlement.ipynb": {
@@ -41,11 +41,11 @@
       "cells": 7
     },
     "notebooks/09_calibration.ipynb": {
-      "sha256": "00b0a3013e3d805e31e36083eba9ed796286cdd6b76ac4f7cadbec4bef4f59b8",
+      "sha256": "a4d6d49764904d88127890ea120c3a9e7b082f8c56f104ca9048d1aac1cc5f42",
       "cells": 9
     },
     "notebooks/10_synthetic.ipynb": {
-      "sha256": "eb4dfe07896ccbb37a0130b9c7998c851e66b18b24c9dc309d4f4b17616c5eea",
+      "sha256": "7241593229f34d405ded8b2f79749d185e7598dc93722d5bc720dc26fbc5a727",
       "cells": 5
     },
     "notebooks/11_mlp.ipynb": {
@@ -73,11 +73,11 @@
       "cells": 5
     },
     "notebooks/15_evaluation.ipynb": {
-      "sha256": "c9f9de1af04f9ea94a51dd9f9cd81b63dcb3c7be5db33134ce64bd717e5185ba",
+      "sha256": "868d4cd89c3544c26ab927c593219a3e6364763c560d13e2b82a55659b0fcfb9",
       "cells": 6
     },
     "notebooks/15_market.ipynb": {
-      "sha256": "91e66370cc1c703b50b23ee6e2ba3bc5d2c5f8d79d53f0c5fedd3b3ebda4a195",
+      "sha256": "55ca09f749f96dac84d1ecc455107d39ee5cdf5cf6c453b269b94dca2586a232",
       "cells": 6
     },
     "notebooks/16_hedging.ipynb": {
@@ -85,7 +85,7 @@
       "cells": 9
     },
     "notebooks/17_confirmation.ipynb": {
-      "sha256": "afff1a565dbe86ab0c5ee231baa2c1db410d533ff41b49e807d8215d4ef85b98",
+      "sha256": "5422ab62f09d36a279ee00fde732a7d096c79de70b90a68b43115621c7fec029",
       "cells": 15
     },
     "notebooks/17_controls.ipynb": {
@@ -97,7 +97,7 @@
       "cells": 6
     },
     "notebooks/17b_regimes.ipynb": {
-      "sha256": "f25ddc63509cfba932f19b0599be365ad0422710d92344590c5fea9d8debb2ce",
+      "sha256": "66f59afb5d86db1f3f9f98c4e6552af3c8d2f1b77c93028b834a46d561360682",
       "cells": 8
     },
     "notebooks/18a_lstm.ipynb": {
@@ -109,7 +109,7 @@
       "cells": 10
     },
     "notebooks/18c_transfer.ipynb": {
-      "sha256": "de5a5ea8ba04973b5c3fd28d7cc298f2cfa8bb304b3851fbbf648bb16e67e299",
+      "sha256": "cf6ca1fb71c634128331a367664511467a08c84e75a29ce2582619ce45803353",
       "cells": 10
     },
     "notebooks/19_spy.ipynb": {
@@ -137,19 +137,19 @@
       "cells": 5
     },
     "notebooks/22_audit.ipynb": {
-      "sha256": "79bf735f6b93ae7d07ffa39b795ae68bc5e0d259ce55f3adae09bf76cda8753b",
+      "sha256": "a0dccead91d944ab7b86616b44f3abeee7cf557f62fdf1eefa42be4be7985fcd",
       "cells": 12
     },
     "notebooks/23_exhibits.ipynb": {
-      "sha256": "d479276cc225faed663f4d71c98247f14bc6bf5309d8a6641f0e55164d23bf1e",
-      "cells": 9
+      "sha256": "bc536c7a002cd693f12deecaa4e0229d11eec0ace4f47014ce01faf486716d48",
+      "cells": 10
     },
     "notebooks/25_reproduction.ipynb": {
-      "sha256": "3ce23169e2156c00d0ae451b955cb2b28c6fef354f725717b2b39e33bbe0743a",
+      "sha256": "afda331040d2441f52f3e4d6430ea73ea45991231097fb7df31956b735dabc8d",
       "cells": 5
     },
     "notebooks/C04_sensitivity.ipynb": {
-      "sha256": "d42a5164ada573ab6baaa2aed65cd4bd3ff8c6927e679c774df968ce90142176",
+      "sha256": "47413bb2c1a7ced4a905481cc1b1208375e10fc33ddb14f08c3f38eb1e96c23e",
       "cells": 5
     }
   },
@@ -556,7 +556,7 @@
     "extensions/plans/20b.md": "44ef1d03fd38287e4ad1d918f54309514fca2eb3c5cb14a9d0ec033e9145df93",
     "extensions/plans/21.md": "cb06ca374c5b92a0f8aa62f2c5d14ca8e6e72e06c215e15321a75eed79036bee",
     "extensions/plans/C04.md": "0b24026b0ec1506e0b19985ec2a6559778dd5a49416679634965ebc244acc6ed",
-    "extensions/replay.json": "6f141b54b27305d277c96a4033cb62d20e66fc40922bd8862cfa40bb0e7ed26b",
+    "extensions/replay.json": "85ef98c6d5bc4ac81e07d39c9d442ec70ba98840d94b57cb7e59ea60b7bc7abc",
     "extensions/requirements-18.txt": "23a1c8b8ef231e454a8d9c8dea6ffbff3aa4ff2dfe17db4d44b9735082c4868d",
     "extensions/requirements-19.txt": "be7edda87e8c47c9d00cda747773b55a3bf52662d8bbd5858c8204787c11e6ad",
     "extensions/scripts/basket20.py": "ddefd0516b44f2c05fe4f15c97fa22d4be72fffeb89bc73a3f0fd1e992fe5cf4",

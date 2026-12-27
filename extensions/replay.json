@@ -51,7 +51,7 @@
   ],
   "notebooks": {
     "notebooks/00_study.ipynb": {
-      "sha256": "f26e2c825296dbf946ef3b258eb07b77057279333d208a57683e2a51e845829b",
+      "sha256": "d70a3aefb9dcc89c13721cb6e465520e9cc1c25c3eb84a05315ffe6c44e26873",
       "cells": 2
     },
     "notebooks/12_gp.ipynb": {
@@ -91,11 +91,11 @@
       "cells": 7
     },
     "notebooks/17b_regimes.ipynb": {
-      "sha256": "f25ddc63509cfba932f19b0599be365ad0422710d92344590c5fea9d8debb2ce",
+      "sha256": "66f59afb5d86db1f3f9f98c4e6552af3c8d2f1b77c93028b834a46d561360682",
       "cells": 8
     },
     "notebooks/18c_transfer.ipynb": {
-      "sha256": "de5a5ea8ba04973b5c3fd28d7cc298f2cfa8bb304b3851fbbf648bb16e67e299",
+      "sha256": "cf6ca1fb71c634128331a367664511467a08c84e75a29ce2582619ce45803353",
       "cells": 10
     }
   }
