@@ -240,13 +240,13 @@ I would use the network to screen large batches and check final prices numerical
 
 Would the ranking hold if traders had to estimate variance in real time? A new test could fix the rules in advance, update variance using only information available at each trade and measure realised losses with a tradable instrument tracking the index.
 
+\clearpage
 \appendix
 \section{Declaration of tools used}
 I used OpenAI ChatGPT and Codex to plan the study and draft and revise this article. Codex generated Python and C++ code, scripts, tests, notebooks and figures, helped run the analysis and reviewed results through subagents. Anthropic Claude reviewed explanations and suggested grid, covariance and missing-path checks. I take responsibility for the work.
 
 The \href{https://github.com/NvarMaley/DATA-Project-Nvar-}{repository} documents sources in \texttt{SOURCES.md} and reproduction in notebook 25. I used Keras with TensorFlow for the MLP, NumPy for inference and PyTorch for policies and physics-informed networks. In \texttt{report/}, \texttt{make\_exhibits.py} and \texttt{make\_appendix.py} generate the main exhibits and Appendix B respectively.
 
-\clearpage
 \bibliographystyle{siamplain}
 \bibliography{studies}
 \input{charts}\end{document}
