@@ -49,15 +49,7 @@ For the daily hedge of one short ATM call with a one-basis-point fee, the estima
 | Does projection help in high dimensions? | [20a · Basket](notebooks/20a_basket.ipynb) compares full regression with projected inputs. |
 | Do results vary by regime? | [20b · Mixture](notebooks/20b_mixture.ipynb) complements the lagged VIX analysis with volatility states estimated from past observations. |
 | Which modules move portfolio risk? | [21 · Portfolio attribution](notebooks/21_modules.ipynb) shows that with model-specific premiums and daily hedging, the ordering of absolute hedge and premium contributions reverses between the call and ladder. |
-| How sensitive is calibration? | [Appendix C04](notebooks/C04_sensitivity.ipynb) audits complete monthly results. Partial coverage cannot support pooled conclusions. |
-
-### Comparisons awaiting complete evidence
-
-| Analysis | Comparison to report | Evidence required before interpretation |
-|---|---|---|
-| C04 · Appendix | Alternative calibration rules versus each engine’s baseline | All 156 months. The notebook reports only the inventory of complete months until the full comparison is verified. |
-
-The pending appendix does not contribute to the reported estimates.
+| How sensitive is calibration? | [Appendix C04](notebooks/C04_sensitivity.ipynb) evaluates 63,184 outcomes over 156 months. Fitting a single maturity band increases errors when pricing across maturities. |
 
 ## Reproduction and resources
 
@@ -107,11 +99,11 @@ The default replay checks the packaged evidence and recomputes the analyses in f
 | SPY exercise | About 8.8 summed job hours for 204 monthly panels, excluding classifier fitting. | Linux CPU with C++17, [classifier environment](extensions/requirements-19.txt) and external sources for a fresh fit. |
 | Basket and volatility states | Run the saved comparisons in the notebook review. Time the optional numerical reconstruction separately on the target CPU. | CPU with NumPy and SciPy. The two studies do not require a GPU. |
 | Joint transfer | The 35 extra fits used 676 summed job seconds. Transferring 50 models to 30 laws used 3,003 summed worker seconds before bootstrap. | Linux CPU workers, one thread per job. The [comparison](notebooks/18c_transfer.ipynb) uses 10,000 paired replicates per date. |
-| C04 appendix | 63,184 scheduled outcomes. Budget for a multi-day CPU rebuild. No final runtime measured yet. | CPU on macOS and Linux, C++17. The review reads verified monthly tables. |
+| C04 appendix | 3,278.13 summed CPU hours for alternative fitting and scoring. The primary rows of the [summary table](extensions/evidence/C04/summary.csv) count each job once. | CPU on macOS and Linux, C++17. The review recomputes paired estimates and block intervals from the monthly tables. |
 
 CPU hours sum work over processes. Parallel elapsed time depends on worker count, contention and collection. These timings describe particular runs.
 
-**Nuvolos check.** On the course instance (JupyterLab 4.5.0, Python 3.12.12), a fresh depth-one checkout of [d22310f](https://github.com/NvarMaley/DATA-Project-Nvar-/commit/d22310f738a6305ef7bd6c1eb7fa398b3e1a7f58) ran `./scripts/reproduce.sh` in 3 min 32 s, excluding download and installation. All 37 output notebooks matched the expected filenames and all 198 code cells executed without errors. The environment passed `pip check` and Git reported a clean working tree. This measured replay used saved fits and the partial C04 inventory. Full recalibration and training were outside this check.
+**Nuvolos review.** The course instance uses JupyterLab 4.5.0 with Python 3.12.12. Run `./scripts/reproduce.sh` from the project root after installing the base requirements. The review starts a fresh kernel for each of the 38 notebooks. It checks stored inputs and recomputes the reported tables, including the C04 bootstrap comparisons. Full recalibration and training are separate operations.
 
 The [reproduction guide](notebooks/25_reproduction.ipynb) separates replay, selective rebuilds and fresh training. Keep an untouched checkout for verification because some development merges replace their output tables.
 

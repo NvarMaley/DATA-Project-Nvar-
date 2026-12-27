@@ -51,7 +51,7 @@ The [data guide](SOURCES.md) distinguishes included inputs, frozen extracts and 
 - [x] 21 · [Attribute portfolio tail discrepancies](notebooks/21_modules.ipynb) across premium, calibration, hedge and residual mark. Require verified chapter 13, the frozen confirmation paths, 120 blocks and all 16 coalitions. Check additivity and paired uncertainty.
 - [x] 22 · [Audit](notebooks/22_audit.ipynb) completed for development and synthetic tests. Confirmation and annual reserved market results checked.
 - [x] 23 · [Tables and figures](notebooks/23_exhibits.ipynb) generated for development and synthetic tests. Includes confirmation and 2023 results.
-- [ ] C04 · [Sensitivity appendix](notebooks/C04_sensitivity.ipynb). Require all 156 months before reporting full-period contrasts.
+- [x] C04 · [Sensitivity appendix](notebooks/C04_sensitivity.ipynb). Verify 156 monthly tables, 63,184 unique records and 31,592 engine pairs against chapter 09. Recompute 144 summary rows and 432 block comparisons. Report support, fit and scoring failures, Holm adjustments and sensitivity to sample, weights and block length.
 - [x] 25 · [Reproduction guide](notebooks/25_reproduction.ipynb). Compare the command order with the complete notebook inventory on macOS and Linux. The [README](README.md) records costs, dependencies and the scope of AI assistance. Reconciled the [evidence manifest](config/evidence_sha256.json) and restored the annual market archives to an empty directory. Reaggregation reproduced the published table hashes.
 
 ## Author and submission checks
