@@ -19,7 +19,7 @@ Computational Efficiency and Hedging Risk}\author{Nvar Maley\thanks{HEC Lausanne
 \maketitle
 
 \begin{abstract}
-Can a faster pricing model help an option seller limit losses? I trained a neural network (MLP) to reproduce Heston prices for S\&P 500 index options. After training, it computed prices and hedge positions about 60 times faster than guarded numerical Heston for 1,024 contracts with varied inputs. Its prices were less accurate against 2023 market quotes. Yet in a separate simulation of a 30-day call, its daily hedge cut average loss in the worst 5\% of cases from USD 4,536 to USD 4,295 per contract. There was no clear improvement in average loss across all cases. Heston regained the advantage in six of ten additional high-volatility settings. Across 30 settings, two networks trained to choose positions directly reduced severe losses more than the MLP on average. The best hedge accounted for how index returns and variance move together.
+Can machine learning speed up pricing and protect an option seller from severe losses? I trained a neural network (MLP) to copy Heston prices for S\&P 500 index options. For 1,024 varied contracts, the trained MLP computed prices and hedge positions about 60 times faster than guarded Heston. Its prices were less accurate against 2023 quotes. Yet in a 30-day simulation its daily hedge cut average loss in the worst 5\% of cases from USD 4,536 to USD 4,295 per call. Average loss across all cases barely changed. In an exploratory test across 30 simulated SPX market settings, Heston regained the lead in six of ten volatile settings. Two networks trained to limit severe losses directly, one feedforward and one recurrent (LSTM), beat the pricing MLP on average. A hedge that accounts for how the index and its variance move together offered the best average protection.
 \end{abstract}
 \begin{keywords}SPX options, Heston model, machine learning, delta hedging, expected shortfall\end{keywords}
 \begin{MSCcodes}91G20, 91G60, 68T07\end{MSCcodes}
@@ -42,7 +42,7 @@ Imagine two sellers collecting the same premium and facing the same index moves.
 
 In Black and Scholes \cite{bs}, volatility, a measure of the size of market swings, is constant. In that model, adjusting the hedge continuously at no cost can cover the payoff exactly. In Heston \cite{heston}, even volatility moves. When the index falls, volatility often rises, which can cushion the fall in a call's value. As Hull and White \cite{hull} explain, a seller may then reduce risk by holding a different amount from the price delta.
 
-Hutchinson, Lo and Poggio \cite{hutch} used networks to price and hedge options. Horvath, Muguruza and Tomas \cite{horvath} showed how a fast price approximation can help fit a model to quotes. I train a network to copy Heston, then use its delta. In \emph{deep hedging} \cite{deep}, a network learns the position directly. I compare both approaches on the same simulated markets. A rule that recommends trades alone supplies no price to check.
+Hutchinson, Lo and Poggio \cite{hutch} used networks for prices and hedges. Horvath, Muguruza and Tomas \cite{horvath} show how fast pricing can help fit a model to quotes. Deep hedging \cite{deep} asks a different question. Once the premium is fixed, could a network learn the trade directly? Such a rule gives a position, so I assess it on losses alone.
 
 \section{The methodology applied}
 \subsection{How the index and volatility affect the price}
@@ -63,6 +63,11 @@ The multilayer perceptron (MLP) learns how much to add to a simpler Black--Schol
  \widehat\Delta=B_S+ f(x,\ldots)-\partial_x f(x,\ldots).
 \end{equation}
 The first expression gives the price. The second tells the seller how much to hold. It also depends on how fast the correction changes, $\partial_x f$. I account for input scaling in this derivative. Training rewards price accuracy alone, so a good price need not imply a good hedge.
+
+\subsection{Three ways to choose a hedge}
+The main test compares the MLP and guarded Heston deltas. The exploratory test covers nine strategies. I keep both deltas and add the classical Heston delta, a covariance hedge that adjusts it for changes in variance, and five rules that learn the position directly. A feedforward network uses recent returns and account balances. A recurrent network (LSTM) also remembers earlier observations. A policy-gradient method learns from trading rewards.
+
+I train all three to limit severe losses (ES). For the LSTM and policy gradient I also test minimising mean squared loss (MSE). I train these five rules on one development calibration and apply them unchanged to 30 market settings. Their positions stay between $-1$ and $1$. The four model-based hedges can exceed those limits and observe simulated variance. These differences matter when interpreting results.
 
 \subsection{The seller's final bill}
 Return to the 30-day call. Both sellers receive the classical Heston premium $P=49.61$ points at $S_0=K=2{,}500$, $r=3\%$ and $q=1.5\%$. I assume an ideal tracker with no minimum trade size, futures basis or additional borrowing costs.
@@ -144,7 +149,7 @@ Here $2\kappa\theta\simeq0.220<\xi^2\simeq0.628$, so variance can reach zero. Th
 
 \section{Results}
 \subsection{Faster in batches, with a cost in accuracy}
-For the seller who needs both a price and a delta, the answer depends on how many options are being processed. Read across the 1,024 row of Table~\ref{tab:time}. Guarded Heston took 60.31 times as long as the MLP when inputs varied. When only strike and option type changed, it could reuse work and the ratio fell to 5.11. For one mixed-input request the ratio was 2.50. These timings exclude creating labels, training and repeated calibration calls.
+The speed gain depends on the workload (Table~\ref{tab:time}). For 1,024 prices and deltas, guarded Heston took 60.31 times as long as the MLP with varied inputs. Varying only strike and option type let Heston reuse work, reducing the ratio to 5.11. For a single mixed-input request the ratio was 2.50. I exclude label generation, training and calibration.
 
 For prices alone on the mixed batch of 1,024, the ratios were 88.25 for guarded Heston (95\% interval 87.36--90.22) and 47.09 for classical Heston. Both numerical methods also calculate delta internally.
 
@@ -176,7 +181,7 @@ What about volatile markets? In an exploratory check on 2020--2022, both methods
 A separate check (C04) shows why the calibration sample matters. Using only short maturities (7--29 days) to price all maturities raised guarded Heston's validation MAE from 2.752 to 12.747 points on 740 matched days.
 
 \subsection{Smaller severe losses, little change on average}
-Did the seller pay for the less accurate price? Both sellers had already collected the same premium. Only their trades differed. On 29,603 matched paths with daily trading and fees, average loss in the worst 5\% fell from USD 4,536.05 with guarded Heston to USD 4,295.46 with the MLP. The reduction was USD 240.60 per contract, or 5.3\% (Table~\ref{tab:hedge}). The paired 95\% interval for MLP minus Heston runs from $-\$255.82$ to $-\$224.78$. I reject a zero gap for this simulation.
+Both sellers received the same premium. On 29,603 matched paths with daily trading and fees, average loss in the worst 5\% fell from USD 4,536.05 with guarded Heston to USD 4,295.46 with the MLP (Table~\ref{tab:hedge}). The reduction was USD 240.60 per contract, or 5.3\%. The paired 95\% interval for MLP minus Heston was $[-255.82,-224.78]$ dollars. I reject a zero gap for this simulation.
 
 Across all 29,603 matched paths the estimated saving was just USD 0.64 against either method. Against classical Heston the interval includes zero ($[-4.61,3.58]$ dollars). The evidence concerns the severity of bad outcomes. It does not establish higher average profits.
 
@@ -220,41 +225,45 @@ The MLP reduced ES on all 20 dates below VIX 30 (Figure~\ref{fig:regimes}). Aver
 
 Does that mean Heston wins in crises? The ten dates come from just four years. Removing 2011 changes the gap to $-\$23.55$. In the nine-rule comparison below, letting dates vary as well as paths widens the high-VIX interval from $[41.59,73.87]$ to $[-48.89,187.21]$. Either ranking is plausible for other dates. Simulating more paths cannot add a historical crisis.
 
-\subsection{Learning how much to hold directly}
-The pricing MLP learns a price and derives a position. Five other networks skip the price. A feedforward network uses current inputs, a recurrent network (LSTM) remembers past observations and a policy-gradient method learns from trading rewards. Their objectives are extreme loss (ES) or mean squared error (MSE). I train them on one development calibration and apply them unchanged. They face position limits and see the index and account balances, without the variance available to the pricing rules. Differences therefore reflect more than architecture.
+\subsection{Learning the position directly}
+I compare nine rules on 893,727 common paths, giving each market equal weight. For each direct rule I average ES over ten training runs. Against guarded Heston the MLP saved USD 189 per call across the 30 markets, compared with USD 241 in the main test (Figure~\ref{fig:policies}).
 
 \begin{figure}[htbp]
 \centering
 \input{exhibits/policies}
-\caption{Average change in severe losses relative to guarded Heston over 30 fixed dates. Further left is better. The classical difference rounds to zero. Individual 95\% intervals resample paths and, for directly trained rules, network initialisations.}\label{fig:policies}
+\caption{Change in average loss in the worst 5\% of cases versus guarded Heston. Further left is better. I compare rules before rounding. The classical gap rounds to zero. Individual 95\% intervals hold the 30 dates fixed.}\label{fig:policies}
 \end{figure}
 
-All nine rules share 893,727 paths. Figure~\ref{fig:policies} measures each rule against guarded Heston. On average the MLP saved USD 189 in severe losses and the covariance hedge saved USD 1,878. The covariance hedge therefore beat the MLP by USD 1,689 on average and outperformed it on all 30 dates. The MLP's USD 189 reduction averages those dates. The USD 241 reduction refers to the main experiment alone. The feedforward and LSTM rules trained on ES also beat the MLP by USD 1,200 and USD 1,137 on average. Their USD 63 difference is uncertain (feedforward minus LSTM interval $[-170,47]$ dollars).
+\textbf{Did the LSTM beat the feedforward network?} I trained both to limit severe losses. The LSTM improved on the pricing MLP on all 30 dates. The feedforward rule did so on 27. The LSTM led in calm markets, but the feedforward rule gained more at high volatility. Averaged over all dates, the feedforward rule saved USD 1,200 per call relative to the MLP and the LSTM saved USD 1,137. Can we trust that USD 63 lead? The 95\% interval for the difference in ES (feedforward minus LSTM) runs from $-170$ to $47$ dollars. It includes zero, so either network could have the advantage. Even when trained on squared loss, the LSTM reduced ES by USD 1,097 relative to the MLP.
 
-All three comparisons against the MLP reached the smallest attainable adjusted $p$-value (0.0144, Holm correction for 144 tests). I resampled paths and initialisations jointly 10,000 times, fixing dates, training paths and chosen network widths. Three of ten initialisations helped choose each width. The policy-gradient ES rule illustrates the risk. Its gap against guarded Heston averaged $-\$804$ on those three and $+\$2{,}303$ on the remaining seven. Its overall interval includes zero.
+\textbf{Which hedge offered the best protection?} The covariance hedge had the lowest average ES in each volatility group. It beat the MLP by USD 1,689 per call and the feedforward rule by USD 490 (95\% interval USD 417 to 569). Both gains and those of the three network variants over the MLP remained significant after Holm correction for 144 tests (adjusted $p=0.0144$ each).
+
+I resampled paths and starting weights together 10,000 times, holding dates, training paths and network widths fixed. Other dates could change the ranking.
+
+\textbf{Did every direct rule help?} The policy-gradient ES rule was unstable. It saved USD 804 against guarded Heston on the three runs used to choose width but lost an extra USD 2,303 on the other seven. Its interval includes zero.
 
 
 \subsection{A cheaper estimate can hide risk}
-Imagine buying back the option on day ten. A model that quotes too low a price makes this exit look cheaper even if the seller has changed nothing. To isolate this effect I keep the premium plus interest fixed and change only the estimated cost of buying back one unhedged call (strike 2,500) or three (2,375, 2,500 and 2,625). This separate portfolio test averages the worst 2.5\% of losses (ES at 97.5\%).
+Underpricing a call makes buying it back on day ten look cheaper. I fix the premium plus interest and vary only the estimated cost of repurchasing one unhedged call (strike 2,500) or three (2,375, 2,500 and 2,625). Here ES averages the worst 2.5\% of losses.
 
 The MLP reduced estimated ES by USD 18.44 for one call and USD 133.31 for three (paired 95\% intervals for MLP minus guarded Heston $[-29.62,-7.35]$ and $[-140.77,-124.78]$ dollars). At the highest strike, 8,147 of 30,000 network prices were even negative. Changing calibration as well moved the single-call gap to $+\$3.43$ (interval $[-8.20,14.63]$). A lower estimate alone offers no protection.
 
-Where does the difference come from when the seller also trades? In notebook 21, I switch four choices between Heston and the MLP in all 16 combinations under the same simulated market. These choices are calibration, premium, hedge and day-ten valuation. Averaging each contribution over all switching orders (Shapley decomposition) attributes USD 388.85 of the USD 488.62 ES reduction to the hedge for one call. For three calls, the premium matters more.
+With trading, I switch calibration, premium, hedge and day-ten valuation between Heston and the MLP in all 16 combinations on the same paths (notebook 21). Averaging over all switching orders (Shapley decomposition) attributes USD 388.85 of the USD 488.62 ES reduction to the hedge for one call. For three, the premium matters more.
 
 \subsection{Other ways to estimate prices}
 With only 1,024 training calls, a Mat\'ern Gaussian process with constant mean predicted prices more accurately than a small network (MAE 4.39 versus 19.35 points on 9,599 validation calls). With more examples the selected MLP reached 1.26 (notebook 12). A Gaussian process also guided calibration better than uniform search but lagged local optimisation (notebook 13).
 
-The physics-informed network (PINN) \cite{pinn} tests a different idea. Does penalising deviations from Heston's equation improve prices? In the ANN02 appendix I added a unit-weight penalty, keeping data, payoff and boundary terms fixed. Across 30 parameter sets and three starts each, the average root mean square equation error fell from 0.5183 to 0.0140 on 4,096 separate interior points. Yet on 1,024 common test states per set at strike 100, call MAE rose from 1.3696 to 1.6462 currency units and delta MAE rose by 0.03127. Better agreement with the equation did not improve predictions. Neither exercise tests hedge losses.
+Does penalising deviations from Heston's equation improve prices? In ANN02 I added a unit penalty to a physics-informed network (PINN) \cite{pinn}, keeping data, payoff and boundary terms fixed. Across 30 parameter sets and three starts each, the mean equation error (root mean square at 4,096 interior points) fell from 0.5183 to 0.0140. Yet on 1,024 shared test states per set at strike 100, call MAE rose from 1.3696 to 1.6462 currency units and delta MAE rose by 0.03127. Neither exercise tests hedge losses.
 
 
 \section{Conclusion}
-\textbf{Can the network replace Heston?} Only for some tasks. Computing 1,024 prices and deltas was about 60 times faster than guarded Heston with varied inputs and five times faster with shared inputs. On 2023 quotes the network missed by about one extra index point at the same parameters. In 2020--2022 both lost accuracy in volatile markets even as the gap narrowed.
+\textbf{Which method would I use for prices?} The MLP for screening and numerical Heston for final checks. For 1,024 prices and deltas the MLP was about 60 times faster with varied inputs and five times faster with shared inputs. Its error on 2023 quotes was about one point higher. In 2020--2022 high volatility hurt both methods even as the gap narrowed.
 
-\textbf{Does the seller lose less?} In the main simulation, daily hedging with the MLP reduced average loss in the worst 5\% of cases by USD 241 per call. There was no clear reduction across all cases. Both sellers received the same premium, so only trading could explain the gap. On day ten, however, the MLP cut estimated risk by USD 133 for three calls simply by pricing the same position lower.
+\textbf{Did the seller lose less?} In the main simulation the MLP's trades reduced severe losses by USD 241 per call, with no clear drop in mean loss. A lower risk estimate alone can mislead. On day ten, simply pricing the same three calls lower cut estimated risk by USD 133.
 
-\textbf{Would I rely on that advantage in a crisis?} No. The MLP reduced severe losses on all 20 low and moderate volatility dates. Heston regained the lead in six of ten high-volatility settings. Across 30 additional settings, two networks trained directly on extreme losses beat the pricing MLP on average. The covariance hedge performed best.
+\textbf{Which hedge would I test next?} In the exploratory comparison the MLP beat the Heston delta on all 20 calm or moderate dates but lost on six of ten volatile dates. The feedforward network and LSTM trained to limit severe losses both beat the pricing MLP on average. Neither clearly beat the other. They choose trades, so these gains tell us nothing about pricing accuracy. I would first test the covariance hedge, which gave the best average protection in all three groups (Table~\ref{tab:comparison}).
 
-\textbf{Which method would I use?} I would screen large batches with the MLP and check final prices with numerical Heston. To limit severe losses, I would first test the covariance hedge that led the exploratory comparison (Table~\ref{tab:comparison}). A market test would require fixed rules, real-time variance estimates and observed losses on a tradable instrument.
+Of these three strategies, only the covariance hedge used simulated variance. A market test should give all rules the same real-time variance estimate and position limits, then measure losses on a tradable instrument.
 
 \clearpage
 \appendix
