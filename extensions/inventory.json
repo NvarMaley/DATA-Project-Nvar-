@@ -29,19 +29,19 @@
       "cells": 8
     },
     "notebooks/06_heston.ipynb": {
-      "sha256": "2e82cc0e1744994270c4fa10802d5b1d107af704cb77ef878508d4a031865e7d",
+      "sha256": "ece34d869840cf75ac5bbed5f43c70b371f0c074dd9dcb436c50c0c3bb39f306",
       "cells": 6
     },
     "notebooks/07_pde.ipynb": {
-      "sha256": "1d4bf39ae0ae607192c13c9b0115a6d473d16fd67f9dd065624bfcb3d4471de7",
+      "sha256": "b75194556d2ef7046717bb0d252b7825297da5189d3224ed6a6b9f472217c559",
       "cells": 5
     },
     "notebooks/08_mc.ipynb": {
-      "sha256": "495d67e139fdb1ba24058be962385ad3a4355078b3e4f6f09dee2d9d9089b9aa",
+      "sha256": "eb0a2690ab8e85171485d9436d1267b57f83988dadc25f35e6e5232fc6be3693",
       "cells": 7
     },
     "notebooks/09_calibration.ipynb": {
-      "sha256": "f4ec1927fd1cc2c4bebf40975389f898e9b58308c9be68c53960108240550229",
+      "sha256": "21c0c04a79e689bc221ee04d75d8ee05f25b56f6af5bfe331a86f1268d79ac0a",
       "cells": 9
     },
     "notebooks/10_synthetic.ipynb": {
@@ -49,7 +49,7 @@
       "cells": 5
     },
     "notebooks/11_mlp.ipynb": {
-      "sha256": "20598bc75d5564a3c326fc18fe4c1b3af07886583ac111a2fd5187c6dc7e3715",
+      "sha256": "93f9c5c83314b37fa6f5173f7ab7e2bdd2f3e74e858ef52b5d4cc57f46c43294",
       "cells": 7
     },
     "notebooks/12_gp.ipynb": {
@@ -69,7 +69,7 @@
       "cells": 5
     },
     "notebooks/14_validation.ipynb": {
-      "sha256": "8b636e6b797b44ccb22783a9f79a91534cea840d32bd8098128ebeb446ceeb1a",
+      "sha256": "8ed6c01b29ebb7edbc5debf0505ad0e0d66d41e7173fa55cbdc225dee6ea73a5",
       "cells": 5
     },
     "notebooks/15_evaluation.ipynb": {
@@ -85,7 +85,7 @@
       "cells": 9
     },
     "notebooks/17_confirmation.ipynb": {
-      "sha256": "1c42f2eb1dccc91dee4b9d1b57c3fe1c8242e4415fd85b744e914861ae29522f",
+      "sha256": "afff1a565dbe86ab0c5ee231baa2c1db410d533ff41b49e807d8215d4ef85b98",
       "cells": 15
     },
     "notebooks/17_controls.ipynb": {
@@ -93,7 +93,7 @@
       "cells": 4
     },
     "notebooks/17_nested.ipynb": {
-      "sha256": "ca758fc99748b63dd5294d515aec6bc32c0acce07967d104a74fe675d3f8e8c8",
+      "sha256": "278cda840fca349a8f761e05e17edb3a913f0a74c02e15641db0db9b406d31ff",
       "cells": 6
     },
     "notebooks/17b_regimes.ipynb": {
@@ -129,11 +129,11 @@
       "cells": 7
     },
     "notebooks/21_shapley.ipynb": {
-      "sha256": "5a954d2220dfa1da29b01684425009ebffe2e070b050d253dcf9e9615efd3aeb",
+      "sha256": "c2994852b604fc7e20861ff2a04cdfb79b733d5de40f0b6ede6c8c98dfe824cb",
       "cells": 5
     },
     "notebooks/22_audit.ipynb": {
-      "sha256": "641bf2a5521e0c0b29328846f072671161ff649e5bfc451c1bb3cf424bb7f6c1",
+      "sha256": "79bf735f6b93ae7d07ffa39b795ae68bc5e0d259ce55f3adae09bf76cda8753b",
       "cells": 12
     },
     "notebooks/23_exhibits.ipynb": {
