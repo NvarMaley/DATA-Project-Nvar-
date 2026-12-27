@@ -1,7 +1,7 @@
 {
   "notebooks": {
     "notebooks/00_protocol.ipynb": {
-      "sha256": "23f688d8dd244a3e5696eb302674c86b61daabf3a2bd3922d3278dda5dc25387",
+      "sha256": "213969607d6371eb6d5709c4ccaf4f32d06a8c4334fd6da9bbe536f8d7926413",
       "cells": 2
     },
     "notebooks/00_study.ipynb": {
