@@ -1,11 +1,11 @@
 {
   "notebooks": {
     "notebooks/00_protocol.ipynb": {
-      "sha256": "06ea52815f0d263dbdc6a5a0dc1bc12cd390ad129e55dd6a6116b801f332be1d",
+      "sha256": "8576d5ef8122128097a12257096d13cdb0686b289f1ee05b9bd4168659941309",
       "cells": 2
     },
     "notebooks/00_study.ipynb": {
-      "sha256": "ec93de91d11a7cd9b0e554286ccc8e8a841bb61d7c1ab54b5eaddd639efcb3c5",
+      "sha256": "9399c4338ad27ceaead85f63e9e1bea401adb072569755091c77bdf0716625a5",
       "cells": 2
     },
     "notebooks/01_calendar.ipynb": {
@@ -17,7 +17,7 @@
       "cells": 6
     },
     "notebooks/03_forward.ipynb": {
-      "sha256": "7452914f7308dcf9c6faa1c30a95dd5db8dd52ad72bfc0865e590849cfa2439d",
+      "sha256": "3d7dfa7130df263873d786c9c893b015f4dff2380dbb9f879b0ab6e325601213",
       "cells": 4
     },
     "notebooks/04_settlement.ipynb": {
@@ -45,20 +45,20 @@
       "cells": 9
     },
     "notebooks/10_synthetic.ipynb": {
-      "sha256": "35cb7b1f7e83bb0860c49cbd63ebbb93bd66bdc80d12169991035841d0a156da",
-      "cells": 4
+      "sha256": "eb4dfe07896ccbb37a0130b9c7998c851e66b18b24c9dc309d4f4b17616c5eea",
+      "cells": 5
     },
     "notebooks/11_mlp.ipynb": {
       "sha256": "20598bc75d5564a3c326fc18fe4c1b3af07886583ac111a2fd5187c6dc7e3715",
       "cells": 7
     },
     "notebooks/12_gp.ipynb": {
-      "sha256": "3c06ff3739c9f69e78c0ef9a5db615b2af313d46dc047b14643780b5df4e55be",
-      "cells": 7
+      "sha256": "d69d22128f90b463e167e3807520c2befc5570373bacbe62405d857bd32df231",
+      "cells": 8
     },
     "notebooks/13_search.ipynb": {
-      "sha256": "33446eb92f74b4a90b99d512d68a110bfa54f52a54ada124a418b280c6310826",
-      "cells": 6
+      "sha256": "875aeeb74be41e7672f3fe9a9a6659e8eb008135117440686f7ef704b8d21d5b",
+      "cells": 7
     },
     "notebooks/14_freeze.ipynb": {
       "sha256": "7df3791f3ffb9535c71b88b0f41d99be0a4e4d816c61d0db7ccfcabe79192103",
@@ -69,7 +69,7 @@
       "cells": 5
     },
     "notebooks/14_validation.ipynb": {
-      "sha256": "57f3d78253b47ffb748efddaa888b659519d96faeba557691a3bf6e2a388e721",
+      "sha256": "8b636e6b797b44ccb22783a9f79a91534cea840d32bd8098128ebeb446ceeb1a",
       "cells": 5
     },
     "notebooks/15_evaluation.ipynb": {
@@ -81,8 +81,8 @@
       "cells": 6
     },
     "notebooks/16_hedging.ipynb": {
-      "sha256": "9f1a4c8f0f91f15e07c2bd396f4f566ed1452c5dd28d8b7864f975c8d89ddb33",
-      "cells": 8
+      "sha256": "1aa779ef95fe206ca9c894be0de58eabfea86d4f917e02e0ae98abe73173c05b",
+      "cells": 9
     },
     "notebooks/17_confirmation.ipynb": {
       "sha256": "1c42f2eb1dccc91dee4b9d1b57c3fe1c8242e4415fd85b744e914861ae29522f",
@@ -93,44 +93,44 @@
       "cells": 4
     },
     "notebooks/17_nested.ipynb": {
-      "sha256": "4b24513cbec9891fc5e2ac0d8a6df0cb0b947a0cf9f3921306417f5c0fe4b593",
+      "sha256": "ca758fc99748b63dd5294d515aec6bc32c0acce07967d104a74fe675d3f8e8c8",
       "cells": 6
     },
     "notebooks/17b_regimes.ipynb": {
-      "sha256": "d78fb649a8acea080f26360468ae948a910592871701ec64e8445dc46b2eefa2",
-      "cells": 7
+      "sha256": "f25ddc63509cfba932f19b0599be365ad0422710d92344590c5fea9d8debb2ce",
+      "cells": 8
     },
     "notebooks/18a_lstm.ipynb": {
-      "sha256": "65d20fba76048180d9fcaa1469704ac3e32de6eab9d80a21f74b4d33a60cffc0",
-      "cells": 7
+      "sha256": "c903b2e3384fed7f5208869c5cb627cefced0545ed3c720dd62c7579ffcc4e4d",
+      "cells": 9
     },
     "notebooks/18b_policy.ipynb": {
-      "sha256": "2f038a5e706f3803857265f5c6f84436cbf960af080d5559599b25fa4891799d",
-      "cells": 7
-    },
-    "notebooks/19_spy.ipynb": {
-      "sha256": "39d8e54664e848c52a669c70755b425d4a55a71b0799e266648aa7fa21143ed1",
+      "sha256": "7d3e8e39174889a51ac0a4bc0d3dd706f04d1074f9af9f0419a90d829e19c7cc",
       "cells": 10
     },
-    "notebooks/20a_basket.ipynb": {
-      "sha256": "adc5d0beca45ab0b5059ee3c234e5087378d5288a92b7d7ab2cedcd9700dd87a",
-      "cells": 5
+    "notebooks/19_spy.ipynb": {
+      "sha256": "87e54ea899cbfcdf9d58822960df5210027c05fdfe16df1e3180d12d48f67e64",
+      "cells": 11
     },
-    "notebooks/20b_mixture.ipynb": {
-      "sha256": "067770f59202fc7cba920b2961fd98d99f529ef978702aecf308ec9bb5043273",
+    "notebooks/20a_basket.ipynb": {
+      "sha256": "86586cc3810d53d5d8457d06731e0aeea6ee4f9084e90a9731fe88cb84f710a1",
       "cells": 6
     },
+    "notebooks/20b_mixture.ipynb": {
+      "sha256": "d445bf3bd182ae51b7c47724f2e47612fa50e35266f97794c3faea59d83b0473",
+      "cells": 7
+    },
     "notebooks/20b_regimes.ipynb": {
-      "sha256": "6f5a11571ccb3b9107cb0808114c00408d9f8afff8c28cf22649c5557edf01aa",
+      "sha256": "739b0bd85b4e649d59e59fa664cd5b797d45e20f513a465588f31966f3695c49",
       "cells": 4
     },
     "notebooks/21_modules.ipynb": {
-      "sha256": "c3b494cff99ca71dc4359837ee869b4d1b59a5879c4eaa32298738f280fb7c79",
-      "cells": 6
+      "sha256": "019a14251f1c6a0dade1e9d7c55a3a167ea026a789f49a60ca9241fa8e6db6d4",
+      "cells": 7
     },
     "notebooks/21_shapley.ipynb": {
-      "sha256": "84b9c12f06014b8552a4849bbea0abb280f133609f4295a133ec7d7f0ab90e23",
-      "cells": 4
+      "sha256": "5a954d2220dfa1da29b01684425009ebffe2e070b050d253dcf9e9615efd3aeb",
+      "cells": 5
     },
     "notebooks/22_audit.ipynb": {
       "sha256": "641bf2a5521e0c0b29328846f072671161ff649e5bfc451c1bb3cf424bb7f6c1",
@@ -361,7 +361,7 @@
     "extensions/plans/20b.md": "44ef1d03fd38287e4ad1d918f54309514fca2eb3c5cb14a9d0ec033e9145df93",
     "extensions/plans/21.md": "cb06ca374c5b92a0f8aa62f2c5d14ca8e6e72e06c215e15321a75eed79036bee",
     "extensions/plans/C04.md": "0b24026b0ec1506e0b19985ec2a6559778dd5a49416679634965ebc244acc6ed",
-    "extensions/replay.json": "70aa6171796a8c0c543449a789384bc7f9fce53fc7caec65d7c106ae1b824064",
+    "extensions/replay.json": "bc5bca8289d43b23660f1eeeaba393132d43d592bbcf424c96f97a0de617d2b1",
     "extensions/requirements-18.txt": "23a1c8b8ef231e454a8d9c8dea6ffbff3aa4ff2dfe17db4d44b9735082c4868d",
     "extensions/requirements-19.txt": "be7edda87e8c47c9d00cda747773b55a3bf52662d8bbd5858c8204787c11e6ad",
     "extensions/scripts/basket20.py": "ddefd0516b44f2c05fe4f15c97fa22d4be72fffeb89bc73a3f0fd1e992fe5cf4",
