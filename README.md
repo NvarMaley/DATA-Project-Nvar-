@@ -1,6 +1,6 @@
 # SPX options · Neural pricing, hedging and portfolio risk
 
-[Read the paper (PDF)](report/paper.pdf) · [Recreate its tables and figures](report/PLAN.md) · [Study guide](notebooks/00_study.ipynb) · [Research protocol](notebooks/00_protocol.ipynb)
+[Read the paper (PDF)](report/paper.pdf) · [Download the recorded presentation (MP4, 16 min 32 s, 826 MB)](https://github.com/NvarMaley/DATA-Project-Nvar-/releases/download/ada-2026-video/SPX-Nvar-Maley.mp4) · [Recreate its tables and figures](report/PLAN.md) · [Study guide](notebooks/00_study.ipynb) · [Research protocol](notebooks/00_protocol.ipynb)
 
 ## Guiding question
 
