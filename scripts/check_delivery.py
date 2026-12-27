@@ -43,7 +43,7 @@ if (not guide.endswith('?') or guide == primary
         or primary not in (root/'SCOPE.md').read_text()
         or primary not in (root/'notebooks/17_confirmation.ipynb').read_text()):
     raise ValueError('Missing broader study question')
-for name in ('README.md', 'PROJECT_CHECKLIST.md', 'report/PLAN.md', 'report/paper.tex',
+for name in ('README.md', 'PROJECT_CHECKLIST.md', 'report/PLAN.md',
              'notebooks/00_study.ipynb', 'notebooks/00_protocol.ipynb',
              'notebooks/23_exhibits.ipynb'):
     content = (root/name).read_text()
@@ -52,7 +52,16 @@ for name in ('README.md', 'PROJECT_CHECKLIST.md', 'report/PLAN.md', 'report/pape
                             if c.cell_type == 'markdown')
     if not 0 <= content.find(guide) < content.find(primary):
         raise ValueError('Study framing differs from the guide or G1 in '+name)
-print('Verified guiding question and primary experiment across paper and study guides')
+print('Verified guiding question and primary experiment across study guides')
+# The PDF and the exhibit inputs were checked together at publication.
+report = root / 'report'
+published = json.loads((report / 'checksums.json').read_text())
+for path in (report / 'paper.pdf', report / 'charts.tex',
+             *(report / 'exhibits' / (name + '.tex') for name in
+               ('timing', 'market', 'hedge', 'regimes', 'policies'))):
+    if sha256(path.read_bytes()).hexdigest() != published[path.name]:
+        raise ValueError('Changed paper or exhibit: ' + path.name)
+print('Verified the English PDF and all published exhibit files')
 
 links = '\n'.join((root/name).read_text() for name in ('PROJECT_CHECKLIST.md','README.md','SOURCES.md'))
 for target in re.findall(r'\]\(([^)]+)\)', links):

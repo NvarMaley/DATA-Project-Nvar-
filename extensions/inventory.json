@@ -141,11 +141,11 @@
       "cells": 12
     },
     "notebooks/23_exhibits.ipynb": {
-      "sha256": "9f3b6e8a5b51b8ad7af88a30a56dc7bcc5b6fc080fab19b124bebdce97b54646",
+      "sha256": "74994a252ea45457aaf7f280dc968e6b926909bd330faec024d41b01e2287a66",
       "cells": 11
     },
     "notebooks/25_reproduction.ipynb": {
-      "sha256": "548b6d3ebe9d3548aafe87d798656bc59bfaf296b93dad0a0e9165611c015e45",
+      "sha256": "ff92694de5ea7af4e4fdd13cc3a71b241c9490cdaa3028376a7f7ab49c72edbb",
       "cells": 5
     },
     "notebooks/ANN01_pinn.ipynb": {

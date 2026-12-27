@@ -1,6 +1,6 @@
 # Machine Learning Approximations of the Heston Model for SPX Options: Pricing Accuracy, Computational Efficiency and Hedging Risk
 
-[Read the article](paper.pdf) · [LaTeX manuscript](paper.tex) · [References](studies.bib) · [Run the notebook checks](../notebooks/23_exhibits.ipynb)
+[Read the article](paper.pdf) · [References](studies.bib) · [Run the notebook checks](../notebooks/23_exhibits.ipynb)
 
 ## Guiding question
 
@@ -24,7 +24,7 @@ The [generator](make_exhibits.py) creates LaTeX tables and vector drawings from 
 | Figure 1 · 30 fitted Heston laws | [Date-level contrasts](../extensions/evidence/17b/result/contrasts.csv) | [regimes.tex](exhibits/regimes.tex) |
 | Figure 2 · Nine hedge rules | [Policy comparisons](../extensions/evidence/18c/result/contrasts.csv) | [policies.tex](exhibits/policies.tex) |
 | Appendix B · Eight charts | [Chart generator](make_appendix.py) | [charts.tex](charts.tex) |
-| Appendix C · Table 4 | [Comparison generator](make_comparison.py) using the timing, market and confirmation records above and [extension results](../extensions/evidence/) | Embedded in [paper.tex](paper.tex) |
+| Appendix C · Table 4 | [Comparison generator](make_comparison.py) using the timing, market and confirmation records above and [extension results](../extensions/evidence/) | Table 4 in the [PDF](paper.pdf), verified by [checksum](checksums.json) |
 
 The [study guide](../notebooks/00_study.ipynb) links to individual calculations. [Notebook 25](../notebooks/25_reproduction.ipynb) separates replay from fresh estimation. The [data inventory](../SOURCES.md) documents external sources. In the paper, “guarded” and the notebooks’ “optimised” refer to the same numerical implementation.
 
@@ -40,26 +40,8 @@ diff -u report/charts.tex runs/charts.tex
 ./python.sh report/make_comparison.py --check
 ```
 
-No differences are expected. Section 9 of notebook 23 performs the same verification in temporary storage for the five main exhibits during the standard replay. Check both appendices separately as shown above. To regenerate Table 4, run `./python.sh report/make_comparison.py`. Its output is the marked block in Appendix C of `paper.tex`, including both comment lines.
+Both diff commands should print nothing. Section 9 of notebook 23 repeats the first comparison in temporary storage. The final command regenerates Table 4 and compares its SHA-256 digest with the one recorded for the table used in Appendix C. To inspect the generated table, run `./python.sh report/make_comparison.py` without the flag.
 
-## Typeset the paper
+## Reading the article
 
-The published PDF can be read without installing TeX. For an independent build use the [SIAM journal article distribution](https://epubs.siam.org/journal-authors), release [251216](https://epubs.siam.org/pb-assets/macros/standard/siamart_251216.zip). Keep the complete unmodified distribution together, as specified in the class header. The class and BibTeX style are external typesetting dependencies. The repository contains the manuscript, bibliography, generated inputs and PDF.
-
-For Overleaf, open a new project containing the distribution and add `paper.tex`, `charts.tex`, `studies.bib` and the `exhibits` subdirectory. Select `paper.tex` as the main document and pdfLaTeX as the compiler. Use the supplied generated inputs. Overleaf does not need to execute the Python analysis.
-
-For a local build, set `SIAM_DIR` to the absolute path of the extracted distribution containing `siamart251216.cls` and `siamplain.bst`. Use a TeX Live installation with latexmk, pdfLaTeX, BibTeX, the class dependencies, amsfonts, booktabs and microtype. From the repository root run
-
-```sh
-mkdir -p runs/article-build
-cp report/paper.tex report/studies.bib runs/article-build/
-./python.sh report/make_exhibits.py --out runs/article-build/exhibits
-./python.sh report/make_appendix.py > runs/article-build/charts.tex
-(
-  cd runs/article-build
-  export TEXINPUTS=".:${SIAM_DIR}//:" BSTINPUTS=".:${SIAM_DIR}//:"
-  latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
-)
-```
-
-The rebuilt PDF appears in `runs/article-build`. TeX versions, installed fonts and creation timestamps can affect PDF bytes. Compare the exhibit sources and the printed numbers. The [course requirements](https://unil-ada.github.io/materials/project/project-requirements.pdf) govern the article format and tool declaration. Appendix A identifies the generative tools used for the study and the manuscript.
+The [English PDF](paper.pdf) uses the SIAM journal article style. Pages 1–10 present the study. Page 11 contains the tool declaration and references. Appendices B and C on pages 12–14 show the additional charts and the comparison by task. The [checksums](checksums.json) identify the PDF and its generated tables and figures. The [course requirements](https://unil-ada.github.io/materials/project/project-requirements.pdf) specify the format and the accompanying code.

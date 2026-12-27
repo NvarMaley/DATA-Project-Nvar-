@@ -1,5 +1,6 @@
 """Generate the Appendix C table from the study records. OpenAI Codex assisted."""
 import argparse
+from hashlib import sha256
 import json
 import sys
 from pathlib import Path
@@ -123,10 +124,10 @@ def comparison():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Verify the table in paper.tex")
+    parser.add_argument("--check", action="store_true", help="Verify the generated table against the recorded Appendix C digest")
     if parser.parse_args().check:
-        paper = Path(__file__).with_name("paper.tex").read_text(encoding="utf-8")
-        if paper.count(START) != 1 or paper.count(END) != 1 or comparison() not in paper:
+        hashes = json.loads(Path(__file__).with_name("checksums.json").read_text(encoding="utf-8"))
+        if sha256((comparison() + "\n").encode("utf-8")).hexdigest() != hashes["comparison.tex"]:
             sys.exit("Appendix C differs from the recorded results.")
         print("Verified Appendix C against the study records.")
     else:

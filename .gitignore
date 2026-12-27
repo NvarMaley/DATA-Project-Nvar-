@@ -16,3 +16,6 @@ Icon?
 /extensions/rebuild13/
 /extensions/rebuild17b/
 /extensions/evidence/18_reconstruction/
+
+# Keep the manuscript separate from the published PDF and exhibits.
+/report/paper.tex

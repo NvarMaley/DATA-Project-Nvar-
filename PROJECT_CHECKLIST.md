@@ -62,10 +62,10 @@ The [data guide](SOURCES.md) distinguishes included inputs, frozen extracts and 
 
 ## Author and submission checks
 
-- [x] 24 · [English SIAM paper](report/paper.pdf). Ten pages including references. The [source guide](report/PLAN.md) maps the three tables and two figures to their inputs. Section 9 of [notebook 23](notebooks/23_exhibits.ipynb) verifies the regenerated exhibits.
-- [x] 24 · Appendix A identifies OpenAI ChatGPT and Codex, Anthropic Claude and their respective roles in the research, code, checks and manuscript. The [article source](report/paper.tex) identifies the SIAM typesetting tools.
+- [x] 24 · [English SIAM paper](report/paper.pdf). Ten pages of main text, followed by the declaration, references and appendices. The [exhibit guide](report/PLAN.md) maps the main tables and figures, eight supplementary charts and Table 4 to their inputs. Section 9 of [notebook 23](notebooks/23_exhibits.ipynb) verifies the regenerated exhibits.
+- [x] 24 · Appendix A identifies OpenAI ChatGPT and Codex, Anthropic Claude and their respective roles in the research, code, checks and manuscript.
 - [ ] 24 · Author review. Read the final text, confirm the tool declaration is complete for the materials being submitted and verify any subsequent edits against the evidence.
-- [ ] 26 · Include the approximately 15-minute individual presentation or, if too large for GitHub, a working link. Verify anonymous access to the recording and the PDF.
+- [x] 26 · The [study overview](README.md) links to the recorded presentation and the English PDF. Both downloads were verified without signing in.
 - [ ] 26 · Verify the registered full name on the GitHub profile and public access to the exact submission commit. Repeat the clean check after packaging. Keep the submitted history and repository available until grading is final.
 - [ ] 26 · Email the teaching assistant by 27 December 2026 at 23:59 Zurich time. Use the subject “ADA 2026 submission — Lastname Firstname” and include the repository URL and the full 40-character commit SHA.
 
