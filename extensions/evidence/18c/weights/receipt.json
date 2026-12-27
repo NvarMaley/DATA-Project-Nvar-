@@ -1,0 +1,99 @@
+{
+  "files": {
+    "final.npz": "be95cd42b1c4f9471126cd0b0164b5487c0056389f1ad069bb91e693a17dbdfc",
+    "training.json": "bbd84d91d2848539dc4809bd7f083cae0fabfa571e9374c78af0b2d7a21ececd",
+    "validation.csv": "4f642ba1e660039ef161852a45be386e6204e0e24a6762454f443d6860c4d4bc"
+  },
+  "jobs": {
+    "00.npz": "cfc520f02847d197216a13f53d55aa9dca51ff8cceaaa169695da15881a507fb",
+    "01.npz": "d7f2841e31c79be40a8d10296f8ee51b3b70c959b9de6a426219cfe7a3f29d0e",
+    "02.npz": "dbe61628b547856e2a816253f5aa2aae2fba9ed872656d515e2b60e0d113d5b6",
+    "03.npz": "06632ce8e75eb8b1fb8af49f67e74151fa3dfd642bb74cde02a107cf4f659545",
+    "04.npz": "d34ff89210c9bb4bd772bb39753f797deb2e9c8f1a2097e47354824d2ab33969",
+    "05.npz": "9ad1a8b04d5988e2a6ab4eba7db9f3efcd1c64bd9c0e6d65e77270a104df3a12",
+    "06.npz": "0473c1c07cdc5053672ec4864272ef005a8ff7266028fc5c62f46a9aeced0741",
+    "07.npz": "57306047a021085709476acab046c57ad33ff69aea4cd317ad790d7b91cc9ba5",
+    "08.npz": "40f7dd4f1b305bb05e543de64215bd5547d5c8025df9788cd30d1776ca1a567f",
+    "09.npz": "07fbb66f0d4c6a23f62e1ca70f98f6380b68685e7e17d7f5ee7c5a33d8717bd5",
+    "10.npz": "d2a914d3b7ee114c30d55b5db815f4490e665b3c2e6647caa19c575bf4c71855",
+    "11.npz": "f1dbe685d79c127634385b13f6f29fad07cab64c8be6fcaca3f07e6f32ad8627",
+    "12.npz": "831aeb6241c0a34f63403f5d8708e35978aefec9179e62c92b40c1938f4a174a",
+    "13.npz": "8aa49fa2075c6731578d3505452ef3ce6c4e1175e1c9121c1bb3b164f998cd85",
+    "14.npz": "6b309efc3adae7646d5565c13670209559f9b4a287ae1bb52dfee962380142e6",
+    "15.npz": "2a6c4027f17fcbbb0d7e5e2833c81ebc58fc2d83dbb93eb16ed14f942ce9cc1a",
+    "16.npz": "426cdc63d5a18acc0919575e682e57307f06bf89582d829724f7aa843c0b775e",
+    "17.npz": "3314d746f0256de5cbbef829707ed8d9a5f06039d86337ec4dc78d35e6ea5b82",
+    "18.npz": "f81ad4799ee773b6e7ca676f4d154c5139b57b01560b4307a8fec72386cb366b",
+    "19.npz": "0809d61125ebfbf0f64c6680cb5b64a25d34640c14751bc395d53a4a400624b7",
+    "20.npz": "48e4edf6864611ae5d9d1e247fe2aa0db3ec2eca9e337045e789e4398b05653a",
+    "21.npz": "0e5352fa9a8957eac7aa88d6ae9aff89863d4dded785c2fe8daf166d00634442",
+    "22.npz": "b28ae171a6ea0eba20ed6374854220b27fcef3bf6961a03489e5ac0b683c6b1c",
+    "23.npz": "b15edf2ccd6d2bb824080876fd4d42e3faef0e267b99a9b08a062193b74df834",
+    "24.npz": "5a5c4c4cd13bdd664cdf982ab6716a2667f3fb2ee3288e1d7161d92ab98175ea",
+    "25.npz": "e654fcd5261b28134f9ee6ca1c73f1001af82f8dc0dcf07da3468832f46cb946",
+    "26.npz": "d55c4965bd21a9ae593b4385849e584539dfb3a15220a2c2989327d7299a468e",
+    "27.npz": "4e24b9e6243755e97fcae3f0e847e334d5c2ea02717520fd25640a5bacd20621",
+    "28.npz": "76c5b056980b2e9249a979652ee68e5d421c9d7b3bc950cafe412f475e01537e",
+    "29.npz": "74ff1c6375cb016b413e69b5421096d3a506de152aad0b19817fbcf7c5d83bfc",
+    "30.npz": "895104cacde5670ddaf5e93d2fbcec0be4a1bd440e71471c678858e0c6849b04",
+    "31.npz": "301040e4578659c8d176804c9883adfd5e51985a3b1f28b43029e92f12999291",
+    "32.npz": "ce4ff6b7c9987eedc7fd0d5c834f2698def47962ba0617927593ec2fc2df01bf",
+    "33.npz": "1d3684794c1fa5a352ecac799688e3a95e7198724b7bb7bbd415d71264f1d7ac",
+    "34.npz": "da17a803c2765fbf7feb42d413c3940cd1a1e4cce42fd99f22291a45441bf650"
+  },
+  "parents": {
+    "extensions/evidence/18/final.npz": "d1acca93e1962ace2dd60d347e35436d11e2f4712cf1c419bc7a442565bb2d21",
+    "extensions/evidence/18/selection/selection.json": "b3548fec1631479b208adc91b4a506cc83c3f9074ca1613b68b75c39e215d797",
+    "extensions/evidence/18/selection/training.json": "35150952a66685b0836093f3f9aff39f5c554620661ea533358dba702321b37a"
+  },
+  "plan": {
+    "chosen": {
+      "ff_es": [
+        15,
+        16,
+        17
+      ],
+      "lstm_es": [
+        3,
+        4,
+        5
+      ],
+      "lstm_mse": [
+        6,
+        7,
+        8
+      ],
+      "rl_es": [
+        21,
+        22,
+        23
+      ],
+      "rl_mse": [
+        24,
+        25,
+        26
+      ]
+    },
+    "source": {
+      "evidence/hedge16.npz": "70c70435ccb850fae8b46a04fb32e4d738e8177bac0eef07cf02ca0047bf2d88",
+      "evidence/risk17.npz": "195b393eacf6c24922da8b8c3709a67e076cdf749e218e949467e78bbf0cf415",
+      "extensions/evidence/18/selection/selection.json": "b3548fec1631479b208adc91b4a506cc83c3f9074ca1613b68b75c39e215d797",
+      "extensions/scripts/policies18.py": "6f49394da1839e55191d44e5a864fc11c16a02b3df6664fd2937a126f2ff6044",
+      "extensions/scripts/train18c.py": "41f79b1ff979f22c096788baa461b1a14f59b03c596741714c149231bc876abd",
+      "src/spxv2/__init__.py": "4eeb9f482f34ebcc0282abea777e05861a56905cf53b4cc25cdff014312d2831",
+      "src/spxv2/hedge_ledger.py": "3e58332202644f121ccda9fe7d785682ae7112221f11f42d4a9d9fd93372dc8f"
+    },
+    "torch_seeds": [
+      3436601818,
+      2611344020,
+      951615618,
+      992910779,
+      2312712188,
+      1801520069,
+      1523137344,
+      523136878,
+      360204986,
+      314871503
+    ]
+  }
+}

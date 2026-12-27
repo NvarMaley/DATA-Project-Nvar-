@@ -44,6 +44,7 @@ For the daily hedge of one short ATM call with a one-basis-point fee, the estima
 | Does the hedge benchmark matter? | [17 · Time steps and covariance](notebooks/17_controls.ipynb) compares three simulation grids and a hedge that responds to variance shocks. |
 | Does the ranking persist across calibrations? | [17b · Hedge stability](notebooks/17b_regimes.ipynb) compares 30 fitted laws on 900,000 simulated paths. The price-delta comparison varies by date and benchmark. |
 | Can the hedge itself be learned? | [18a · LSTM](notebooks/18a_lstm.ipynb) and [18b · Reinforcement learning](notebooks/18b_policy.ipynb) change the decision rule on common paths. The selected widths differ across training objectives. Only one of three RL tail-policy seeds improves on the guarded hedge. |
+| Do learned hedges transfer across fitted laws? | [18c · Joint comparison](notebooks/18c_transfer.ipynb) evaluates nine rules under the 30 laws of chapter 17b. Ten fits per learned policy separate training variability from path variability. The exploratory ES95 comparisons use Holm correction across the four panels. |
 | What changes with early exercise? | [19 · American options](notebooks/19_spy.ipynb) measures theoretical exercise regret on SPY. Every evaluation record lies outside the training range in spot. |
 | Does projection help in high dimensions? | [20a · Basket](notebooks/20a_basket.ipynb) compares full regression with projected inputs. |
 | Do results vary by regime? | [20b · Mixture](notebooks/20b_mixture.ipynb) complements the lagged VIX analysis with volatility states estimated from past observations. |
@@ -91,7 +92,7 @@ The default replay checks the packaged evidence and recomputes the analyses in f
 
 | Task | Recorded workload or planning estimate | Resources and evidence |
 |---|---|---|
-| Review all 37 notebooks | Allow several minutes after installation. Each chapter runs in a fresh kernel. | Python 3.12 and [base requirements](requirements.txt). Allow about 6 GiB free for a checkout, Git history, environment and replay files. The tracked files occupy about 1.9 GiB. |
+| Review all 38 notebooks | Allow several minutes after installation. Each chapter runs in a fresh kernel. | Python 3.12 and [base requirements](requirements.txt). Allow about 6 GiB free for a checkout, Git history, environment and replay files. The tracked files occupy about 1.9 GiB. |
 | Rebuild quotes, settlement, forwards and implied volatilities | 156 monthly partitions. Allow several additional GiB for extracted files and intermediate tables. | Local CPU, bsdtar and C++17. The observed quote and forward directories occupied about 1.2 GiB and 838 MiB respectively. |
 | Recalibrate both numerical engines for 2010–2022 | 581.03 CPU hours across fits, equivalent to about 24 days of serial CPU time. | Mac and Linux CPU workers. Sum the cpu column in [the calibration ledger](evidence/calibration/fits.csv) and divide by 3,600. |
 | Rebuild parameter searches | 891,600 charged attempts and 80,244 separate audit evaluations. Search arms alone consumed 321.83 CPU hours. | Python 3.12 and C++17. The [search ledger](extensions/evidence/13/cost.csv) separates search and audit time. The saved replay skips optimisation. |
@@ -105,6 +106,7 @@ The default replay checks the packaged evidence and recomputes the analyses in f
 | Learned hedges | About 555 summed job seconds across 30 training and validation jobs. Transfer and evaluation are separate. | Linux CPU, [PyTorch environment](extensions/requirements-18.txt) for training only. |
 | SPY exercise | About 8.8 summed job hours for 204 monthly panels, excluding classifier fitting. | Linux CPU with C++17, [classifier environment](extensions/requirements-19.txt) and external sources for a fresh fit. |
 | Basket and volatility states | Run the saved comparisons in the notebook review. Time the optional numerical reconstruction separately on the target CPU. | CPU with NumPy and SciPy. The two studies do not require a GPU. |
+| Joint transfer | The 35 extra fits used 676 summed job seconds. Transferring 50 models to 30 laws used 3,003 summed worker seconds before bootstrap. | Linux CPU workers, one thread per job. The [comparison](notebooks/18c_transfer.ipynb) uses 10,000 paired replicates per date. |
 | C04 appendix | 63,184 scheduled outcomes. Budget for a multi-day CPU rebuild. No final runtime measured yet. | CPU on macOS and Linux, C++17. The review reads verified monthly tables. |
 
 CPU hours sum work over processes. Parallel elapsed time depends on worker count, contention and collection. These timings describe particular runs.
@@ -155,6 +157,8 @@ The single-date hedge required extrapolation beyond at least one training range 
 
 [Hedge stability across calibrations](notebooks/17b_regimes.ipynb) qualifies the single-date result. With equal date weights, MLP minus optimised Heston net ES95 averages −413.78 USD for prior VIX below 20, −209.44 for 20 to below 30 and +57.53 for 30 or more. The high group's mean changes sign without 2011. The covariance hedge has lower simulated ES95 than the MLP on all 30 four-policy comparisons. The bootstrap intervals condition on ten selected dates per group. These exploratory simulations do not represent historical trades.
 
+[Joint hedge comparison](notebooks/18c_transfer.ipynb) uses 893,727 common paths out of 900,000. Across 30 equally weighted laws the MLP reduces ES95 by USD 188.56 on average versus optimised Heston. Both numerical implementations agree to far below one cent. The covariance hedge has the lowest mean ES95 (USD 4,787.11). Among the trained rules the feedforward ES hedge has the lowest mean, but its difference from LSTM ES is inconclusive. The reward-trained ES hedge changes sign against optimised Heston between the original three and additional seven seeds. These are exploratory comparisons with fixed calibration inputs.
+
 ## Local execution
 
 Run these commands from the repository root on macOS or Linux. To work interactively, select the new environment's Python kernel in Jupyter. Each notebook also contains its recorded outputs.
@@ -172,17 +176,23 @@ Before executing any notebook the replay checks every file listed in the [eviden
 Run the core tests with the command above. For the additional review checks, use the base environment with a C++17 compiler.
 
 ```sh
-for suite in c04 diagnostic17 select17b hedge17b merge17b evaluate18 fd19 gp12 search13 trace_archive game21 rebuild_workspace
+for suite in c04 diagnostic17 select17b hedge17b merge17b evaluate18 transfer18c inference18c fd19 gp12 search13 trace_archive game21 rebuild_workspace
 do
     ./python.sh -m unittest discover -s extensions/tests -p "test_${suite}.py" || exit 1
 done
 ```
 
-The optional training tests import packages outside the review environment. For `test_policies18.py` install `extensions/requirements-18.txt`. For `test_learn19.py` install `extensions/requirements-19.txt`. Use separate Python 3.12 environments, set `SPX_PYTHON` to the matching executable and run the relevant test with the same discovery command. OpenAI Codex also assisted with both policy test modules.
+The optional training tests import packages outside the review environment. For `test_policies18.py` and `test_train18c.py` install `extensions/requirements-18.txt`. For `test_learn19.py` install `extensions/requirements-19.txt`. Use separate Python 3.12 environments, set `SPX_PYTHON` to the matching executable and run the relevant test with the same discovery command. OpenAI Codex also assisted with the policy test modules.
 
 ## Full development training
 
 For a fresh fit from archived labels use Python 3.12 on Linux x86-64. Check the development inputs with `./python.sh scripts/retrain.py --check-inputs` in the base environment. Install requirements-training.txt in a separate environment, activate it, update SPX_PYTHON to its interpreter and run `TF_ENABLE_ONEDNN_OPTS=0 KERAS_BACKEND=tensorflow ./python.sh scripts/retrain.py --workers 2`. The model search first compares ten networks. The nine checks depend on the best direct and residual networks. Keep outputs under runs/refit11. Pass --resume only for a stopped run in the same environment. The saved inference route uses NumPy and SciPy. Hardware and math library versions can change low-order digits.
+
+## Reproducing the joint hedge comparison
+
+Run `./python.sh extensions/scripts/rebuild18c.py` in the review environment. This checks the saved weights and their provenance, recomputes the historical control scores and rebuilds all six tables from the [stored bootstrap draws](extensions/evidence/18c/result/complete.json). Read [the design](extensions/plans/18c.md) before interpreting the intervals.
+
+To regenerate the path-level evidence, install [the policy requirements](extensions/requirements-18.txt) in a separate Linux CPU environment. Set `SPX_PYTHON` to that Python executable and run `./python.sh extensions/scripts/rebuild18c.py --full`. It uses the 17b ledgers and the 15 selected models from 18a–b as inputs. It fits the other 35 models and reconstructs 30 loss and fee ledgers, 300,000 date-level resamples and the aggregate results in `runs/rebuild18c`. Allow at least 2 GiB of additional disk space for these outputs. Rerun the same command to resume. The compact checkout stores the resamples and digests of the large loss ledgers. A new fit can differ numerically across processors. Compare the resulting tables and path counts, as elapsed times also change archive hashes.
 
 ## Optional hedge development check
 

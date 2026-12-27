@@ -46,11 +46,12 @@
     "evidence/market23/archives.json",
     "evidence/market23/2023-02.zip",
     "evidence/09/regime.csv",
-    "extensions/evidence/17b"
+    "extensions/evidence/17b",
+    "extensions/evidence/18c"
   ],
   "notebooks": {
     "notebooks/00_study.ipynb": {
-      "sha256": "9399c4338ad27ceaead85f63e9e1bea401adb072569755091c77bdf0716625a5",
+      "sha256": "2dd13f045cf983e6e1897a104ae9cc7e4f180075dcd93959c6d74de8b3bca27e",
       "cells": 2
     },
     "notebooks/12_gp.ipynb": {
@@ -62,7 +63,7 @@
       "cells": 9
     },
     "notebooks/18b_policy.ipynb": {
-      "sha256": "7d3e8e39174889a51ac0a4bc0d3dd706f04d1074f9af9f0419a90d829e19c7cc",
+      "sha256": "4b486452ef11745516c41fc2c47cb22fae35b92aeb9e1deddb383bbe9de0beab",
       "cells": 10
     },
     "notebooks/19_spy.ipynb": {
@@ -92,6 +93,10 @@
     "notebooks/17b_regimes.ipynb": {
       "sha256": "f25ddc63509cfba932f19b0599be365ad0422710d92344590c5fea9d8debb2ce",
       "cells": 8
+    },
+    "notebooks/18c_transfer.ipynb": {
+      "sha256": "de5a5ea8ba04973b5c3fd28d7cc298f2cfa8bb304b3851fbbf648bb16e67e299",
+      "cells": 10
     }
   }
 }

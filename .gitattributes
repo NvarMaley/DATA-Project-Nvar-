@@ -1,2 +1,3 @@
 # Preserve registered bytes under all core.autocrlf settings.
 * -text
+extensions/evidence/18c/weights/validation.csv whitespace=cr-at-eol
