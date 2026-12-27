@@ -25,8 +25,8 @@
       "cells": 6
     },
     "notebooks/05_iv.ipynb": {
-      "sha256": "c78632874bb8246be58c4d4538d4854e31b85d347c6bdfb40626565e18c0ce03",
-      "cells": 8
+      "sha256": "af4e4e7816731f2a9b0233a517167f788f99a12dfff48d68012d14fed85c94a3",
+      "cells": 9
     },
     "notebooks/06_heston.ipynb": {
       "sha256": "ece34d869840cf75ac5bbed5f43c70b371f0c074dd9dcb436c50c0c3bb39f306",
@@ -53,7 +53,7 @@
       "cells": 7
     },
     "notebooks/12_gp.ipynb": {
-      "sha256": "d69d22128f90b463e167e3807520c2befc5570373bacbe62405d857bd32df231",
+      "sha256": "673ce392aa33b6ee620e45c51c5e261403dc1bd49976d5e761c0cbff629fde8b",
       "cells": 8
     },
     "notebooks/13_search.ipynb": {
@@ -556,7 +556,7 @@
     "extensions/plans/20b.md": "44ef1d03fd38287e4ad1d918f54309514fca2eb3c5cb14a9d0ec033e9145df93",
     "extensions/plans/21.md": "cb06ca374c5b92a0f8aa62f2c5d14ca8e6e72e06c215e15321a75eed79036bee",
     "extensions/plans/C04.md": "0b24026b0ec1506e0b19985ec2a6559778dd5a49416679634965ebc244acc6ed",
-    "extensions/replay.json": "85ef98c6d5bc4ac81e07d39c9d442ec70ba98840d94b57cb7e59ea60b7bc7abc",
+    "extensions/replay.json": "fc546a7cebcf2299c0b28e7fd09bf4498af60d06b84971b89193d0ca7b098386",
     "extensions/requirements-18.txt": "23a1c8b8ef231e454a8d9c8dea6ffbff3aa4ff2dfe17db4d44b9735082c4868d",
     "extensions/requirements-19.txt": "be7edda87e8c47c9d00cda747773b55a3bf52662d8bbd5858c8204787c11e6ad",
     "extensions/scripts/basket20.py": "ddefd0516b44f2c05fe4f15c97fa22d4be72fffeb89bc73a3f0fd1e992fe5cf4",

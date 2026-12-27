@@ -18,7 +18,7 @@ The [data guide](SOURCES.md) distinguishes included inputs, frozen extracts and 
 - [x] 02 · [Rebuild the pretest quote screens](notebooks/02_quotes.ipynb) and reconcile monthly attrition.
 - [x] 04 · [Settlement and contract ambiguity](notebooks/04_settlement.ipynb) in the labelled overlap.
 - [x] 03 · [Forward panels](notebooks/03_forward.ipynb). Reconstruct fit-only carry, freeze roles and verify panel identities.
-- [x] 05 · [Implied volatility](notebooks/05_iv.ipynb) and independent Black–Scholes inversion checks.
+- [x] 05 · [Implied volatility](notebooks/05_iv.ipynb) and independent Black–Scholes inversion checks. Recompute the smile and export the bin medians and SVG from the three expiry slices.
 - [x] 06 · [Numerical Heston](notebooks/06_heston.ipynb) including fallbacks, parity and delta checks.
 - [x] 07 · [PDE benchmark](notebooks/07_pde.ipynb) including mesh and boundary error.
 - [x] 08 · [Monte Carlo checks](notebooks/08_mc.ipynb) and numerical diagnostics.

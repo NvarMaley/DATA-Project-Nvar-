@@ -86,7 +86,7 @@ The default replay checks the packaged evidence and recomputes the analyses in f
 
 | Task | Recorded workload or planning estimate | Resources and evidence |
 |---|---|---|
-| Review all 38 notebooks | Allow several minutes after installation. Each chapter runs in a fresh kernel. | Python 3.12 and [base requirements](requirements.txt). Allow about 6 GiB free for a checkout, Git history, environment and replay files. The tracked files occupy about 1.9 GiB. |
+| Review all 38 notebooks | Allow several minutes after installation. Each chapter runs in a fresh kernel. | Python 3.12 and [base requirements](requirements.txt). Allow about 6 GiB free for a checkout, Git history, environment and replay files. The tracked files occupy about 2 GiB. |
 | Rebuild quotes, settlement, forwards and implied volatilities | 156 monthly partitions. Allow several additional GiB for extracted files and intermediate tables. | Local CPU, bsdtar and C++17. The observed quote and forward directories occupied about 1.2 GiB and 838 MiB respectively. |
 | Recalibrate both numerical engines for 2010–2022 | 581.03 CPU hours across fits, equivalent to about 24 days of serial CPU time. | Mac and Linux CPU workers. Sum the cpu column in [the calibration ledger](evidence/calibration/fits.csv) and divide by 3,600. |
 | Rebuild parameter searches | 891,600 charged attempts and 80,244 separate audit evaluations. Search arms alone consumed 321.83 CPU hours. | Python 3.12 and C++17. The [search ledger](extensions/evidence/13/cost.csv) separates search and audit time. The saved replay skips optimisation. |
