@@ -67,11 +67,12 @@ def development():
         FROM read_parquet(?) GROUP BY 1 ORDER BY 1
         """, [str(ROOT / "evidence/02/curve_inputs.parquet")]).fetchall()
     assert [r[0] for r in vix] == list(range(2010, 2023))
-    p = panel("B.1   Volatility during the SPX sample", "Median prior VIX close")
+    p = panel("B.1   Expected volatility, 2010--2022", "Median prior VIX close")
     trend(p, [(np.array([r[1] for r in vix])*2.3+15, BLUE)],
           [(15+2.3*i, str(i)) for i in range(0,31,10)],
           [(i/12, str(2010+i)) for i in range(0,13,2)])
-    finish(p, "The annual median rose sharply in 2020. Each scheduled SPX session contributes one prior close, regardless of how many contracts traded.")
+    peak_year, peak = max(vix, key=lambda row: row[1])
+    finish(p, f"Each point summarises expected volatility as the annual median of prior VIX closes, highest in {peak_year} at {peak:.1f}.")
 
     clean = json.loads((ROOT/"evidence/02/summary.json").read_text())
     counts = dict((r[0], r[1]) for r in clean["waterfall"])
@@ -79,9 +80,9 @@ def development():
     data.append(sum(counts.values()))
     assert sum(data)+clean["retained"] == clean["raw"] == 27094788
     p = panel("B.2   Why quotes left the sample", "Millions of option sides")
-    bars(p, ["Maturity","Moneyness","Zero bid","Spread","Other screens"],
+    bars(p, ["Maturity","Strike / index","Zero bid","Spread","Other screens"],
          [(np.array(data)/1e6, RED)], 4, "{:.2f}")
-    finish(p, "Of 27.09 million sides in 2010--2022, 16.50 million survived the initial screens. Each exclusion counts once, under the first rule it failed.")
+    finish(p, "Each bar counts quotes at the first filter they failed, with time to expiry and strike relative to the index accounting for most exclusions in 2010--2022.")
 
     fits = rows("evidence/calibration/fits.csv")
     engines = [Counter(r["status"] for r in fits if r["engine"]==k)
@@ -98,7 +99,8 @@ def development():
             x += w
         p.label(308,y,rf"{100*c['converged']/3134:.1f}\%","l")
     p.label(55,9,r"\textcolor{tealblue}{Converged}\qquad\textcolor{inkblue}{Call limit}\qquad\textcolor{rustred}{Failed}","l")
-    finish(p, "Guarded Heston converged on 117 more days. The percentages refer to convergence. Neither method was evaluated on the 138 missing or insufficient sessions.")
+    extra = engines[1]["converged"] - engines[0]["converged"]
+    finish(p, f"The green portion shows how often the fit converged, which happened on {extra} more days with guarded Heston than with classical Heston.")
 
     with np.load(ROOT/"evidence/mlp/14.npz") as f:
         epochs, train, valid = f["history"].T
@@ -107,7 +109,7 @@ def development():
     trend(p, [(15+22*(np.log10(d)+7),c) for d,c in [(train,GREEN),(valid,RED)]],
           [(15+22*i,rf"$10^{{{i-7}}}$") for i in range(4)],
           [((i-1)/99,str(i)) for i in [1,20,40,60,80,100]])
-    finish(p, r"\textcolor{tealblue}{Training} and \textcolor{rustred}{validation} errors track closely over 100 epochs. Validation error reached its minimum at epoch 98. The loss measures squared errors in the scaled price correction.")
+    finish(p, r"As the MLP learned to correct the Black--Scholes price, both \textcolor{tealblue}{training} and \textcolor{rustred}{validation} errors fell, with the lowest validation error at epoch 98.")
 
 
 def results():
@@ -120,7 +122,8 @@ def results():
     bars(p, [f"{n:,} contracts" if n>1 else "1 contract" for n in sorted(grid)],
          [([grid[n][k+"_over_mlp"]["median"] for n in sorted(grid)],c)
           for k,c in [("scalar",BLUE),("guarded",GREEN)]],64,"{:.2f}")
-    finish(p, r"Each mixed batch compares \textcolor{inkblue}{classical} (top) and \textcolor{tealblue}{guarded Heston} (bottom) with the same MLP baseline of one. The speed advantage depends on batch size. Training is excluded.")
+    classic, guarded = (grid[1024][k + "_over_mlp"]["median"] for k in ("scalar", "guarded"))
+    finish(p, rf"For 1,024 varied contracts, \textcolor{{inkblue}}{{classical Heston}} (top) took {classic:.0f} times as much CPU time as the trained MLP and \textcolor{{tealblue}}{{guarded Heston}} (bottom) took {guarded:.0f} times as much.")
 
     market = rows("evidence/market23/summary.csv",window="full",sample="compatible")
     p = panel("B.6   Distance from market quotes", "2023 mean absolute error in SPX points")
@@ -131,18 +134,21 @@ def results():
         assert all(int(r["days"])==249 and int(r["matched"])==803895 for r in pair)
         values.append([float(r["mae"]) for r in pair])
     bars(p, ["Classical","Guarded","MLP"],list(zip(np.array(values).T,[BLUE,GREEN])),3,"{:.3f}")
-    finish(p, r"With \textcolor{inkblue}{common parameters} (top), the network misses quotes by more. \textcolor{tealblue}{Refitting each model} (bottom) narrows the gap. Each of the 249 sessions carries equal weight.")
+    common, own = np.subtract(values[2], values[1])
+    finish(p, rf"Across 249 days, the MLP's extra error relative to guarded Heston fell from {common:.3f} points with \textcolor{{inkblue}}{{shared parameters}} (top) to {own:.3f} with \textcolor{{tealblue}}{{separate fits}} (bottom).")
 
     with np.load(ROOT/"evidence/confirmation/hedge16.npz") as f:
         x = f["losses"][:,0,1]
     h,m = x[1:,np.isfinite(x).all(axis=0)]
     assert len(h)==29603
-    p = panel("B.7   The upper tail of simulated losses", "USD per short call")
+    p = panel("B.7   Loss percentiles after fees", "USD per short call")
     q = np.linspace(.90,.995,96)
+    p.rule(31 + 310 * 5 / 9.5, 15, 69, vertical=True)
     trend(p, [(15+np.quantile(d,q)*.0115,c) for d,c in [(h,BLUE),(m,GREEN)]],
           [(15+.0115*i,f"{i:,}") for i in range(0,6001,2000)],
-          [((i-90)/9.5,str(i)) for i in [90,92,94,96,98,99.5]])
-    finish(p, r"At each percentile shown, the \textcolor{tealblue}{MLP} loss lies below \textcolor{inkblue}{guarded Heston} on 29,603 matched paths with daily trading costs. Table 3 averages the worst outcomes beyond a cutoff.")
+          [((i-90)/9.5,str(i)) for i in [90,92,95,98,99.5]])
+    mlp95, guarded95 = (np.quantile(d, .95) for d in (m, h))
+    finish(p, rf"The vertical line marks the loss exceeded in 5\% of 29,603 simulations after fees, about USD {mlp95:,.0f} for the \textcolor{{tealblue}}{{MLP}} and USD {guarded95:,.0f} for \textcolor{{inkblue}}{{guarded Heston}}.")
 
     p = panel("B.8   Hedging across VIX ranges", r"Change in 95\% ES vs. guarded Heston (USD)")
     comparisons = rows("extensions/evidence/18c/result/contrasts.csv",reference="guarded")
@@ -157,7 +163,7 @@ def results():
             y=78-29*i-10*j
             p.rule(min(zero,zero+gap*.07),y,abs(gap)*.07,color=c,width=4)
             p.label(342,y,f"$ {gap:+.0f} $","r")
-    finish(p, r"Negative values favour the alternative. Across ten calibrations per group, the \textcolor{tealblue}{MLP} (top) loses its average advantage at high VIX. The \textcolor{rustred}{covariance hedge} (bottom) retains it. These comparisons are exploratory.")
+    finish(p, r"Bars to the left show a drop in average severe losses in simulation, seen for the \textcolor{tealblue}{MLP} (top) only below VIX 30 and for the \textcolor{rustred}{covariance hedge} (bottom) in all three groups.")
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@
 \par\medskip\noindent\begin{minipage}{\linewidth}\centering
 \setlength{\unitlength}{1pt}%
 \begin{picture}(348,104)%
-\put(0.00,98.00){\makebox(0,0)[l]{\scriptsize \textbf{B.1   Volatility during the SPX sample}}}%
+\put(0.00,98.00){\makebox(0,0)[l]{\scriptsize \textbf{B.1   Expected volatility, 2010--2022}}}%
 \put(348.00,98.00){\makebox(0,0)[r]{\scriptsize Median prior VIX close}}%
 \put(31.00,15.00){\color{gridgray}\linethickness{0.45pt}\line(1,0){310.00}}%
 \put(26.00,15.00){\makebox(0,0)[r]{\scriptsize 0}}%
@@ -34,7 +34,7 @@
 {\color{inkblue}\linethickness{.85pt}\qbezier(315.17,57.99)(328.08,65.86)(341.00,73.74)}%
 \put(341.00,73.74){\color{inkblue}\circle*{3.7}}%
 \end{picture}
-\par\raggedright\footnotesize The annual median rose sharply in 2020. Each scheduled SPX session contributes one prior close, regardless of how many contracts traded.\par\end{minipage}\par
+\par\raggedright\footnotesize Each point summarises expected volatility as the annual median of prior VIX closes, highest in 2020 at 26.7.\par\end{minipage}\par
 \par\medskip\noindent\begin{minipage}{\linewidth}\centering
 \setlength{\unitlength}{1pt}%
 \begin{picture}(348,104)%
@@ -43,7 +43,7 @@
 \put(0.00,78.40){\makebox(0,0)[l]{\scriptsize Maturity}}%
 \put(80.00,78.40){\color{rustred}\linethickness{4pt}\line(1,0){200.02}}%
 \put(304.00,78.40){\makebox(0,0)[l]{\scriptsize 3.65}}%
-\put(0.00,61.20){\makebox(0,0)[l]{\scriptsize Moneyness}}%
+\put(0.00,61.20){\makebox(0,0)[l]{\scriptsize Strike / index}}%
 \put(80.00,61.20){\color{rustred}\linethickness{4pt}\line(1,0){187.31}}%
 \put(304.00,61.20){\makebox(0,0)[l]{\scriptsize 3.42}}%
 \put(0.00,44.00){\makebox(0,0)[l]{\scriptsize Zero bid}}%
@@ -57,7 +57,7 @@
 \put(304.00,9.60){\makebox(0,0)[l]{\scriptsize 0.69}}%
 \put(80.00,1.00){\color{gridgray}\linethickness{0.45pt}\line(0,1){86.00}}%
 \end{picture}
-\par\raggedright\footnotesize Of 27.09 million sides in 2010--2022, 16.50 million survived the initial screens. Each exclusion counts once, under the first rule it failed.\par\end{minipage}\par
+\par\raggedright\footnotesize Each bar counts quotes at the first filter they failed, with time to expiry and strike relative to the index accounting for most exclusions in 2010--2022.\par\end{minipage}\par
 \par\medskip\noindent\begin{minipage}{\linewidth}\centering
 \setlength{\unitlength}{1pt}%
 \begin{picture}(348,104)%
@@ -75,7 +75,7 @@
 \put(308.00,35.00){\makebox(0,0)[l]{\scriptsize 98.2\%}}%
 \put(55.00,9.00){\makebox(0,0)[l]{\scriptsize \textcolor{tealblue}{Converged}\qquad\textcolor{inkblue}{Call limit}\qquad\textcolor{rustred}{Failed}}}%
 \end{picture}
-\par\raggedright\footnotesize Guarded Heston converged on 117 more days. The percentages refer to convergence. Neither method was evaluated on the 138 missing or insufficient sessions.\par\end{minipage}\par
+\par\raggedright\footnotesize The green portion shows how often the fit converged, which happened on 117 more days with guarded Heston than with classical Heston.\par\end{minipage}\par
 \par\medskip\noindent\begin{minipage}{\linewidth}\centering
 \setlength{\unitlength}{1pt}%
 \begin{picture}(348,104)%
@@ -296,7 +296,7 @@
 {\color{rustred}\linethickness{.85pt}\qbezier(337.87,32.04)(339.43,32.48)(341.00,32.93)}%
 \put(341.00,32.93){\color{rustred}\circle*{3.7}}%
 \end{picture}
-\par\raggedright\footnotesize \textcolor{tealblue}{Training} and \textcolor{rustred}{validation} errors track closely over 100 epochs. Validation error reached its minimum at epoch 98. The loss measures squared errors in the scaled price correction.\par\end{minipage}\par
+\par\raggedright\footnotesize As the MLP learned to correct the Black--Scholes price, both \textcolor{tealblue}{training} and \textcolor{rustred}{validation} errors fell, with the lowest validation error at epoch 98.\par\end{minipage}\par
 \clearpage\noindent\textbf{Pricing and hedging outcomes}\par
 \par\medskip\noindent\begin{minipage}{\linewidth}\centering
 \setlength{\unitlength}{1pt}%
@@ -325,7 +325,7 @@
 \put(304.00,7.15){\makebox(0,0)[l]{\scriptsize 47.45}}%
 \put(80.00,1.00){\color{gridgray}\linethickness{0.45pt}\line(0,1){86.00}}%
 \end{picture}
-\par\raggedright\footnotesize Each mixed batch compares \textcolor{inkblue}{classical} (top) and \textcolor{tealblue}{guarded Heston} (bottom) with the same MLP baseline of one. The speed advantage depends on batch size. Training is excluded.\par\end{minipage}\par
+\par\raggedright\footnotesize For 1,024 varied contracts, \textcolor{inkblue}{classical Heston} (top) took 32 times as much CPU time as the trained MLP and \textcolor{tealblue}{guarded Heston} (bottom) took 60 times as much.\par\end{minipage}\par
 \par\medskip\noindent\begin{minipage}{\linewidth}\centering
 \setlength{\unitlength}{1pt}%
 \begin{picture}(348,104)%
@@ -348,12 +348,13 @@
 \put(304.00,10.73){\makebox(0,0)[l]{\scriptsize 2.194}}%
 \put(80.00,1.00){\color{gridgray}\linethickness{0.45pt}\line(0,1){86.00}}%
 \end{picture}
-\par\raggedright\footnotesize With \textcolor{inkblue}{common parameters} (top), the network misses quotes by more. \textcolor{tealblue}{Refitting each model} (bottom) narrows the gap. Each of the 249 sessions carries equal weight.\par\end{minipage}\par
+\par\raggedright\footnotesize Across 249 days, the MLP's extra error relative to guarded Heston fell from 0.992 points with \textcolor{inkblue}{shared parameters} (top) to 0.484 with \textcolor{tealblue}{separate fits} (bottom).\par\end{minipage}\par
 \par\medskip\noindent\begin{minipage}{\linewidth}\centering
 \setlength{\unitlength}{1pt}%
 \begin{picture}(348,104)%
-\put(0.00,98.00){\makebox(0,0)[l]{\scriptsize \textbf{B.7   The upper tail of simulated losses}}}%
+\put(0.00,98.00){\makebox(0,0)[l]{\scriptsize \textbf{B.7   Loss percentiles after fees}}}%
 \put(348.00,98.00){\makebox(0,0)[r]{\scriptsize USD per short call}}%
+\put(194.16,15.00){\color{gridgray}\linethickness{0.45pt}\line(0,1){69.00}}%
 \put(31.00,15.00){\color{gridgray}\linethickness{0.45pt}\line(1,0){310.00}}%
 \put(26.00,15.00){\makebox(0,0)[r]{\scriptsize 0}}%
 \put(31.00,38.00){\color{gridgray}\linethickness{0.45pt}\line(1,0){310.00}}%
@@ -364,8 +365,7 @@
 \put(26.00,84.00){\makebox(0,0)[r]{\scriptsize 6,000}}%
 \put(31.00,5.00){\makebox(0,0)[c]{\scriptsize 90}}%
 \put(96.26,5.00){\makebox(0,0)[c]{\scriptsize 92}}%
-\put(161.53,5.00){\makebox(0,0)[c]{\scriptsize 94}}%
-\put(226.79,5.00){\makebox(0,0)[c]{\scriptsize 96}}%
+\put(194.16,5.00){\makebox(0,0)[c]{\scriptsize 95}}%
 \put(292.05,5.00){\makebox(0,0)[c]{\scriptsize 98}}%
 \put(341.00,5.00){\makebox(0,0)[c]{\scriptsize 99.5}}%
 {\color{inkblue}\linethickness{.85pt}\qbezier(31.00,47.51)(32.63,47.60)(34.26,47.69)}%
@@ -561,7 +561,7 @@
 {\color{tealblue}\linethickness{.85pt}\qbezier(337.74,76.48)(339.37,77.45)(341.00,78.43)}%
 \put(341.00,78.43){\color{tealblue}\circle*{3.7}}%
 \end{picture}
-\par\raggedright\footnotesize At each percentile shown, the \textcolor{tealblue}{MLP} loss lies below \textcolor{inkblue}{guarded Heston} on 29,603 matched paths with daily trading costs. Table 3 averages the worst outcomes beyond a cutoff.\par\end{minipage}\par
+\par\raggedright\footnotesize The vertical line marks the loss exceeded in 5\% of 29,603 simulations after fees, about USD 3,332 for the \textcolor{tealblue}{MLP} and USD 3,593 for \textcolor{inkblue}{guarded Heston}.\par\end{minipage}\par
 \par\medskip\noindent\begin{minipage}{\linewidth}\centering
 \setlength{\unitlength}{1pt}%
 \begin{picture}(348,104)%
@@ -584,4 +584,4 @@
 \put(89.74,10.00){\color{rustred}\linethickness{4pt}\line(1,0){178.26}}%
 \put(342.00,10.00){\makebox(0,0)[r]{\scriptsize $ -2547 $}}%
 \end{picture}
-\par\raggedright\footnotesize Negative values favour the alternative. Across ten calibrations per group, the \textcolor{tealblue}{MLP} (top) loses its average advantage at high VIX. The \textcolor{rustred}{covariance hedge} (bottom) retains it. These comparisons are exploratory.\par\end{minipage}\par
+\par\raggedright\footnotesize Bars to the left show a drop in average severe losses in simulation, seen for the \textcolor{tealblue}{MLP} (top) only below VIX 30 and for the \textcolor{rustred}{covariance hedge} (bottom) in all three groups.\par\end{minipage}\par

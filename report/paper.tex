@@ -19,7 +19,7 @@ Computational Efficiency and Hedging Risk}\author{Nvar Maley\thanks{HEC Lausanne
 \maketitle
 
 \begin{abstract}
-Can machine learning speed up pricing and protect an option seller from severe losses? I trained a neural network (MLP) to copy Heston prices for S\&P 500 index options. For 1,024 varied contracts, the trained MLP computed prices and hedge positions about 60 times faster than guarded Heston. Its prices were less accurate against 2023 quotes. Yet in a 30-day simulation its daily hedge cut average loss in the worst 5\% of cases from USD 4,536 to USD 4,295 per call. Average loss across all cases barely changed. In an exploratory test across 30 simulated SPX market settings, Heston regained the lead in six of ten volatile settings. Two networks trained to limit severe losses directly, one feedforward and one recurrent (LSTM), beat the pricing MLP on average. A hedge that accounts for how the index and its variance move together offered the best average protection.
+Can machine learning speed up pricing and protect an option seller from severe losses? I trained a neural network (MLP) to copy Heston prices for S\&P 500 index options. For 1,024 varied contracts the trained MLP computed prices and hedge positions about 60 times faster than guarded Heston. Its prices were less accurate against 2023 quotes. Yet in a 30-day simulation its daily hedge cut average loss in the worst 5\% of cases from USD 4,536 to USD 4,295 per call. Overall mean loss barely changed. In an exploratory test across 30 simulated settings, Heston regained the lead on six of ten volatile dates, a result sensitive to date selection. Two networks trained to limit severe losses directly, one feedforward and one recurrent (LSTM), beat the pricing MLP on average. Accounting for how the index and its variance move together reduced severe losses most.
 \end{abstract}
 \begin{keywords}SPX options, Heston model, machine learning, delta hedging, expected shortfall\end{keywords}
 \begin{MSCcodes}91G20, 91G60, 68T07\end{MSCcodes}
@@ -62,15 +62,15 @@ The multilayer perceptron (MLP) learns how much to add to a simpler Black--Schol
  \widehat V=B+S f(x,\ldots),\qquad
  \widehat\Delta=B_S+ f(x,\ldots)-\partial_x f(x,\ldots).
 \end{equation}
-The first expression gives the price. The second tells the seller how much to hold. It also depends on how fast the correction changes, $\partial_x f$. I account for input scaling in this derivative. Training rewards price accuracy alone, so a good price need not imply a good hedge.
+The first expression gives the price. The second gives the position, which also depends on how fast the correction changes, $\partial_x f$. I account for input scaling in this derivative. Training rewards price accuracy alone, so a good price need not imply a good hedge.
 
 \subsection{Three ways to choose a hedge}
-The main test compares the MLP and guarded Heston deltas. The exploratory test covers nine strategies. I keep both deltas and add the classical Heston delta, a covariance hedge that adjusts it for changes in variance, and five rules that learn the position directly. A feedforward network uses recent returns and account balances. A recurrent network (LSTM) also remembers earlier observations. A policy-gradient method learns from trading rewards.
+The main test compares the MLP and guarded Heston deltas. An exploratory test adds the classical delta, a covariance hedge that adjusts it for variance changes, and five rules that learn trades directly. A feedforward network uses recent returns and account balances. A recurrent network (LSTM) also remembers earlier observations. A second LSTM learns by policy gradient, with rewards based on final losses.
 
-I train all three to limit severe losses (ES). For the LSTM and policy gradient I also test minimising mean squared loss (MSE). I train these five rules on one development calibration and apply them unchanged to 30 market settings. Their positions stay between $-1$ and $1$. The four model-based hedges can exceed those limits and observe simulated variance. These differences matter when interpreting results.
+All three target severe losses (ES). I also train both recurrent methods on mean squared loss (MSE). The five rules share 100,000 training paths from one calibration and transfer unchanged to 30 market settings. Their positions stay within $[-1,1]$. Only the three deltas and the covariance hedge observe simulated variance, so information differs across strategies.
 
 \subsection{The seller's final bill}
-Return to the 30-day call. Both sellers receive the classical Heston premium $P=49.61$ points at $S_0=K=2{,}500$, $r=3\%$ and $q=1.5\%$. I assume an ideal tracker with no minimum trade size, futures basis or additional borrowing costs.
+Return to the 30-day call. Both sellers receive the classical Heston premium $P\simeq49.61$ points at $S_0=K=2{,}500$, $r=3\%$ and $q=1.5\%$. I assume an ideal tracker with no minimum trade size, futures basis or additional borrowing costs.
 
 Buying $h_0$ units costs $h_0S_0$ plus a fee of $c=0.0001$ of the trade value (one basis point). This leaves cash $A_0=P-h_0 S_0-c|h_0|S_0$. Cash earns interest when positive and incurs interest when negative. I add dividends and deduct trade costs and fees. With $\delta t=1/365$,
 \begin{equation}\label{eq:ledger}
@@ -107,7 +107,7 @@ Leakage could also occur if a test quote helped estimate the forward $F$, the pr
  F=\operatorname{median}_i\{K_i+(C_i-P_i)/D\},
  \qquad q=r-\log(F/S)/T .
 \]
-I require at least three pairs, consistent observation times and a positive finite forward. The interest rate comes from the last available observation before that day on the \href{https://www.federalreserve.gov/data/nominal-yield-curve.htm}{Federal Reserve's G\"urkaynak--Sack--Wright Treasury curve}. The extract is retrospective. An earlier observation date cannot tell us when revisions became public.
+I require at least three pairs, consistent observation times and a positive finite forward. The interest rate comes from the last available observation before that day on the \href{https://www.federalreserve.gov/data/nominal-yield-curve.htm}{Federal Reserve's G\"urkaynak--Sack--Wright Treasury curve}. The extract is retrospective. Earlier dates do not tell us when revisions became public.
 
 I check whether quotes are consistent with the forward. Call midpoints must lie between $D(F-K)^+$ and $DF$, put midpoints between $D(K-F)^+$ and $DK$. The main comparison requires these bounds and usable financing and dividend inputs. I also relax the bounds when scoring, since dropping noisy quotes could favour the model. \par The source sometimes leaves morning versus afternoon settlement unclear. A labelled overlap with \href{https://historicaldata.net/samples.html}{HistoricalData.net} in the second half of 2022 lets me audit this issue for that period only. Settlement timing affects the forward and remaining life used by all three methods.
 
@@ -117,7 +117,7 @@ The hidden quotes are from the same day as the visible ones. This tests interpol
 I fixed the network and primary comparisons before final scoring (notebook 00). Since January 2023 had been examined earlier, I also report February--December as a sensitivity check. The periods overlap. Early synthetic and hedging trials informed development. Follow-up analyses are exploratory.
 
 \subsection{Testing the network on new examples}
-To teach the network the numerical model, I spread 4,000 Heston parameter vectors across their allowed ranges using a Latin hypercube. For each vector, a four-by-four grid covers relative strikes and maturities. One draw per cell gives a call and a put. Spot is 2,500, rates range from $-1\%$ to $8\%$ and $q$ from $-25\%$ to $15\%$. This design explores a range of conditions without estimating how frequently they occur.
+A Latin hypercube spreads 4,000 Heston parameter vectors across their allowed ranges. For each vector I draw one call--put pair per cell of a four-by-four grid spanning $K/S$ from 0.70 to 1.30 and 7--365 days to expiry. Spot is 2,500, rates range from $-1\%$ to $8\%$ and $q$ from $-25\%$ to $15\%$. This samples possible conditions without estimating their historical frequencies.
 
 To avoid leakage, all contracts generated from one vector stay together. I allocate 2,800 vectors to training, 600 to validation and 600 to testing. After one rejected pair each in training and validation, the sets contain 89,598, 19,198 and 19,200 sides respectively. A separate stress test uses 1,024 pairs with very short maturities, extreme strike ratios and unusual variance parameters.
 
@@ -128,17 +128,17 @@ If each method chooses its own parameters, differences in prices can reflect cal
  R(a)=\left(\frac{\sum_i w_i[V_i(a)-m_i]^2}{\sum_i w_i}\right)^{1/2},
  \qquad w_i=\frac{1}{\max(s_i,0.5)^2}.
 \]
-Narrower spreads receive more weight, with a floor on the spread to limit their influence. Scoring gives absolute errors equal weight. I constrain $v_0,\theta\in[0.0025,0.25]$, $\kappa\in[0.1,10]$, $\xi\in[0.05,2]$ and $\rho\in[-0.95,0.2]$. SciPy's bounded least-squares solver tries three fixed starting points with up to 100 model calls each, including numerical derivatives. I keep the lowest usable error and distinguish a finite fit at the call limit from convergence. Three starts guarantee neither a global minimum nor a unique economic interpretation.
+Narrower spreads receive more weight, with a floor on the spread to limit their influence. For scoring I average absolute errors within each day, then weight days equally. I constrain $v_0,\theta\in[0.0025,0.25]$, $\kappa\in[0.1,10]$, $\xi\in[0.05,2]$ and $\rho\in[-0.95,0.2]$. SciPy's bounded least-squares solver tries three fixed starting points with up to 100 model calls each, including numerical derivatives. I keep the lowest usable error and distinguish a finite fit at the call limit from convergence. Three starts guarantee neither a global minimum nor a unique economic interpretation.
 
 Of 3,272 scheduled sessions through 2022, 34 were missing and 104 had too little data. On the remaining 3,134, guarded Heston converged on 3,078, hit the limit on 52 and failed on 4. The classical counts were 2,961, 49 and 124. Appendix B shows the data filters and convergence rates. Checking 512 and 256 nodes before adaptive integration can slow pricing.
 
 \subsection{Choosing the network before testing the hedge}
 I rank eight networks that predict prices directly and two that predict corrections by validation price MAE. The other nine runs in notebook 11 are diagnostic. Neither delta errors nor trading results enter selection. The selected residual network has four hidden layers of 128 units, smooth SiLU activations and 51,073 fitted parameters. Adam minimises squared error on $(V_{\rm Heston}-B)/S$ in batches of 512 at learning rate 0.001. Only training data determine input scaling. Validation error was lowest at epoch 98 of 100.
 
-I time each method on fixed synthetic validation batches using one Linux CPU thread after five warm-up rounds, rotate execution order and report the median of 20 paired time ratios. Mixed batches vary maturities and parameters. Shared batches vary only strike and option type so the numerical methods can reuse calculations. Both compute delta internally. The MLP can skip differentiation for price-only requests. For hedging, the relevant comparison includes both price and delta.
+I rotate method order on fixed synthetic validation batches and report median CPU time ratios for 20 paired runs after five warm-ups (one Linux CPU thread). Mixed batches vary maturities and parameters. Shared batches vary only strike and option type, letting guarded Heston reuse work. Both numerical methods compute delta internally. For prices alone the MLP can skip it.
 
 \subsection{One starting market, many possible outcomes}
-The main experiment starts all simulated months with the same market conditions. I use the first date from 1 February 2023 when both numerical fits converged, which was 1 February itself. The guarded fit gives
+Both numerical methods converged on 1 February 2023, the first date eligible for the main simulation. Only the five Heston parameters come from that day. Spot, strike, interest and dividend yield are fixed for the experiment. The guarded fit gives
 \[
  (v_0,\kappa,\theta,\xi,\rho)=(0.029477,1.704144,0.064614,0.792375,-0.705789).
 \]
@@ -149,13 +149,13 @@ Here $2\kappa\theta\simeq0.220<\xi^2\simeq0.628$, so variance can reach zero. Th
 
 \section{Results}
 \subsection{Faster in batches, with a cost in accuracy}
-The speed gain depends on the workload (Table~\ref{tab:time}). For 1,024 prices and deltas, guarded Heston took 60.31 times as long as the MLP with varied inputs. Varying only strike and option type let Heston reuse work, reducing the ratio to 5.11. For a single mixed-input request the ratio was 2.50. I exclude label generation, training and calibration.
+The speed gain depends on the workload (Table~\ref{tab:time}). For 1,024 prices and deltas, guarded Heston took 60.31 times as long as the MLP with varied inputs. Varying only strike and option type let guarded Heston reuse work, reducing the ratio to 5.11. For a single mixed-input request the ratio was 2.50. I exclude label generation, training and calibration.
 
 For prices alone on the mixed batch of 1,024, the ratios were 88.25 for guarded Heston (95\% interval 87.36--90.22) and 47.09 for classical Heston. Both numerical methods also calculate delta internally.
 
 \begin{table}[htbp]
 \centering
-\caption{How many times longer does guarded Heston take than the MLP? Median CPU time ratios. Shared inputs let Heston reuse calculations across strikes.}\label{tab:time}
+\caption{How many times longer does guarded Heston take than the MLP? Median CPU time ratios. With shared inputs, only strike and option type vary.}\label{tab:time}
 \small\input{exhibits/timing}
 \end{table}
 
@@ -176,14 +176,14 @@ Of 823,762 hidden quotes, 222 lacked rate or dividend inputs and 19,645 failed p
 
 Allowing separate fits roughly halved the gap to 0.484 points. Calibration can absorb some approximation error. The best usable fit reached the call limit on 27 days for the MLP and one for each numerical method. On the 221 days when all converged, the common-parameter gap was 1.008. Relaxing price bounds gave 0.990, with 111,470 of 823,540 network prices outside the bounds.
 
-What about volatile markets? In an exploratory check on 2020--2022, both methods became less accurate, but Heston lost more ground. I group days by the latest earlier close of the VIX, an index of expected volatility. The MLP's extra error fell from 2.19 points below VIX 20 (204 days) to 0.67 at 30 or above (131 days). The change was $-1.52$ points (five-day block interval $[-1.74,-1.23]$). All ten observed days excluded for incomplete prices were in the low group.
+Do volatile markets change the ranking? I group 2020--2022 sessions by the prior close of the VIX, an index of expected volatility. At common parameters both methods had larger errors at high VIX than at low VIX, especially Heston. The MLP's extra error fell from 2.19 points below 20 (204 days) to 0.67 at 30 or above (131 days). The change was $-1.52$ points (five-day block interval $[-1.74,-1.23]$). Classical integration warnings excluded ten low-VIX days from this exploratory comparison.
 
 A separate check (C04) shows why the calibration sample matters. Using only short maturities (7--29 days) to price all maturities raised guarded Heston's validation MAE from 2.752 to 12.747 points on 740 matched days.
 
 \subsection{Smaller severe losses, little change on average}
 Both sellers received the same premium. On 29,603 matched paths with daily trading and fees, average loss in the worst 5\% fell from USD 4,536.05 with guarded Heston to USD 4,295.46 with the MLP (Table~\ref{tab:hedge}). The reduction was USD 240.60 per contract, or 5.3\%. The paired 95\% interval for MLP minus Heston was $[-255.82,-224.78]$ dollars. I reject a zero gap for this simulation.
 
-Across all 29,603 matched paths the estimated saving was just USD 0.64 against either method. Against classical Heston the interval includes zero ($[-4.61,3.58]$ dollars). The evidence concerns the severity of bad outcomes. It does not establish higher average profits.
+Mean loss fell by just USD 0.64 versus either method (95\% interval against classical Heston $[-4.61,3.58]$ dollars). Similar means are expected. In the ideal risk-neutral model, self-financing trades have zero expected discounted gain before fees. The simulation cannot establish higher real-world profits.
 
 \begin{table}[htbp]
 \centering
@@ -191,7 +191,7 @@ Across all 29,603 matched paths the estimated saving was just USD 0.64 against e
 \small\setlength{\tabcolsep}{4pt}\input{exhibits/hedge}
 \end{table}
 
-Removing fees changed the daily ES gap by about one dollar. Trading every five days increased the MLP's lead, yet even the better five-day hedge lost more in extreme cases than either daily hedge. Trading frequency mattered more here than model choice.
+Removing fees changed the daily ES gap by about one dollar. Trading every five days widened the MLP's lead, yet both daily hedges beat either five-day hedge on ES. Here trading frequency mattered more than switching from Heston to the MLP.
 
 \subsection{Why missing paths cannot reverse this result}
 Guarded Heston needed adaptive integration for 567,412 of 900,000 decisions. In the last three decisions, 427 rejections left 397 months incomplete. Perhaps dropping them made Heston look worse. We can check this without guessing the missing losses.
@@ -213,7 +213,7 @@ For positive $V_v$ and negative $\rho$, the adjustment reduces holdings. I use t
 On 29,998 common paths, the covariance hedge reduced ES by USD 678.75 relative to the MLP (95\% interval for the reduction $[635.83,719.48]$). Doubling the variance increment left the conclusion unchanged. The MLP beat the usual delta but a simple model-based adjustment did better.
 
 \subsection{The advantage weakens at high volatility}
-One simulated month repeated 30,000 times still reflects one starting market. I therefore repeat the experiment with 30 more sets of parameters from 2010--2022, keeping the contract, network and trading rules fixed. I require two converged fits and the previous session's VIX. In each VIX group I split dates into ten chronological parts and draw one date uniformly per part. Of 900,000 paths, 893,743 allow a paired comparison. Each date counts equally. The groups therefore have equal weight regardless of their historical frequency. Several parameters change together, so these exploratory comparisons cannot isolate volatility's causal effect.
+Even 30,000 paths represent one starting market. I repeat the test using 30 guarded fits from 2010--2022. Each date has its own classical premium, shared by both sellers. The contract and trading rules stay fixed. I require two converged fits and the prior VIX close. In each VIX group I split dates into ten chronological parts and draw one date uniformly per part. Of 900,000 paths, 893,743 allow a paired comparison. Each date counts equally, regardless of how often its regime occurred. Several parameters vary together, so this exercise cannot isolate the effect of volatility.
 
 \begin{figure}[htbp]
 \centering
@@ -226,7 +226,9 @@ The MLP reduced ES on all 20 dates below VIX 30 (Figure~\ref{fig:regimes}). Aver
 Does that mean Heston wins in crises? The ten dates come from just four years. Removing 2011 changes the gap to $-\$23.55$. In the nine-rule comparison below, letting dates vary as well as paths widens the high-VIX interval from $[41.59,73.87]$ to $[-48.89,187.21]$. Either ranking is plausible for other dates. Simulating more paths cannot add a historical crisis.
 
 \subsection{Learning the position directly}
-I compare nine rules on 893,727 common paths, giving each market equal weight. For each direct rule I average ES over ten training runs. Against guarded Heston the MLP saved USD 189 per call across the 30 markets, compared with USD 241 in the main test (Figure~\ref{fig:policies}).
+Requiring results for all nine rules leaves 893,727 paths, 16 fewer than before. I average each direct rule's ES over ten runs, including the three used to choose its network width. Across the 30 equally weighted dates the MLP saved USD 189 per call against guarded Heston, versus USD 241 in the main test (Figure~\ref{fig:policies}).
+
+Two networks trained to limit severe losses went further. The LSTM beat the pricing MLP on all 30 dates. The feedforward rule beat it on 27.
 
 \begin{figure}[htbp]
 \centering
@@ -234,13 +236,13 @@ I compare nine rules on 893,727 common paths, giving each market equal weight. F
 \caption{Change in average loss in the worst 5\% of cases versus guarded Heston. Further left is better. I compare rules before rounding. The classical gap rounds to zero. Individual 95\% intervals hold the 30 dates fixed.}\label{fig:policies}
 \end{figure}
 
-\textbf{Did the LSTM beat the feedforward network?} I trained both to limit severe losses. The LSTM improved on the pricing MLP on all 30 dates. The feedforward rule did so on 27. The LSTM led in calm markets, but the feedforward rule gained more at high volatility. Averaged over all dates, the feedforward rule saved USD 1,200 per call relative to the MLP and the LSTM saved USD 1,137. Can we trust that USD 63 lead? The 95\% interval for the difference in ES (feedforward minus LSTM) runs from $-170$ to $47$ dollars. It includes zero, so either network could have the advantage. Even when trained on squared loss, the LSTM reduced ES by USD 1,097 relative to the MLP.
+\textbf{Which network did better?} The LSTM beat the feedforward rule on 18 dates but saved less on average (USD 1,137 versus USD 1,200 per call relative to the MLP). The feedforward rule gained more in volatile markets. Is its USD 63 lead reliable? The 95\% interval for feedforward minus LSTM spans zero ($-170$ to $47$ dollars). Weighting by historical frequency reverses their order (Appendix~\ref{app:comparison}). The LSTM trained on squared loss saved USD 1,097 over the MLP.
 
-\textbf{Which hedge offered the best protection?} The covariance hedge had the lowest average ES in each volatility group. It beat the MLP by USD 1,689 per call and the feedforward rule by USD 490 (95\% interval USD 417 to 569). Both gains and those of the three network variants over the MLP remained significant after Holm correction for 144 tests (adjusted $p=0.0144$ each).
+\textbf{Which hedge reduced severe losses most?} The covariance hedge had the lowest average ES in each volatility group. It beat the pricing MLP by USD 1,689 per call and the feedforward rule by USD 490 (95\% interval USD 417 to 569). Both gaps and all three network gains over the MLP survived Holm correction for 144 tests (adjusted $p=0.0144$ each).
 
-I resampled paths and starting weights together 10,000 times, holding dates, training paths and network widths fixed. Other dates could change the ranking.
+I resampled paths and network starting weights together 10,000 times, holding dates, training paths and network widths fixed. This tells us how much results might vary if we repeated the simulation on those dates. It cannot tell us how well a rule would perform in a new crisis.
 
-\textbf{Did every direct rule help?} The policy-gradient ES rule was unstable. It saved USD 804 against guarded Heston on the three runs used to choose width but lost an extra USD 2,303 on the other seven. Its interval includes zero.
+\textbf{Did every direct rule help?} The policy-gradient ES rule saved USD~804 against guarded Heston in the three runs used to select network width but lost an extra USD~2,303 in the other seven. Its overall interval includes zero (Table~\ref{tab:comparison}).
 
 
 \subsection{A cheaper estimate can hide risk}
@@ -248,22 +250,22 @@ Underpricing a call makes buying it back on day ten look cheaper. I fix the prem
 
 The MLP reduced estimated ES by USD 18.44 for one call and USD 133.31 for three (paired 95\% intervals for MLP minus guarded Heston $[-29.62,-7.35]$ and $[-140.77,-124.78]$ dollars). At the highest strike, 8,147 of 30,000 network prices were even negative. Changing calibration as well moved the single-call gap to $+\$3.43$ (interval $[-8.20,14.63]$). A lower estimate alone offers no protection.
 
-With trading, I switch calibration, premium, hedge and day-ten valuation between Heston and the MLP in all 16 combinations on the same paths (notebook 21). Averaging over all switching orders (Shapley decomposition) attributes USD 388.85 of the USD 488.62 ES reduction to the hedge for one call. For three, the premium matters more.
+With trading, I switch calibration, premium, hedge and day-ten price between guarded Heston and the MLP in all 16 combinations (notebook 21). For one call, ES fell from USD 3,759 to USD 3,271 (95\% interval for the drop USD 477--499). Averaging over switching orders (Shapley decomposition) attributes USD 388.85 of the USD 488.62 drop to the hedge. For three calls, calibration contributed most and the premium offset some savings.
 
 \subsection{Other ways to estimate prices}
-With only 1,024 training calls, a Mat\'ern Gaussian process with constant mean predicted prices more accurately than a small network (MAE 4.39 versus 19.35 points on 9,599 validation calls). With more examples the selected MLP reached 1.26 (notebook 12). A Gaussian process also guided calibration better than uniform search but lagged local optimisation (notebook 13).
+Using 1,024 training calls, a constant-mean Mat\'ern Gaussian process beat a small network with fixed random features (MAE 4.39 versus 19.35 points). On the same 9,599 validation calls the MLP trained on more data scored 1.26 (notebook 12). Gaussian process search beat uniform search for calibration but trailed local optimisation (notebook 13).
 
 Does penalising deviations from Heston's equation improve prices? In ANN02 I added a unit penalty to a physics-informed network (PINN) \cite{pinn}, keeping data, payoff and boundary terms fixed. Across 30 parameter sets and three starts each, the mean equation error (root mean square at 4,096 interior points) fell from 0.5183 to 0.0140. Yet on 1,024 shared test states per set at strike 100, call MAE rose from 1.3696 to 1.6462 currency units and delta MAE rose by 0.03127. Neither exercise tests hedge losses.
 
 
 \section{Conclusion}
-\textbf{Which method would I use for prices?} The MLP for screening and numerical Heston for final checks. For 1,024 prices and deltas the MLP was about 60 times faster with varied inputs and five times faster with shared inputs. Its error on 2023 quotes was about one point higher. In 2020--2022 high volatility hurt both methods even as the gap narrowed.
+\textbf{Which method would I use for prices?} The MLP for screening and numerical Heston for final checks. On 1,024 prices and deltas the MLP was about 60 times faster with varied inputs and five times faster with shared inputs. At common parameters its 2023 error was about one point higher. In 2020--2022 both models were less accurate at high VIX than at low VIX, yet the gap narrowed.
 
-\textbf{Did the seller lose less?} In the main simulation the MLP's trades reduced severe losses by USD 241 per call, with no clear drop in mean loss. A lower risk estimate alone can mislead. On day ten, simply pricing the same three calls lower cut estimated risk by USD 133.
+\textbf{Did the seller lose less?} In the main simulation the MLP's trades cut the average loss in the worst 5\% of months by USD 241 per call, with no clear drop in mean loss. A separate day-ten estimate for three unhedged calls fell by USD 133 in the worst 2.5\% of cases simply because the MLP priced them lower.
 
-\textbf{Which hedge would I test next?} In the exploratory comparison the MLP beat the Heston delta on all 20 calm or moderate dates but lost on six of ten volatile dates. The feedforward network and LSTM trained to limit severe losses both beat the pricing MLP on average. Neither clearly beat the other. They choose trades, so these gains tell us nothing about pricing accuracy. I would first test the covariance hedge, which gave the best average protection in all three groups (Table~\ref{tab:comparison}).
+\textbf{Which hedge would I test next?} The MLP beat the Heston delta on all 20 calm or moderate dates but lost on six of ten volatile dates. The choice of dates matters. The feedforward and LSTM rules trained on ES both beat the pricing MLP on average, with no clear winner between them. They choose trades, so this tells us nothing about price accuracy. I would test the covariance hedge first. It had the lowest average ES in all three groups (notebook 18c).
 
-Of these three strategies, only the covariance hedge used simulated variance. A market test should give all rules the same real-time variance estimate and position limits, then measure losses on a tradable instrument.
+The covariance hedge and pricing MLP used simulated variance, which the direct networks could not observe. A market test should use a common real-time variance estimate, equal position limits and a tradable instrument.
 
 \clearpage
 \appendix
@@ -277,7 +279,7 @@ The \href{https://github.com/NvarMaley/DATA-Project-Nvar-}{repository} documents
 \input{charts}
 \clearpage
 \section{Choosing a method by task}\label{app:comparison}
-For prices, smaller mean absolute errors (MAE) are better. For hedges, a negative change means a smaller average loss in the worst 5\% of simulated months (ES). The USD 241 reduction uses the 1 February 2023 calibration. The USD 189 reduction averages 30 other calibrations.
+Smaller price errors are better. A negative hedge gap means lower losses in the worst 5\% of months. The USD 241 saving uses one calibration (1 February 2023) and USD 189 averages 30 others.
 
 % Begin table generated by make_comparison.py
 \begin{table}[!ht]
@@ -314,5 +316,6 @@ For prices, smaller mean absolute errors (MAE) are better. For hedges, a negativ
 % End generated comparison
 
 \noindent\footnotesize
-The intervals hold the 30 dates fixed. They describe simulation and, for learned policies, initialisation uncertainty. They are not adjusted for multiple comparisons. ES and MSE denote training on severe losses and squared error, respectively. The last panel gives notebook identifiers. GP means Gaussian process and RMSE is root mean squared error. The two SPY results per option type follow the order of the methods and measure theoretical decision costs.
+\textbf{Does the ranking hold?} On the seven runs unused for width selection, the feedforward and LSTM rules trained on ES still beat the MLP by USD 1,209 and USD 1,121. With all ten runs, weighting each date by the number of eligible days it represents turns the LSTM's USD 63 deficit into a USD 223 lead (notebook 18c).
+\par Intervals cover paths and initialisations at fixed dates, without multiple-test correction. ES and MSE target severe and squared losses. Panel 3 lists notebook numbers. GP means Gaussian process and RMSE means root mean squared error. Theoretical SPY costs follow method order (490 sessions in 2024--2025).
 \end{document}
